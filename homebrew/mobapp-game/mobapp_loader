@@ -1,0 +1,9 @@
+#!/bin/sh
+export PATH="/mnt/sdcard/apps/Java/jre-1.8/bin:/mnt/sdcard/apps/TinyX:/data/app/MAINAPP/apps/Java/jre-1.8/bin:/data/app/MAINAPP/apps/TinyX:$PATH"
+XARGS="-wr" TinyX &
+java -jar mobapp-game.jar;
+
+#kill x11 so we can return to PAXBoard
+export ROOTSHELL="$(command -v TinyX_kill)";
+cd /data/app/MAINAPP;
+exec /data/app/MAINAPP/Loader;
