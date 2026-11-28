@@ -41,7 +41,13 @@ build_header() {
 	printf        "  Version: $PKG_VER\n"
 	printf        "  Author: $PKG_AUTHOR\n"
 	if [ -n "${PKG_DEPENDS-}" ]; then
-		printf    "  Dependencies: $PKG_VER\n"
+		printf    "  Dependencies: $PKG_DEPENDS\n"
+	fi
+	if [ -n "${PKG_PROVIDES-}" ]; then
+		printf    "  Provides: $PKG_PROVIDES\n"
+	fi
+	if [ -n "${PKG_PROVIDES_PRIORITY-}" ]; then
+		printf    "  Provides: $PKG_PROVIDES_PRIORITY (higher num gets picked by default)\n"
 	fi
 	if [ -n "${PKG_TAGS-}" ]; then
 		printf    "  Tags: $PKG_TAGS\n"
@@ -184,6 +190,27 @@ package_create() {
 			rmdir "$_pkg_dir" 2>/dev/null || :
 		fi
 	done
+	
+	_pkg_log_info 'Cleaning potential resource forks'
+	find .pkg_stage -type f \( \
+		-name '.DS_Store' -o \
+		-name '._*' -o \
+		-name 'Thumbs.db' -o \
+		-name 'ehthumbs.db' -o \
+		-name 'desktop.ini' -o \
+		-name '.directory' \
+	\) -exec rm -f {} +
+	
+	find .pkg_stage -depth -type d \( \
+		-name '__MACOSX' -o \
+		-name '.Spotlight-V100' -o \
+		-name '.Trashes' -o \
+		-name '.fseventsd' -o \
+		-name '.TemporaryItems' -o \
+		-name '$RECYCLE.BIN' -o \
+		-name '.Trash' -o \
+		-name '.Trash-*' \
+	\) -exec rm -rf {} +
 
 	if ! command -v apk.static >/dev/null 2>&1; then
 		_pkg_log_skip "No packaging tools installed, won't proceed to create an apk package!"
@@ -200,6 +227,14 @@ package_create() {
 
 		if [ -n "${PKG_DEPENDS-}" ]; then
 			set -- "$@" --info "depends:$PKG_DEPENDS"
+		fi
+		
+		if [ -n "${PKG_PROVIDES-}" ]; then
+			set -- "$@" --info "provides:$PKG_PROVIDES"
+		fi
+		
+		if [ -n "${PKG_PROVIDES_PRIORITY-}" ]; then
+			set -- "$@" --info "provider-priority:$PKG_PROVIDES_PRIORITY"
 		fi
 
 		if [ -n "${PKG_TAGS-}" ]; then
