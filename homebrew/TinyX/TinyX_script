@@ -1,5 +1,5 @@
 #!/data/app/MAINAPP/bin/sh
-export CURDIR=$(pwd)
+export CURDIR="${0%/*}"
 cd /data/app/MAINAPP;
 export ROOTSHELL="$CURDIR/TinyX_loader";
 exec /data/app/MAINAPP/Loader;
