@@ -190,8 +190,8 @@ bool is_backlight_off() {
 void draw_grid(ui_state *state) {
     AppList *applist = state->applist;
     char icon_path[512];
-    int cell_w = ceil(state->root->width / (float) grid_w);
-    int cell_h = ceil(state->root->height / (float) grid_h);
+    int cell_w = state->root->width / grid_w;
+    int cell_h = (state->root->height - 32) / grid_h;
     int btn_w = cell_w - GRID_MARGIN * 2;
     int btn_h = cell_h - GRID_MARGIN * 2;
     
@@ -284,7 +284,7 @@ UIResult initui(ui_funcs* funcs, AppList *applist)
     state.statusbar_battery = 0;
     
     grid_w = state.root->width / (64+GRID_MARGIN);
-    grid_h = state.root->height / (64+GRID_MARGIN);
+	grid_h = (state.root->height-32) / (64+GRID_MARGIN);
 	grid_buttons = grid_w * grid_h;
 	
     size_t max_page = ceil((float) applist->count / (float) grid_buttons);
