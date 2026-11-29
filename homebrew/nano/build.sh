@@ -1,0 +1,40 @@
+#!/bin/sh
+# build.sh - Morc @ 370network
+. $PAXPATH/homebrew/build_helper.sh
+
+PKG_NAME="nano"
+PKG_DESC="GNU nano (Nano's ANOther editor, or Not ANOther editor) is an enhanced clone of the Pico text editor"
+PKG_VER="9.3"
+PKG_AUTHOR="Chris Allegretta"
+PKG_DEPENDS="ncurses"
+
+_build() {
+	if [ ! -f $PKG_NAME.tar.gz ]; then
+		curl -o $PKG_NAME.tar.gz -L -O https://www.nano-editor.org/dist/v9/$PKG_NAME-$PKG_VER.tar.gz
+	fi
+
+	if [ ! -d repo ]; then
+		tar -xf $PKG_NAME.tar.gz
+		mv $PKG_NAME-$PKG_VER repo
+	fi
+
+	if [ ! -f repo/src/nano ]; then
+		cd repo
+		CPPFLAGS="-I$PREFIX/include/ncursesw $CPPFLAGS" ./configure --prefix=$PREFIX --host=$HOST --enable-tiny --disable-nls
+		make -j$(nproc) install
+	fi
+}
+
+_packaging() {
+	cp "repo/src/nano" "$PKG_BIN_DIR"
+}
+
+build_header
+
+build
+
+package_init
+
+packaging
+
+package_create
