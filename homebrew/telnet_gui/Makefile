@@ -1,5 +1,4 @@
-CC = arm-none-linux-gnueabi-gcc
-CFLAGS = -fPIC -std=gnu99 -shared -nostartfiles -include prolin_printf.h
+CFLAGS = -fPIC -std=gnu99 -shared -nostartfiles
 INCLUDES = -I$(PREFIX)/include 
 
 SOURCES = main.c ui.c  
