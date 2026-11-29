@@ -1,5 +1,5 @@
 INCLUDES = -I$(PREFIX)/include
-CFLAGS = -shared -nostartfiles
+CFLAGS = -shared -fPIC -nostartfiles
 
 SOURCES = main.c app.c applist.c ui.c apploader.c
 HEADERS = app.h applist.h ui.h apploader.h

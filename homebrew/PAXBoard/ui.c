@@ -14,10 +14,10 @@
 #include <math.h>
 #include "apploader.h"
 
-const int GRID_W = 3;
-const int GRID_H = 4;
+int grid_w = 0;
+int grid_h = 0;
 const int GRID_MARGIN = 3;
-const int GRID_BUTTONS = GRID_W * GRID_H;
+int grid_buttons = 0;
 const uint16_t GRID_KEYCODE = 0xE000;
 
 static const XuiColor statusbar_bg_color = { .b = 0, .g = 0, .r = 128, .a = 0 };
@@ -103,7 +103,7 @@ int launch_app_applist(ui_state *state, size_t app_index) {
 }
 
 int launch_app(ui_state *state, size_t button_index) {
-    int app_index = state->page * GRID_BUTTONS + button_index;
+    int app_index = state->page * grid_buttons + button_index;
     return launch_app_applist(state, app_index);
 }
 
@@ -147,7 +147,7 @@ void draw_statusbar(ui_state *state, bool first) {
     strncpy(battery_status_text_old, battery_status_text, BATT_STATUS_TEXT_LEN);
     const int BATT_TEXT_FONT_SIZE = 8;
     int batt_text_len = XuiTextWidth(state->font, BATT_TEXT_FONT_SIZE, battery_status_text);
-    int batt_text_x = 240 - batt_text_len - 4;
+    int batt_text_x = state->statusbar->width - batt_text_len - 4;
 
     //printf("Battery: '%s'\n", battery_status_text);
 
@@ -190,18 +190,18 @@ bool is_backlight_off() {
 void draw_grid(ui_state *state) {
     AppList *applist = state->applist;
     char icon_path[512];
-    int cell_w = ceil(240.0 / (float) GRID_W);
-    int cell_h = ceil(280.0 / (float) GRID_H);
-    int icon_w = cell_w - GRID_MARGIN * 2;
-    int icon_h = cell_h - GRID_MARGIN * 2;
-
+    int cell_w = ceil(state->root->width / (float) grid_w);
+    int cell_h = ceil(state->root->height / (float) grid_h);
+    int btn_w = cell_w - GRID_MARGIN * 2;
+    int btn_h = cell_h - GRID_MARGIN * 2;
+    
     draw_statusbar(state, true);
 
     XuiCanvasSetBackground(state->root, XUI_BG_NORMAL, 0, white);
 
     if (applist && applist->count > 0) {
-        for (int bi = 0; bi < GRID_BUTTONS; bi++) {
-            int i = state->page * GRID_BUTTONS + bi;
+        for (int bi = 0; bi < grid_buttons; bi++) {
+            int i = state->page * grid_buttons + bi;
             if (i >= applist->count) {
                 break;
             }
@@ -220,12 +220,12 @@ void draw_grid(ui_state *state) {
                     }
                 }
 
-                int col = bi % GRID_W;
-                int row = bi / GRID_W;
+                int col = bi % grid_w;
+                int row = bi / grid_w;
                 unsigned int x = col * cell_w + GRID_MARGIN;
                 unsigned int y = row * cell_h + GRID_MARGIN;
 
-                XuiWindow *btn = XuiCreateButton(state->root, x, y, icon_w, icon_h);
+                XuiWindow *btn = XuiCreateButton(state->root, x, y, btn_w, btn_h);
                 if (!btn) {
                     printf("[!] Failed to create button");
                     continue;
@@ -270,7 +270,6 @@ UIResult initui(ui_funcs* funcs, AppList *applist)
     ui_state state;
     int autolaunch_ticks;
     int statusbar_ticks = 0;
-    size_t max_page = ceil((float) applist->count / (float) GRID_BUTTONS);
     char *xui_argv[] = {"ROTATE=90", "STATUSBAR=32"};
 
     state.funcs = funcs;
@@ -283,7 +282,12 @@ UIResult initui(ui_funcs* funcs, AppList *applist)
     state.font = XuiCreateFont("/usr/font/tm_font", 0, XUI_FONT_GREY);
     state.statusbar = XuiStatusbarCanvas();
     state.statusbar_battery = 0;
-
+    
+    grid_w = state.root->width / (64+GRID_MARGIN);
+    grid_h = state.root->height / (64+GRID_MARGIN);
+	grid_buttons = grid_w * grid_h;
+	
+    size_t max_page = ceil((float) applist->count / (float) grid_buttons);
     state.autolaunch_ticks = 0;
     state.autolaunch_app = 0;
     if (applist && applist->count > 0) {
