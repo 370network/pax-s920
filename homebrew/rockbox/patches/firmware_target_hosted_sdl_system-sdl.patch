@@ -78,13 +78,13 @@ index e53643f449..79c46e22fb 100644
 -    SDL_SemWait(s);
 +
 +    printf("system_init: semaphore wait\n");
-+    usleep(3 * 1000000);
-+    //SDL_SemWait(s);
++    //usleep(3 * 1000000);
++    SDL_SemWait(s);
      /* cleanup */
 -    SDL_DestroySemaphore(s);
 +
 +    printf("system_init: sem destroy\n");
-+    //SDL_DestroySemaphore(s);
++    SDL_DestroySemaphore(s);
  }
  
  

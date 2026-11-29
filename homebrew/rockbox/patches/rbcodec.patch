@@ -1,0 +1,17 @@
+diff --git a/lib/rbcodec/codecs/codec_crt0.c b/lib/rbcodec/codecs/codec_crt0.c
+index e3c3321..b7a06ce 100644
+--- a/lib/rbcodec/codecs/codec_crt0.c
++++ b/lib/rbcodec/codecs/codec_crt0.c
+@@ -71,4 +71,12 @@ void __attribute__((naked)) __div0(void)
+ {
+     asm volatile("bx %0" : : "r"(ci->__div0));
+ }
++#elif defined(CPU_ARM)
++/* Hosted ARM builds (the SDL simulator cross-compiled for ARM Linux): newer
++ * libgcc no longer provides __div0, but libdemac's ARM assembly still calls
++ * it on division by zero. */
++void __div0(void)
++{
++    __builtin_trap();
++}
+ #endif
