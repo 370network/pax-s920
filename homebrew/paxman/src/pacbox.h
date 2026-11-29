@@ -38,12 +38,13 @@
 #define PACMAN_2UP      10
 #define PACMAN_COIN     6
 
-#define LCD_WIDTH  320
-#define LCD_HEIGHT  240
+extern int lcd_width;
+extern int lcd_height;
 #define LCD_SCALE  100
 #define LCD_ROTATE 1
-#define XOFS ((LCD_WIDTH-288)/2)
-#define YOFS ((LCD_HEIGHT-224)/2)
+extern int rotate_fb;
+extern int xofs;
+extern int yofs;
 
 #define FPS 60
 #define TARGETFPS (1000000 / FPS)

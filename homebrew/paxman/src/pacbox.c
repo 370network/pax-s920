@@ -40,6 +40,7 @@
 #include <stdio.h>
 #include <time.h>
 #include <unistd.h>
+#include <linux/fb.h>
 
 #define TIME_AFTER(a,b)         ((long)(b) - (long)(a) < 0)
 #define TIME_BEFORE(a,b)        TIME_AFTER(b,a)
@@ -47,6 +48,11 @@
 static unsigned short *lcd_fb;
 static int button_fd = -1;
 static int snd_fd = -1;
+int lcd_width = 0;
+int lcd_height = 0;
+int rotate_fb = 0;
+int xofs = 0;
+int yofs = 0;
 
 struct pacman_settings {
     int difficulty;
@@ -282,16 +288,33 @@ int _init()
 {
     printf("welcome to paxman | pacbox port by 370network\n");
 
-    int fb_fd = open ("/dev/fb", O_RDWR);
-    lcd_fb = mmap (0, 320 * 240 * 2, 3, 1, fb_fd, 0);
-
-    int i, j;
-    for (i = 0; i < 240; i++)
-        for (j = 0; j < 320; j++)
-            lcd_fb[j + i * 320] = 0;
+	int fb_fd = open ("/dev/fb", O_RDWR);
+	
+	struct fb_var_screeninfo vinfo;
+	if (ioctl(fb_fd, FBIOGET_VSCREENINFO, &vinfo) < 0)
+		return -1;
+	struct fb_fix_screeninfo finfo;
+	if (ioctl(fb_fd, FBIOGET_FSCREENINFO, &finfo) < 0)
+		return -1;
+	size_t fb_size = finfo.smem_len;
+	
+	lcd_fb = mmap (0, fb_size, 3, 1, fb_fd, 0);
+	lcd_width = (int)vinfo.xres;
+	lcd_height = (int)vinfo.yres;
+	int stride_pixels = (int)(finfo.line_length / (vinfo.bits_per_pixel / 8));
+	
+	for (int y = 0; y < lcd_height; y++)
+		for (int x = 0; x < lcd_width; x++)
+			lcd_fb[x + y * stride_pixels] = 0;
+			
+	if (lcd_height < 288)
+		rotate_fb = 1;
+	
+	xofs = (lcd_width - (rotate_fb ? ScreenHeight : ScreenWidth)) / 2;
+	yofs = (lcd_height - (rotate_fb ? ScreenWidth : ScreenHeight)) / 2;
 
     button_fd = open("/dev/keypad", O_RDWR);
-    i = fcntl(button_fd, F_GETFL,0);
+    int i = fcntl(button_fd, F_GETFL,0);
     fcntl(button_fd, F_SETFL, i | O_NONBLOCK);
 
     snd_fd = open("/dev/snd/dsp", O_WRONLY);
