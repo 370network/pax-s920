@@ -21,7 +21,7 @@ _build() {
 		cd repo
 		./Configure linux-armv4 --prefix=$PREFIX shared threads no-zlib
 		make -j$(nproc)
-		make -j$(nproc) install_sw 
+		make -j$(nproc) install_sw
 	fi
 }
 

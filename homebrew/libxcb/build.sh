@@ -31,9 +31,9 @@ _build() {
 }
 
 _packaging() {
-	cp $PREFIX/lib/libxcb.so $PKG_LIB_DIR/
-	cp $PREFIX/lib/libxcb.so.1 $PKG_LIB_DIR/
-	cp $PREFIX/lib/libxcb.so.1.1.0 $PKG_LIB_DIR/
+	cp -P $PREFIX/lib/libxcb.so $PKG_LIB_DIR/
+	cp -P $PREFIX/lib/libxcb.so.1 $PKG_LIB_DIR/
+	cp -P $PREFIX/lib/libxcb.so.1.1.0 $PKG_LIB_DIR/
 }
 
 build_header

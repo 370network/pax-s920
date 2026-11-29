@@ -28,9 +28,9 @@ _build() {
 }
 
 _packaging() {
-	cp $PREFIX/lib/libXtst.so $PKG_LIB_DIR/
-	cp $PREFIX/lib/libXtst.so.6 $PKG_LIB_DIR/
-	cp $PREFIX/lib/libXtst.so.6.1.0 $PKG_LIB_DIR/
+	cp -P $PREFIX/lib/libXtst.so $PKG_LIB_DIR/
+	cp -P $PREFIX/lib/libXtst.so.6 $PKG_LIB_DIR/
+	cp -P $PREFIX/lib/libXtst.so.6.1.0 $PKG_LIB_DIR/
 }
 
 build_header

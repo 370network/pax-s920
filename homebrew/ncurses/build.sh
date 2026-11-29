@@ -25,15 +25,15 @@ _build() {
 }
 
 _packaging() {
-	cp "$PREFIX/lib/libncursesw.so" "$PKG_LIB_DIR"
-	cp "$PREFIX/lib/libncursesw.so.6" "$PKG_LIB_DIR"
-	cp "$PREFIX/lib/libncursesw.so.6.6" "$PKG_LIB_DIR"
+	cp -P "$PREFIX/lib/libncursesw.so" "$PKG_LIB_DIR"
+	cp -P "$PREFIX/lib/libncursesw.so.6" "$PKG_LIB_DIR"
+	cp -P "$PREFIX/lib/libncursesw.so.6.6" "$PKG_LIB_DIR"
 	mkdir -p "$PKG_BASE_DIR/etc/terminfo/v"
 	mkdir -p "$PKG_BASE_DIR/etc/terminfo/x"
 	mkdir -p "$PKG_BASE_DIR/etc/terminfo/l"
-	cp "$PREFIX/share/terminfo/l/linux" "$PKG_BASE_DIR/etc/terminfo/l/"
-	cp "$PREFIX/share/terminfo/v/vt220" "$PKG_BASE_DIR/etc/terminfo/v/"
-	cp "$PREFIX/share/terminfo/x/xterm-256color" "$PKG_BASE_DIR/etc/terminfo/x/"
+	cp -P "$PREFIX/share/terminfo/l/linux" "$PKG_BASE_DIR/etc/terminfo/l/"
+	cp -P "$PREFIX/share/terminfo/v/vt220" "$PKG_BASE_DIR/etc/terminfo/v/"
+	cp -P "$PREFIX/share/terminfo/x/xterm-256color" "$PKG_BASE_DIR/etc/terminfo/x/"
 }
 
 build_header
