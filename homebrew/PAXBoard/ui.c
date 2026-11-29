@@ -266,11 +266,21 @@ void draw_grid(ui_state *state) {
 
 UIResult initui(ui_funcs* funcs, AppList *applist)
 {
+	char rotation[3] = "0";
+	FILE *fp = popen("getprop ro.fac.lcd.rotate", "r");
+	if (fp) {
+		fscanf(fp, "%15s", rotation);
+		pclose(fp);
+	}
+	char rotate_arg[32];
+	snprintf(rotate_arg, sizeof(rotate_arg), "ROTATE=%s", rotation);
+	printf("[UI] Setting XUI rotation to %s\n", rotation);
+
 	//Each tick @ 33ms sleep (~30fps)
     ui_state state;
     int autolaunch_ticks;
     int statusbar_ticks = 0;
-    char *xui_argv[] = {"ROTATE=90", "STATUSBAR=32"};
+    char *xui_argv[] = {rotate_arg, "STATUSBAR=32"};
 
     state.funcs = funcs;
     state.page = 0;
