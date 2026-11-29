@@ -118,13 +118,13 @@ build() {
 
 
 packaging() {
-	_pkg_log_info "Packaging $PKG_NAME"
+	_pkg_log_info "Package staging $PKG_NAME"
 
 	if ( _packaging ); then
-		_pkg_log_success "Packaging completed!"
+		_pkg_log_success "Package staging completed!"
 	else
 		_packaging_status=$?
-		_pkg_log_error "Packaging failed: $_packaging_status"
+		_pkg_log_error "Package staging failed: $_packaging_status"
 		exit "$_packaging_status"
 	fi
 }
