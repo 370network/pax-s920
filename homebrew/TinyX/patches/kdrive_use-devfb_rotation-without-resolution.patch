@@ -1,0 +1,36 @@
+diff --git a/kdrive/fbdev/fbdev.c b/kdrive/fbdev/fbdev.c
+index ae89381..db4aa4b 100644
+--- a/kdrive/fbdev/fbdev.c
++++ b/kdrive/fbdev/fbdev.c
+@@ -40,7 +40,7 @@ static Bool fbdevInitialize(KdCardInfo * card, FbdevPriv * priv)
+ 	unsigned long off;
+ 
+ 	if (fbdevDevicePath == NULL)
+-		fbdevDevicePath = "/dev/fb0";
++		fbdevDevicePath = "/dev/fb";
+ 
+ 	if ((priv->fd = open(fbdevDevicePath, O_RDWR)) < 0) {
+ 		ErrorF("Error opening framebuffer %s: %s\n",
+diff --git a/kdrive/src/kdrive.c b/kdrive/src/kdrive.c
+index aa3880e..17f1cca 100644
+--- a/kdrive/src/kdrive.c
++++ b/kdrive/src/kdrive.c
+@@ -368,6 +368,10 @@ static void KdParseScreen(KdScreenInfo * screen, const char *arg)
+ 	if (strlen(arg) >= sizeof(save))
+ 		return;
+ 
++	if (*arg == '@') {
++		delim = '@';
++		arg++;
++	} else {
+ 	for (i = 0; i < 2; i++) {
+ 		arg = KdParseFindNext(arg, "x/@XY", save, &delim);
+ 		if (!save[0])
+@@ -394,6 +398,7 @@ static void KdParseScreen(KdScreenInfo * screen, const char *arg)
+ 		    && delim != 'Y')
+ 			return;
+ 	}
++	}
+ 
+ 	kdOrigin.x += screen->width;
+ 	kdOrigin.y = 0;

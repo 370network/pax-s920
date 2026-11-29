@@ -1,2 +1,2 @@
 #!/data/app/MAINAPP/bin/sh
-exec $CURDIR/Xfbdev -screen 320x240@270 -fb /dev/fb -fp $CURDIR/fonts/misc $XARGS;
+exec $CURDIR/Xfbdev -screen @270 -fp $CURDIR/fonts/misc $XARGS;
