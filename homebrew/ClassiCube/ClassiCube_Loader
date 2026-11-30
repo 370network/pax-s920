@@ -1,2 +1,2 @@
 #!/data/app/MAINAPP/bin/sh
-SDL_EVDEV_DEVICES="16:/dev/tp,2:/dev/keypad" ./ClassiCube_bin
+SDL_EVDEV_DEVICES="16:/dev/tp,2:/dev/keypad" exec ./ClassiCube_bin
