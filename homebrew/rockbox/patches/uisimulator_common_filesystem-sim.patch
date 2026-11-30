@@ -16,7 +16,7 @@ index dc9d3ec345..8c4b774700 100644
  
      /* Basename of ext directory to switch to alternate volume */
 -    #define SIMEXT_FMT   ".." PATH_SEPSTR "simext%d"
-+    #define SIMEXT_FMT   "../../../../" PATH_SEPSTR MULTIDRIVE_DIR
++    #define SIMEXT_FMT   "../../../../../../../../" PATH_SEPSTR MULTIDRIVE_DIR
      char extbuf[sizeof (SIMEXT_FMT) + 20 + 1];
  #endif /* HAVE_MULTIVOLUME */
  
