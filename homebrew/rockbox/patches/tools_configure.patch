@@ -1,0 +1,13 @@
+diff --git a/tools/configure b/../repo/tools/configure
+index 629e294..069e6ba 100755
+--- a/tools/configure
++++ b/../repo/tools/configure
+@@ -3330,7 +3330,7 @@ fi
+     tool="cp "
+     boottool="cp "
+     bmp2rb_mono="$rootdir/tools/bmp2rb -f 0"
+-    bmp2rb_native="$rootdir/tools/bmp2rb -f 9"
++    bmp2rb_native="$rootdir/tools/bmp2rb -f 4"
+     output="rockbox"
+     bootoutput="rockbox"
+     appextra="recorder:gui:radio"

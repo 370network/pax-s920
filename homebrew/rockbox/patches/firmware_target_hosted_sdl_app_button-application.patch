@@ -1,0 +1,69 @@
+diff --git a/firmware/target/hosted/sdl/app/button-application.c b/../repo/firmware/target/hosted/sdl/app/button-application.c
+index 8071df2..8aa8d2a 100644
+--- a/firmware/target/hosted/sdl/app/button-application.c
++++ b/../repo/firmware/target/hosted/sdl/app/button-application.c
+@@ -40,9 +40,12 @@ int key_to_button(int keyboard_key)
+ #if (CONFIG_PLATFORM & PLATFORM_MAEMO4)
+         case SDLK_ESCAPE:
+ #endif
++	case SDLK_1:
+         case SDLK_KP_7:
+             new_btn = BUTTON_TOPLEFT;
+             break;
++	case SDLK_2:
++	case SDLK_NUMLOCKCLEAR:
+         case SDLK_KP_8:
+         case SDLK_UP:
+             new_btn = BUTTON_TOPMIDDLE;
+@@ -50,12 +53,15 @@ int key_to_button(int keyboard_key)
+ #if (CONFIG_PLATFORM & PLATFORM_MAEMO4)
+         case SDLK_F7:
+ #endif
++	case SDLK_3:
+         case SDLK_KP_9:
+             new_btn = BUTTON_TOPRIGHT;
+             break;
+ #if (CONFIG_PLATFORM & PLATFORM_PANDORA)
+         case SDLK_RSHIFT:
+ #endif
++	case SDLK_4:
++	case SDLK_BACKSPACE:
+         case SDLK_KP_4:
+         case SDLK_LEFT:
+             new_btn = BUTTON_MIDLEFT;
+@@ -64,12 +70,14 @@ int key_to_button(int keyboard_key)
+         case SDLK_RETURN:
+         case SDLK_KP_ENTER:
+ #endif
++	case SDLK_5:
+         case SDLK_KP_5:
+             new_btn = BUTTON_CENTER;
+             break;
+ #if (CONFIG_PLATFORM & PLATFORM_PANDORA)
+         case SDLK_RCTRL:
+ #endif
++	case SDLK_6:
+         case SDLK_KP_6:
+         case SDLK_RIGHT:
+             new_btn = BUTTON_MIDRIGHT;
+@@ -77,9 +85,12 @@ int key_to_button(int keyboard_key)
+ #if (CONFIG_PLATFORM & PLATFORM_MAEMO4)
+         case SDLK_F6:
+ #endif
++	case SDLK_7:
+         case SDLK_KP_1:
+             new_btn = BUTTON_BOTTOMLEFT;
+             break;
++	case SDLK_8:
++	case SDLK_HOME:
+         case SDLK_KP_2:
+         case SDLK_DOWN:
+             new_btn = BUTTON_BOTTOMMIDDLE;
+@@ -87,6 +98,7 @@ int key_to_button(int keyboard_key)
+ #if (CONFIG_PLATFORM & PLATFORM_MAEMO4)
+         case SDLK_F8:
+ #endif
++	case SDLK_9:
+         case SDLK_KP_3:
+             new_btn = BUTTON_BOTTOMRIGHT;
+             break;
