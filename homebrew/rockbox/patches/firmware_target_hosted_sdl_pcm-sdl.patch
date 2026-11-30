@@ -1,6 +1,6 @@
-diff --git a/firmware/target/hosted/sdl/pcm-sdl.c b/firmware/target/hosted/sdl/pcm-sdl.c
-index 587b678550..32bb7189ce 100644
---- a/firmware/target/hosted/sdl/pcm-sdl.c
+diff --git a/firmware/target/hosted/sdl/pcm-sdl.orig b/firmware/target/hosted/sdl/pcm-sdl.c
+index 587b678..bd43896 100644
+--- a/firmware/target/hosted/sdl/pcm-sdl.orig
 +++ b/firmware/target/hosted/sdl/pcm-sdl.c
 @@ -87,7 +87,7 @@ void pcm_play_unlock(void)
  
@@ -11,9 +11,12 @@ index 587b678550..32bb7189ce 100644
                      obtained.format, obtained.channels, obtained.freq);
  
      if (cvt_status < 0) {
-@@ -350,7 +350,7 @@ void pcm_play_dma_init(void)
+@@ -348,9 +348,9 @@ void pcm_play_dma_init(void)
+     }
+ #endif
      /* Set 16-bit stereo audio at 44Khz */
-     wanted_spec.freq = 44100;
+-    wanted_spec.freq = 44100;
++    wanted_spec.freq = 48000;
      wanted_spec.format = AUDIO_S16SYS;
 -    wanted_spec.channels = 2;
 +    wanted_spec.channels = 1;
