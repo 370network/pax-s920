@@ -16,6 +16,7 @@ typedef struct {
     int autolaunch;
     bool is_valid;
     void* icon;
+    void* btn;
 } AppMetadata;
 
 /**

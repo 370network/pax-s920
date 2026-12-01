@@ -27,6 +27,9 @@ static const XuiColor black = { .b = 0, .g = 0, .r = 0, .a = 255 };
 static const XuiColor icon_press_background = { .b = 0, .g = 0, .r = 255, .a = 30 };
 
 #define BATT_STATUS_TEXT_LEN 16
+//canvas has a 2px offset from drawing directly into the statusbar window?
+#define STATUSBAR_ZERO_X 9
+#define BATT_CANVAS_ZERO_X 11 
 static char battery_status_text_old[BATT_STATUS_TEXT_LEN];
 
 typedef struct {
@@ -78,6 +81,12 @@ err_mmap:
 }
 
 void destroyui(ui_state *state) {
+	for (int bi = 0; bi < state->applist->count; bi++) {
+        AppMetadata *app = &state->applist->apps[bi];
+        if (app && app->btn) {
+            app->btn = NULL;
+        }
+    }
 	if (state->root) {
 		XuiDestroyWindow(state->root);
 		state->root = 0;
@@ -148,13 +157,14 @@ void draw_statusbar(ui_state *state, bool first) {
     strncpy(battery_status_text_old, battery_status_text, BATT_STATUS_TEXT_LEN);
     const int BATT_TEXT_FONT_SIZE = 8;
     int batt_text_len = XuiTextWidth(state->font, BATT_TEXT_FONT_SIZE, battery_status_text);
-    int batt_text_x = state->statusbar->width - batt_text_len - 4;
+    int batt_text_x = state->statusbar->width - batt_text_len - 5;
 
     //printf("Battery: '%s'\n", battery_status_text);
 
     if (first) {
         XuiCanvasSetBackground(state->statusbar, XUI_BG_NORMAL, 0, statusbar_bg_color);
-        XuiCanvasDrawText(state->statusbar, 5, 15, 10, state->font, 0, white, statusbar_text);
+        //the tm_font starts to draw at x=3, so subtract 2px if you want to start at x=5
+        XuiCanvasDrawText(state->statusbar, 3, STATUSBAR_ZERO_X + 6, 10, state->font, 0, white, statusbar_text);
     }
     if (state->statusbar_battery) {
         XuiDestroyWindow(state->statusbar_battery);
@@ -163,7 +173,7 @@ void draw_statusbar(ui_state *state, bool first) {
 
     state->statusbar_battery = XuiCreateCanvas(state->statusbar, batt_text_x, 0, batt_text_len, 32);
     XuiCanvasSetBackground(state->statusbar_battery, XUI_BG_NORMAL, 0, statusbar_bg_color);
-    XuiCanvasDrawText(state->statusbar_battery, 0, 15, BATT_TEXT_FONT_SIZE, state->font, 0, white, battery_status_text);
+    XuiCanvasDrawText(state->statusbar_battery, 0, BATT_CANVAS_ZERO_X + 6, BATT_TEXT_FONT_SIZE, state->font, 0, white, battery_status_text);
     XuiShowWindow(state->statusbar_battery, 1, 0);
 }
 
@@ -195,69 +205,75 @@ void draw_grid(ui_state *state) {
     int cell_h = (state->root->height - 32) / grid_h;
     int btn_w = cell_w - GRID_MARGIN * 2;
     int btn_h = cell_h - GRID_MARGIN * 2;
-    
-    draw_statusbar(state, true);
 
-    XuiCanvasSetBackground(state->root, XUI_BG_NORMAL, 0, white);
+	//hide buttons
+	for (int bi = 0; bi < applist->count; bi++) {
+		AppMetadata *app = &applist->apps[bi];
+        if (app && app->btn)
+        	XuiShowWindow(app->btn, 0, 0);
+	}
 
     if (applist && applist->count > 0) {
         for (int bi = 0; bi < grid_buttons; bi++) {
             int i = state->page * grid_buttons + bi;
+            
             if (i >= applist->count) {
-                break;
+                continue;
             }
             AppMetadata *app = &applist->apps[i];
             if (app && app->name) {
-                printf("[UI] Adding app %d: %s\n", i, applist->apps[i].name);
-
-                snprintf(icon_path, sizeof(icon_path), "%s/icon.png", app->path);
-                if (!app->icon) {
-                    //printf("Loading icon for app: %s\n", app->name);
-                    app->icon = XuiImgLoadFromFile(icon_path);
-
-                    if (!app->icon) {
-                        printf("[!] Failed to load icon for app: %s\n", app->name);
-                        continue;
-                    }
+				if (!app->btn) {
+					printf("[UI] Adding app %d: %s\n", i, applist->apps[i].name);
+					
+					snprintf(icon_path, sizeof(icon_path), "%s/icon.png", app->path);
+					if (!app->icon) {
+					    //printf("Loading icon for app: %s\n", app->name);
+					    app->icon = XuiImgLoadFromFile(icon_path);
+					
+					    if (!app->icon) {
+					        printf("[!] Failed to load icon for app: %s\n", app->name);
+					        continue;
+					    }
+					}
+					
+					int col = bi % grid_w;
+					int row = bi / grid_w;
+					unsigned int x = col * cell_w + GRID_MARGIN;
+					unsigned int y = row * cell_h + GRID_MARGIN;
+					
+					app->btn = XuiCreateButton(state->root, x, y, btn_w, btn_h);
+					if (!app->btn) {
+                    	printf("[!] Failed to create button");
+                    	continue;
+                	}
+                	
+					XuiButtonStat* btn_stat = malloc(sizeof(XuiButtonStat));
+					XuiButtonStat* btn_stat_pressed = malloc(sizeof(XuiButtonStat));
+					if (!btn_stat || !btn_stat_pressed) {
+					    printf("[!] malloc fail");
+					    continue;
+					}
+					
+					
+					*btn_stat = (XuiButtonStat){
+					    .img = app->icon,
+					    .img_style = XUI_BG_CENTER,
+					    .btn_round = 1
+					};
+					
+					*btn_stat_pressed = *btn_stat;
+					btn_stat_pressed->btn_bg = icon_press_background;
+					
+					if (XuiButtonSetStat(app->btn, XUI_BTN_NORMAL, btn_stat) != 0 || XuiButtonSetStat(app->btn, XUI_BTN_PRESSED, btn_stat_pressed) != 0) {
+					    printf("[!] Failed to set button stat");
+					    free(btn_stat);
+					    continue;
+					}
+					
+					XuiButtonSetKey(app->btn, bi | GRID_KEYCODE);
                 }
-
-                int col = bi % grid_w;
-                int row = bi / grid_w;
-                unsigned int x = col * cell_w + GRID_MARGIN;
-                unsigned int y = row * cell_h + GRID_MARGIN;
-
-                XuiWindow *btn = XuiCreateButton(state->root, x, y, btn_w, btn_h);
-                if (!btn) {
-                    printf("[!] Failed to create button");
-                    continue;
-                }
-
-
-                XuiButtonStat* btn_stat = malloc(sizeof(XuiButtonStat));
-                XuiButtonStat* btn_stat_pressed = malloc(sizeof(XuiButtonStat));
-                if (!btn_stat || !btn_stat_pressed) {
-                    printf("[!] malloc fail");
-                    continue;
-                }
-
-
-                *btn_stat = (XuiButtonStat){
-                    .img = app->icon,
-                    .img_style = XUI_BG_CENTER,
-                    .btn_round = 1
-                };
                 
-				*btn_stat_pressed = *btn_stat;
-				btn_stat_pressed->btn_bg = icon_press_background;
-
-                if (XuiButtonSetStat(btn, XUI_BTN_NORMAL, btn_stat) != 0 || XuiButtonSetStat(btn, XUI_BTN_PRESSED, btn_stat_pressed) != 0) {
-                    printf("[!] Failed to set button stat");
-                    free(btn_stat);
-                    continue;
-                }
-
-                XuiButtonSetKey(btn, bi | GRID_KEYCODE);
-                XuiShowWindow(btn, 1, 0);
+                XuiShowWindow(app->btn, 1, 0);
             }
         }
     } else {
@@ -288,9 +304,11 @@ UIResult initui(ui_funcs* funcs, AppList *applist)
     XuiOpen(sizeof(xui_argv) / sizeof(xui_argv[0]), xui_argv);
 
     state.root = XuiRootCanvas();
+    XuiCanvasSetBackground(state.root, XUI_BG_NORMAL, 0, white);
     state.font = XuiCreateFont("/usr/font/tm_font", 0, XUI_FONT_GREY);
     state.statusbar = XuiStatusbarCanvas();
     state.statusbar_battery = 0;
+    draw_statusbar(&state, true);
     
     grid_w = state.root->width / (64+GRID_MARGIN);
 	grid_h = (state.root->height-32) / (64+GRID_MARGIN);
@@ -334,10 +352,8 @@ UIResult initui(ui_funcs* funcs, AppList *applist)
                 }
                 printf("[UI] page: %d/%d\n", state.page, max_page);
             } else if (key == (XUI_KEYCLEAR)) {
-                destroyui(&state);
                 funcs->OsSysSleepEx(1);
             } else if (key == (XUI_KEYENTER + XUI_KEYCLEAR)) {
-                destroyui(&state);
                 int supply = funcs->OsCheckPowerSupply();
                 printf("Result: suspend - power supply: %d\n", supply);
                 if (supply == POWER_BATTERY) {
