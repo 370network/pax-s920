@@ -7,8 +7,6 @@
 #include <sys/mman.h>
 #include <unistd.h>
 
-#define PROLIN_PROP_MAGIC   0x504F5250u /* "PROP" */
-#define PROLIN_PROP_VERSION 0x45434F76u /* "ECOv" */
 #define PROLIN_PROP_SIZE    0x8000u
 
 typedef struct {
@@ -34,11 +32,6 @@ static inline prolin_prop_area_t *prolin_prop_map(void) {
 	if (area == MAP_FAILED)
 		return NULL;
 
-	if (area->magic != PROLIN_PROP_MAGIC || area->version != PROLIN_PROP_VERSION) {
-		munmap(area, PROLIN_PROP_SIZE);
-		return NULL;
-	}
-
 	return area;
 }
 
@@ -46,7 +39,7 @@ static inline const prolin_prop_entry_t *prolin_getprop_find(const char *name) {
 	prolin_prop_area_t *area = prolin_prop_map();
 	if (!area || !name)
 		return NULL;
-	
+
 	size_t len = strlen(name);
 	const char *base = (const char *)area;
 
