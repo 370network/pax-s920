@@ -35,7 +35,7 @@ build_clean()  {
 
 build_header() {
 	printf '\n%s\n' '========================================'
-	printf        '           370network paxdevs\n\n'
+	printf        '           370network paxpkgs\n\n'
 	printf        "  Building package: $PKG_NAME\n"
 	printf        "  Description: $PKG_DESC\n"
 	printf        "  Version: $PKG_VER\n"
