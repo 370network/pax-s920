@@ -164,6 +164,8 @@ int OsUninstallFile(const char *AppName, int FileType);
 int OsFirmwareGetVersion(char *Version, int Size);
 int OsFirmwareUpgrade(const char *FwFileName);
 void OsSaveCrashReport(int sig);
+int OsRegGetValue(const char *Key, char *Value);
+int OsRegSetValue(const char *Key, const char *Value);
 
 /*--------------------------------------------
  * Function Prototypes - PED
