@@ -31,6 +31,9 @@ toolchain/include/SDL2
 toolchain/include/lib
 toolchain/include/include
 toolchain/paxroot/ssl
+toolchain/paxroot/data/
+toolchain/paxroot/etc/
+toolchain/paxroot/sbin/
 #static + packaging tools
 toolchain/sbin
 toolchain/.*
