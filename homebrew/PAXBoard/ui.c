@@ -13,6 +13,7 @@
 #include <sys/mman.h>
 #include <math.h>
 #include "apploader.h"
+#include <prop.h>
 
 int grid_w = 0;
 int grid_h = 0;
@@ -266,12 +267,10 @@ void draw_grid(ui_state *state) {
 
 UIResult initui(ui_funcs* funcs, AppList *applist)
 {
-	char rotation[3] = "0";
-	FILE *fp = popen("getprop ro.fac.lcd.rotate", "r");
-	if (fp) {
-		fscanf(fp, "%15s", rotation);
-		pclose(fp);
-	}
+	char rotation[3];
+	const prolin_prop_entry_t *prop = prolin_getprop_find("ro.fac.lcd.rotate");
+	if (!prop || prolin_getprop_read(prop, rotation) <= 0)
+		strcpy(rotation, "0");
 	char rotate_arg[32];
 	snprintf(rotate_arg, sizeof(rotate_arg), "ROTATE=%s", rotation);
 	printf("[UI] Setting XUI rotation to %s\n", rotation);
