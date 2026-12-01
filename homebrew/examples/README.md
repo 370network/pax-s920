@@ -1,5 +1,7 @@
 # Tests
-popisy testov + samostatné buildy, v inom prípade radšej použiť build.sh/make
+original examples and test, built on old foundations and old assumptions that have been ever since replaced with better usages in other homebrew
+
+TODO: rewrite the tests with current principles :)
 
 ## osal_test.c
 testuvačka pre osal funkcie, mení jas od 0 do 10, vyžaduje loader aby nastavil `LD_PRELOAD=/usr/lib/libosal.so` alebo v telnete pustiť skrz `LD_PRELOAD=/usr/lib/libosal.so L;`
@@ -12,7 +14,3 @@ testuvačka pre xui funkcie, vykreslí xui okno, vykreslí statusbar s 8 ikonami
 
 `arm-none-linux-gnueabi-gcc -fPIC -nostartfiles -shared -include prolin_printf.h xui_test.c -o xui_test.so`
 
-## magstripe-reader.c
-testuvačka na načítaní magstripe karty a výpis informácií o trackoch (ktoré aj vytlačí)
-
-`arm-none-linux-gnueabi-gcc -fPIC -nostartfiles -shared -include prolin_printf.h main.c -o osal_test.s` 

@@ -1,4 +1,0 @@
-name: App Example
-version: 1.0.0
-author: 370network
-description: Example App

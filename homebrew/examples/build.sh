@@ -1,0 +1,56 @@
+#!/bin/sh
+# build.sh - Morc @ 370network
+. $PAXPATH/homebrew/build_helper.sh
+
+PKG_NAME="LibOSAL Test"
+PKG_DESC="A very simple example app that tests the Prolin OSAL library"
+PKG_VER="1.0.0"
+PKG_AUTHOR="HiImMilan & Morc @ 370network"
+PKG_ISAPP=1
+
+_build() {
+	if [ ! -f osal_test.so ]; then
+		make -j$(nproc)
+	fi
+}
+
+_packaging() {
+	cp osal_icon.png $PKG_APP_DIR/icon.png
+	cp "osal_test.so" "$PKG_APP_DIR/$_pkg_name.so"
+}
+
+build_header
+
+build
+
+package_init
+
+packaging
+
+package_create
+
+
+
+PKG_NAME="LibXUI Test"
+PKG_DESC="A very simple example app that tests the Prolin XUI library"
+
+_build() {
+	if [ ! -f xui_test.so ]; then
+		make -j$(nproc)
+	fi
+}
+
+_packaging() {
+	cp xui_icon.png $PKG_APP_DIR/icon.png
+	cp "xui_test.so" "$PKG_APP_DIR/$_pkg_name.so"
+}
+
+build_header
+
+build
+
+package_init
+
+packaging
+
+package_create

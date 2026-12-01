@@ -9,10 +9,12 @@ all: $(TARGETS)
 
 %.so: %.o
 	$(CC) $(CFLAGS) -o $@ $^
-	$(STRIP) $@
+	#following patchelf is a workaround to make our app look
+	#specifically for osal on an absolute path to prevent collisions with our root
+	patchelf --replace-needed libosal.so /usr/lib/libosal.so $@
 
 %.o: %.c
-	$(CC) $(CFLAGS) -include prolin_printf.h -c $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJS) $(TARGETS)

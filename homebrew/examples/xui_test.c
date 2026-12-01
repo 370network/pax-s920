@@ -1,6 +1,11 @@
 #include "xui.h"
+#include <stddef.h>
 
 int xui_result = 0;
+
+static const XuiColor cyan = { .b = 255, .g = 255, .r = 0, .a = 255 };
+static const XuiColor white = { .b = 255, .g = 255, .r = 255, .a = 255 };
+static const XuiColor black = { .b = 0, .g = 0, .r = 0, .a = 255 };
 
 int _init()
 {
@@ -26,7 +31,7 @@ int _init()
 	//statusbar + eight 19x9 icons
 	XuiWindow *statusbar;
 	statusbar = XuiStatusbarCanvas();
-	XuiCanvasSetBackground(statusbar, XUI_BG_NORMAL, NULL, XuiColor(255, 0, 255, 255));
+	XuiCanvasSetBackground(statusbar, XUI_BG_NORMAL, NULL, cyan);
 	XuiSetStatusbarIcon(0, "/usr/share/tm/tm_icon_pageup.bmp");
 	XuiSetStatusbarIcon(1, "/usr/share/tm/tm_icon_pagedown.bmp");
 	XuiSetStatusbarIcon(2, "/usr/share/tm/tm_icon_right.bmp");
@@ -36,25 +41,25 @@ int _init()
 	XuiSetStatusbarIcon(6, "/usr/share/tm/tm_icon_pageup.bmp");
 	XuiSetStatusbarIcon(7, "/usr/share/tm/tm_icon_pagedown.bmp");
 
-	XuiCanvasSetBackground(root, XUI_BG_NORMAL, bg, XuiColor(255, 255, 255, 255));
+	XuiCanvasSetBackground(root, XUI_BG_NORMAL, bg, white);
 	usleep(250000);
-	XuiCanvasSetBackground(root, XUI_BG_TILE, bg, XuiColor(255, 255, 255, 255));
+	XuiCanvasSetBackground(root, XUI_BG_TILE, bg, white);
 	usleep(250000);
-	XuiCanvasSetBackground(root, XUI_BG_CENTER, bg, XuiColor(255, 255, 255, 255));
+	XuiCanvasSetBackground(root, XUI_BG_CENTER, bg, white);
 	usleep(250000);
-	XuiCanvasSetBackground(root, XUI_BG_FOUR_CORNER, bg, XuiColor(255, 255, 255, 255));
+	XuiCanvasSetBackground(root, XUI_BG_FOUR_CORNER, bg, white);
 	usleep(250000);
-	XuiCanvasSetBackground(root, XUI_BG_NORMAL, NULL, XuiColor(255, 255, 255, 255));
+	XuiCanvasSetBackground(root, XUI_BG_NORMAL, NULL, white);
 	
 	XuiClearArea(root, 0, 0, 239, 288);
-	xui_result = XuiCanvasDrawText(root, (240-XuiTextWidth(font, 5, "Xui testuvacka")) / 2, 140, 5, font, 0, XuiColor(255, 0, 0, 0), "Xui testuvacka");
+	xui_result = XuiCanvasDrawText(root, (240-XuiTextWidth(font, 5, "Xui testuvacka")) / 2, 140, 5, font, 0, black, "Xui testuvacka");
 	if(xui_result != 0)
 	{
 		printf("XuiCanvasDrawText error: %d\n", xui_result);
 	}
 	
 	char* statusbar_text = "370network";
-	XuiCanvasDrawText(statusbar, (240-XuiTextWidth(font, 1, statusbar_text)) / 2, 25, 1, font, 0, XuiColor(255, 0, 0, 0), statusbar_text);	
+	XuiCanvasDrawText(statusbar, (240-XuiTextWidth(font, 1, statusbar_text)) / 2, 25, 1, font, 0, black, statusbar_text);	
 	
 
 
