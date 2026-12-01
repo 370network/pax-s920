@@ -3,7 +3,7 @@
 . $PAXPATH/homebrew/build_helper.sh
 
 PKG_NAME="avahi"
-PKG_DESC="Avahi is a system which facilitates service discovery on a local network via the mDNS/DNS-SD protocol suite"
+PKG_DESC="Device discovery via the mDNS/DNS-SD protocol"
 PKG_VER="0.8"
 PKG_AUTHOR="Lennart Poettering, Trent Lloyd et al"
 PKG_DEPENDS="libexpat libdaemon"
