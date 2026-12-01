@@ -5,6 +5,10 @@
 
    This thing's existence is rather funny, but that's a topic
    for another day.
+
+   The following code is thereby based on
+     https://android.googlesource.com/platform/system/core.git/+/tools_r22/toolbox/getprop.c
+   which is licensed under the BSD license.
 */
 
 #include <stdio.h>
