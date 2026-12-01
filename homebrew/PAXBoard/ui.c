@@ -13,7 +13,6 @@
 #include <sys/mman.h>
 #include <math.h>
 #include "apploader.h"
-#include <prop.h>
 
 int grid_w = 0;
 int grid_h = 0;
@@ -33,7 +32,6 @@ static const XuiColor icon_press_background = { .b = 0, .g = 0, .r = 255, .a = 3
 static char battery_status_text_old[BATT_STATUS_TEXT_LEN];
 
 typedef struct {
-    ui_funcs *funcs;
     AppList *applist;
     XuiWindow *root;
     XuiFont *font;
@@ -129,7 +127,7 @@ void draw_statusbar(ui_state *state, bool first) {
 	// XuiSetStatusbarIcon(7, "/usr/share/tm/tm_icon_pagedown.bmp");
 
     //Compute the battery text
-    battery_state = (state->funcs->OsCheckPowerSupply() == POWER_BATTERY) ? ' ' : '+';
+    battery_state = (OsCheckPowerSupply() == POWER_BATTERY) ? ' ' : '+';
     file_battery_status = fopen("/sys/class/power_supply/battery/capacity","r");
     memset(battery_level, 0, BATT_STATUS_TEXT_LEN);
     if (file_battery_status == NULL || fgets(battery_level, 4, file_battery_status) == NULL) {
@@ -281,14 +279,12 @@ void draw_grid(ui_state *state) {
     }
 }
 
-UIResult initui(ui_funcs* funcs, AppList *applist)
+UIResult initui(AppList *applist)
 {
 	char rotation[3];
-	const prolin_prop_entry_t *prop = prolin_getprop_find("ro.fac.lcd.rotate");
-	if (!prop || prolin_getprop_read(prop, rotation) <= 0)
-		strcpy(rotation, "0");
-	char rotate_arg[32];
-	snprintf(rotate_arg, sizeof(rotate_arg), "ROTATE=%s", rotation);
+	char rotate_arg[32] = "ROTATE=0";
+	if (OsRegGetValue("ro.fac.lcd.rotate", rotation) > 0)
+		snprintf(rotate_arg, sizeof(rotate_arg), "ROTATE=%s", rotation);
 	printf("[UI] Setting XUI rotation to %s\n", rotation);
 
 	//Each tick @ 33ms sleep (~30fps)
@@ -297,7 +293,6 @@ UIResult initui(ui_funcs* funcs, AppList *applist)
     int statusbar_ticks = 0;
     char *xui_argv[] = {rotate_arg, "STATUSBAR=32"};
 
-    state.funcs = funcs;
     state.page = 0;
     state.applist = applist;
 
@@ -352,19 +347,19 @@ UIResult initui(ui_funcs* funcs, AppList *applist)
                 }
                 printf("[UI] page: %d/%d\n", state.page, max_page);
             } else if (key == (XUI_KEYCLEAR)) {
-                funcs->OsSysSleepEx(1);
+                OsSysSleepEx(1);
             } else if (key == (XUI_KEYENTER + XUI_KEYCLEAR)) {
-                int supply = funcs->OsCheckPowerSupply();
+                int supply = OsCheckPowerSupply();
                 printf("Result: suspend - power supply: %d\n", supply);
                 if (supply == POWER_BATTERY) {
                     //Deep sleep
-                    funcs->OsSysSleepEx(2);
+                    OsSysSleepEx(2);
                 } else {
                     //Plugged in so just shut the screen, or will wake up again
                     //We do in loop since keycombo enter can wakeup
                     for (int s = 0; s < 6; s++) {
-                        funcs->OsSysSleepEx(1);
-                        funcs->OsSleep(250);
+                        OsSysSleepEx(1);
+                        OsSleep(250);
                     }
                 }
             } else if (key == (XUI_KEYENTER + XUI_KEYCANCEL)) {
@@ -407,7 +402,7 @@ UIResult initui(ui_funcs* funcs, AppList *applist)
                     launch_app_applist(&state, state.autolaunch_app);
                 }
             }
-            funcs->OsSleep(33);
+            OsSleep(33);
         }
     }
 

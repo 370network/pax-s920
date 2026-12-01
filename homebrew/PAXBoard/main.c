@@ -12,6 +12,7 @@
 #include <osal.h>
 
 #include "xui.h"
+#include "osal.h"
 #include "app.h"
 #include "applist.h"
 #include "ui.h"
@@ -66,17 +67,7 @@ void scan_dir_apps(AppList *list, const char* base_path) {
 
 int _init()
 {
-    printf("PAXBoard v1.2\n");
-    
-    //Load libosal stuff
-    ui_funcs funcs;
-    void *libosal = dlopen("/usr/lib/libosal.so", RTLD_LAZY);
-    if (libosal) {
-        funcs.OsSleep = dlsym(libosal, "OsSleep");
-        funcs.OsSysSleepEx = dlsym(libosal, "OsSysSleepEx");
-        funcs.OsCheckPowerSupply = dlsym(libosal, "OsCheckPowerSupply");
-        funcs.OsUmount = dlsym(libosal, "OsUmount");
-    }
+    printf("PAXBoard v1.3\n");
     
     AppList list;
     initAppList(&list);
@@ -113,10 +104,10 @@ int _init()
     printf("[MAIN] Initializing UI...\n");
     int running = 1;
     while (running) {
-        switch (initui(&funcs, &list)) {
+        switch (initui(&list)) {
             case UI_RESULT_RELAUNCH:
                 printf("Result: relaunch\n");
-                funcs.OsSleep(100); //In case a key is pressed when app exited
+                OsSleep(100); //In case a key is pressed when app exited
                 XuiClearKey();
                 break;
             case UI_RESULT_EXIT:
@@ -126,7 +117,7 @@ int _init()
         }
     }
 
-    funcs.OsUmount("/mnt/sdcard", 0);
+    OsUmount("/mnt/sdcard", 0);
 
     exit(0);
 }

@@ -4,7 +4,7 @@
 
 PKG_NAME="PAXBoard"
 PKG_DESC="Homebrew Launcher"
-PKG_VER="1.2"
+PKG_VER="1.3"
 PKG_AUTHOR="370network"
 
 _build() {

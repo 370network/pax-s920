@@ -7,13 +7,6 @@ extern "C" {
 
 #include <xui.h>
 #include "applist.h"
-    
-typedef struct {
-    void (*OsSleep)(unsigned int);
-    int (*OsSysSleepEx)(int);
-    int (*OsCheckPowerSupply)(void);
-    int (*OsUmount)(char*, int);
-} ui_funcs;
 
 typedef enum {
     UI_RESULT_NONE = 0,
@@ -21,7 +14,7 @@ typedef enum {
     UI_RESULT_EXIT = 2
 } UIResult;
 
-UIResult initui(ui_funcs *funcs, AppList *applist);
+UIResult initui(AppList *applist);
 
 #ifdef __cplusplus
 }
