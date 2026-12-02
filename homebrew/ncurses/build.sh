@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/sh
 # build.sh - Morc @ 370network
 . $PAXPATH/homebrew/build_helper.sh
 
@@ -24,17 +24,30 @@ _build() {
 	fi
 }
 
-_packaging() {
-	cp -P "$PREFIX/lib/libncursesw.so" "$PKG_LIB_DIR"
-	cp -P "$PREFIX/lib/libncursesw.so.6" "$PKG_LIB_DIR"
-	cp -P "$PREFIX/lib/libncursesw.so.6.6" "$PKG_LIB_DIR"
-	mkdir -p "$PKG_BASE_DIR/etc/terminfo/v"
-	mkdir -p "$PKG_BASE_DIR/etc/terminfo/x"
-	mkdir -p "$PKG_BASE_DIR/etc/terminfo/l"
-	cp -P "$PREFIX/share/terminfo/l/linux" "$PKG_BASE_DIR/etc/terminfo/l/"
-	cp -P "$PREFIX/share/terminfo/v/vt220" "$PKG_BASE_DIR/etc/terminfo/v/"
-	cp -P "$PREFIX/share/terminfo/x/xterm-256color" "$PKG_BASE_DIR/etc/terminfo/x/"
+
+_stage_terminfo() {
+    letter="${1%"${1#?}"}"
+    hex=$(printf '%02x' "'$letter")
+
+    # check if "letter"-based path exists, fall back to hex path otherwise
+    src="$PREFIX/share/terminfo/$letter/$1"
+    [ -f "$src" ] || src="$PREFIX/share/terminfo/$hex/$1"
+
+    # pax will always get "letter" path
+    mkdir -p "$PKG_BASE_DIR/etc/terminfo/$letter/"
+    cp -P "$src" "$PKG_BASE_DIR/etc/terminfo/$letter/"
 }
+
+_packaging() {
+    cp -P "$PREFIX/lib/libncursesw.so" "$PKG_LIB_DIR"
+    cp -P "$PREFIX/lib/libncursesw.so.6" "$PKG_LIB_DIR"
+    cp -P "$PREFIX/lib/libncursesw.so.6.6" "$PKG_LIB_DIR"
+
+    _stage_terminfo linux
+    _stage_terminfo vt220
+    _stage_terminfo xterm-256color
+}
+
 
 build_header
 
