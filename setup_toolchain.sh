@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 # setup_toolchain.sh - Morc @ 370network
 # 2nd revision | 2026
 

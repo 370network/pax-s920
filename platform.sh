@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 # platform.sh - Morc @ 370network
 # middleware identification boilerplate used in other scripts
 
