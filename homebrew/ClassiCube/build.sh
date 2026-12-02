@@ -6,6 +6,8 @@ PKG_NAME="ClassiCube"
 PKG_DESC="Custom Minecraft Classic compatible client written in C"
 PKG_VER="1.3.9"
 PKG_AUTHOR="UnknownShadow200 and contributors & Morc @ 370network"
+PKG_LICENSE="BSD-3-Clause"
+PKG_URL="https://www.classicube.net"
 PKG_DEPENDS="SDL2"
 PKG_ISAPP=1
 

@@ -6,6 +6,8 @@ PKG_NAME="libapk"
 PKG_DESC="Alpine Package Keeper - library"
 PKG_VER="3.0.9-r0"
 PKG_AUTHOR="Alpine Linux Project & Morc <morc@370.network>"
+PKG_LICENSE="GPL-2.0-only"
+PKG_URL="https://gitlab.alpinelinux.org/alpine/apk-tools"
 
 _build() {
 	git clone https://github.com/alpinelinux/apk-tools.git repo

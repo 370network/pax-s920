@@ -6,6 +6,8 @@ PKG_NAME="FreeType"
 PKG_DESC="Library used to render text onto bitmaps"
 PKG_VER="2.4.8"
 PKG_AUTHOR="FreeType contributors"
+PKG_LICENSE="FTL OR GPL-2.0-or-later"
+PKG_URL="https://freetype.org"
 
 build_dependency "zlib"
 

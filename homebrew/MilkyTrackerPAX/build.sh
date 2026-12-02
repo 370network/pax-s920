@@ -6,6 +6,8 @@ PKG_NAME="MilkyTrackerPAX"
 PKG_DESC="Your favorite excel music player for a payment terminal"
 PKG_VER="0.90.87"
 PKG_AUTHOR="MilkyTracker contributors, Morc @ 370network"
+PKG_LICENSE="GPL-3.0-or-later"
+PKG_URL="https://milkytracker.org"
 PKG_DEPENDS="SDL"
 PKG_ISAPP=1
 

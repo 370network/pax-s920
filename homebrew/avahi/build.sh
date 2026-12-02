@@ -6,6 +6,8 @@ PKG_NAME="avahi"
 PKG_DESC="Device discovery via the mDNS/DNS-SD protocol"
 PKG_VER="0.8"
 PKG_AUTHOR="Lennart Poettering, Trent Lloyd et al"
+PKG_LICENSE="LGPL-2.1-or-later"
+PKG_URL="https://avahi.org"
 PKG_DEPENDS="libexpat libdaemon"
 
 build_dependency "libexpat"

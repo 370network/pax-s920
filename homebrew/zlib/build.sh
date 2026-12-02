@@ -6,6 +6,8 @@ PKG_NAME="zlib"
 PKG_DESC="A free, general-purpose, legally unencumbered lossless data-compression library"
 PKG_VER="1.2.7"
 PKG_AUTHOR="Jean-Loup Gailly, Mark Adler et al"
+PKG_LICENSE="Zlib"
+PKG_URL="https://zlib.net"
 
 _build() {
 	if [ ! -f zlib.tar.gz ]; then

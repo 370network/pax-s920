@@ -6,6 +6,8 @@ PKG_NAME="Basilisk II"
 PKG_DESC="Macintosh 68k Emulator"
 PKG_VER="1.0"
 PKG_AUTHOR="Christian Bauer et al, Adam and Morc @ 370network"
+PKG_LICENSE="GPL-2.0-or-later"
+PKG_URL="https://basilisk.cebix.net"
 PKG_ISAPP=1
 PKG_DEPENDS="SDL gmp mpfr"
 

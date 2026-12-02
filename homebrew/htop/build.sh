@@ -6,6 +6,8 @@ PKG_NAME="htop"
 PKG_DESC="Interactive process viewer"
 PKG_VER="3.5.3"
 PKG_AUTHOR="Hisham Muhammad & htop developer team"
+PKG_LICENSE="GPL-2.0-or-later"
+PKG_URL="https://htop.dev"
 PKG_DEPENDS="ncurses"
 
 _build() {

@@ -6,6 +6,8 @@ PKG_NAME="libdaemon"
 PKG_DESC="Lightweight C library that eases the writing of UNIX daemons"
 PKG_VER="0.14"
 PKG_AUTHOR="Lennart Poettering"
+PKG_LICENSE="LGPL-2.1-or-later"
+PKG_URL="https://0pointer.de/lennart/projects/libdaemon/"
 
 _build() {
 	if [ ! -f $PKG_NAME.tar.gz ]; then

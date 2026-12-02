@@ -6,6 +6,8 @@ PKG_NAME="Rockbox"
 PKG_DESC="Rockbox is a free replacement firmware for digital music players"
 PKG_VER="4.0"
 PKG_AUTHOR="The Rockbox Crew, Morc @ 370network"
+PKG_LICENSE="GPL-2.0-or-later"
+PKG_URL="https://www.rockbox.org"
 PKG_ISAPP=1
 PKG_DEPENDS="SDL2"
 

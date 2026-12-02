@@ -6,7 +6,8 @@ PKG_NAME="libevent"
 PKG_DESC="Library that provides asynchronous event notification"
 PKG_VER="2.0.22"
 PKG_AUTHOR="Azat Khuzhin, Mark Ellzey, Nick Mathewson, Niels Provos et al"
-
+PKG_LICENSE="BSD-3-Clause"
+PKG_URL="https://libevent.org"
 
 _build() {
 	if [ ! -f $PKG_NAME-$PKG_VER.tar.gz ]; then

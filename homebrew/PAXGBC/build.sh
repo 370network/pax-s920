@@ -6,6 +6,8 @@ PKG_NAME="PAXGBC"
 PKG_DESC="Game Boy Color Emulator"
 PKG_VER="1.0.0"
 PKG_AUTHOR="rhgndf"
+PKG_LICENSE="MIT"
+PKG_URL="https://github.com/rhgndf/paxgbc"
 PKG_ISAPP=1
 
 _build() {

@@ -6,6 +6,8 @@ PKG_NAME="mpfr"
 PKG_DESC="C library for multiple-precision floating-point computations with correct rounding"
 PKG_VER="4.2.2"
 PKG_AUTHOR="GNU Project"
+PKG_LICENSE="LGPL-3.0-or-later"
+PKG_URL="https://www.mpfr.org"
 
 _build() {
 	if [ ! -f mpfr.tar.xz ]; then

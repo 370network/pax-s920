@@ -6,6 +6,8 @@ PKG_NAME="mobapp-game"
 PKG_DESC="A crossplatform game based on emini physics engine"
 PKG_VER="0.9.8"
 PKG_AUTHOR="vipaoL, packaged by Morc @ 370network"
+PKG_LICENSE="GPL-3.0"
+PKG_URL="https://github.com/vipaoL/mobapp-game"
 PKG_DEPENDS="java8-jre libXrender"
 PKG_ISAPP=1
 

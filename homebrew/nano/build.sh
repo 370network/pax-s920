@@ -6,6 +6,8 @@ PKG_NAME="nano"
 PKG_DESC="GNU nano (Nano's ANOther editor, or Not ANOther editor) is an enhanced clone of the Pico text editor"
 PKG_VER="9.3"
 PKG_AUTHOR="Chris Allegretta"
+PKG_LICENSE="GPL-3.0-or-later"
+PKG_URL="https://www.nano-editor.org"
 PKG_DEPENDS="ncurses"
 
 _build() {

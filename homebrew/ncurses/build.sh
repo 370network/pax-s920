@@ -6,6 +6,8 @@ PKG_NAME="ncurses"
 PKG_DESC="System V Release 4.0 curses emulation library"
 PKG_VER="6.6"
 PKG_AUTHOR="Thomas E. Dickey"
+PKG_LICENSE="X11"
+PKG_URL="https://invisible-island.net/ncurses/"
 
 _build() {
 	if [ ! -f $PKG_NAME.tar.gz ]; then

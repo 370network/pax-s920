@@ -5,6 +5,8 @@
 PKG_NAME="SDL"
 PKG_DESC="Development library designed to provide low level access to audio, keyboard, mouse, joystick and graphics"
 PKG_VER="1.2.16"
+PKG_LICENSE="LGPL-2.1-or-later"
+PKG_URL="https://www.libsdl.org"
 PKG_AUTHOR="Sam Lantinga & Morc <morc@370.network>"
 
 _build() {

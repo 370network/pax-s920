@@ -6,6 +6,8 @@ PKG_NAME="libexpat"
 PKG_DESC="Stream-oriented XML parser library written in C"
 PKG_VER="2.11.0"
 PKG_AUTHOR="Expat development team"
+PKG_LICENSE="MIT"
+PKG_URL="https://libexpat.github.io"
 
 _build() {
 	if [ ! -f $PKG_NAME.tar.gz ]; then

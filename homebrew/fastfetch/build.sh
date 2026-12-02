@@ -6,6 +6,8 @@ PKG_NAME="fastfetch"
 PKG_DESC="Like neofetch, but much faster because written in C"
 PKG_VER="2.72.0"
 PKG_AUTHOR="Linus Dierheimer, Carter Li and contributors"
+PKG_LICENSE="MIT"
+PKG_URL="https://github.com/fastfetch-cli/fastfetch"
 
 _build() {
 	if [ ! -f $PKG_NAME.tar.gz ]; then
