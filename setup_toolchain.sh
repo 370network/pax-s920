@@ -10,7 +10,7 @@ echo "=================="
 
 echo ""
 echo "[*] System info:"
-eval "$(/bin/sh platform.sh)"
+eval "$(/usr/bin/env bash platform.sh)"
 echo "$env_platform $env_distro on $env_arch"
 
 check_package_dpkg(){

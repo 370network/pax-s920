@@ -27,7 +27,7 @@ fi
 export PAXPATH
 
 #get platform
-eval "$(/bin/sh "$PAXPATH/platform.sh")"
+eval "$(/usr/bin/env bash "$PAXPATH/platform.sh")"
 
 #load xcb client
 case "$env_distro" in

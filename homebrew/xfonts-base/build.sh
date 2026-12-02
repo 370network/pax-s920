@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 # build.sh - Morc @ 370network
 . $PAXPATH/homebrew/build_helper.sh
 
