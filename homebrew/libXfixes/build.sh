@@ -8,7 +8,7 @@ PKG_VER="6.0.2"
 PKG_AUTHOR="X.Org Foundation"
 PKG_DEPENDS="libX11"
 
-build_dependency "libx11"
+build_dependency "libX11"
 
 _build() {
 	if [ ! -f $PKG_NAME.tar.gz ]; then
