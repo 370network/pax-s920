@@ -10,7 +10,7 @@ echo "=================="
 
 echo ""
 echo "[*] System info:"
-eval "$(bash platform.sh)"
+eval "$(/bin/sh platform.sh)"
 echo "$env_platform $env_distro on $env_arch"
 
 check_package_dpkg(){
@@ -368,8 +368,9 @@ setup_xcb(){
 	else
 		echo "XCB client setup"
 		python3 -m venv xcb
-		source xcb/bin/activate
-		python3 -m pip install pyserial
+		cd xcb/
+		source ./bin/activate
+		python3 -m pip install .
 	fi
 }
 
