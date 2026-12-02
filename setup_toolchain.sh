@@ -338,7 +338,7 @@ else
 		if [ "$env_arch" == "armv6" ]; then #stubborn annoying arm naming schemes
 			$env_arch="armhf"
 		fi
-        	curl -o cache/apk-tools.apk -L -O https://dl-cdn.alpinelinux.org/alpine/latest-stable/main/$env_arch/apk-tools-static-3.0.9-r0.apk
+        	curl -o cache/apk-tools.apk -L -O https://dl-cdn.alpinelinux.org/alpine/latest-stable/main/$env_arch/apk-tools-static-3.0.11-r0.apk
 	else
         	echo "Packaging tools cache already exists, continuing"
 	fi
