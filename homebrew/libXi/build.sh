@@ -8,8 +8,8 @@ PKG_VER="1.8.4"
 PKG_AUTHOR="X.Org Foundation"
 PKG_DEPENDS="libXext libXfixes"
 
-build_dependency "libxext"
-build_dependency "libxfixes"
+build_dependency "libXext"
+build_dependency "libXfixes"
 
 _build() {
 	if [ ! -f $PKG_NAME.tar.gz ]; then
