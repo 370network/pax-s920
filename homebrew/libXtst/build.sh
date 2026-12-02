@@ -8,7 +8,7 @@ PKG_VER="1.2.6"
 PKG_AUTHOR="X.Org Foundation"
 PKG_DEPENDS="libXi"
 
-build_dependency "libxi"
+build_dependency "libXi"
 
 _build() {
 	if [ ! -f $PKG_NAME.tar.gz ]; then
