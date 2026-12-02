@@ -9,8 +9,8 @@ PKG_AUTHOR="X.Org Foundation"
 PKG_DEPENDS="libXau libXdmcp"
 
 build_dependency "xcb-proto"
-build_dependency "libxau"
-build_dependency "libxdmcp"
+build_dependency "libXau"
+build_dependency "libXdmcp"
 build_dependency "libpthread-stubs"
 
 _build() {
