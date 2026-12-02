@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/sh
 # pax-build envset
 # 2nd revision | 2026
 
