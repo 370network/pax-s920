@@ -9,8 +9,8 @@ PKG_AUTHOR="tinycorelinux, stefan11111 & Morc <morc@370.network>"
 PKG_ISAPP=1
 PKG_DEPENDS="libXfont2 libXtst xfonts-base"
 
-build_dependency "libxfont2"
-build_dependency "libxtst"
+build_dependency "libXfont2"
+build_dependency "libXtst"
 
 _build() {
 	if [ ! -d repo ]; then
