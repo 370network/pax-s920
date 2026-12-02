@@ -7,7 +7,7 @@ PKG_DESC="Client-side C library for the X Rendering Extension (Render) in the X 
 PKG_VER="0.9.13"
 PKG_AUTHOR="X.Org Foundation"
 
-build_dependency "libx11"
+build_dependency "libX11"
 
 _build() {
 	if [ ! -f $PKG_NAME.tar.gz ]; then
