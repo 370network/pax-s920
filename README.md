@@ -1,111 +1,108 @@
 # ProlinOS/PAX toolchain build environment
-An All-In-One toolchain build environment suite for use with the PAX S920 payment terminals running the ProlinOS Linux-based operating systen.
-Beware that, by using this toolchain, you are already more than well aware of all required pre-requisites like the root process or other dependencies.
+> [!NOTE]
+> **Beware that, by using this toolchain, you are already more than well aware of all required pre-requisites like the root process or other dependencies.**
+>
+> If not, please proceed by reading our docs by following this link: ***currently none, coming soon*** 
 
-## setup instructions
-either download the repo from [this link](https://github.com/370network/pax-s920/archive/refs/heads/main.zip) and unpack it or just git clone if you already have git installed.
+An **All-In-One toolchain build environment** suite for use with the **PAX S920** *(or even other applicable)* payment terminals running the **ProlinOS** Linux-based operating systen.
+
+
+## Setup Instructions
+ 1. **Get the repo by following one of these options**
+* **Clone the repo using `git clone https://github.com/370network/pax-s920/`**
+
+  or
+  
+* **Download it from [this link](https://github.com/370network/pax-s920/archive/refs/heads/main.zip) and unpack it**
+
+ 2. **Enter the toolchain folder and continue with setup depending on your current operating system:**
 
 ### Android (Termux), Debian, Ubuntu, Fedora, Alpine, Nura (postmarketOS), Arch, Sailfish OS, openSUSE, FreeBSD and macOS
-our toolchain script includes all necessary checks to make sure you have all things needed, just run 
+<details>
+Our toolchain script includes **full support** for these systems/distributions, please proceed by running: 
 
 ```bash
 ./setup_toolchain.sh
 ```
 
+ 3. **After this continue with [Switching to the build environment](#switching-to-the-build-environment).**
+</details>
+
 ### NixOS
-NixOS wants to be special, so let's let it be so. Just run
+<details>
+NixOS wants to be special, so let's let it be so. Just run:
 
 ```bash
 nix-shell
+# wait for it to finish without issues and then continue with
 ./setup_toolchain.sh
 ```
+
+ 3. **After this continue with [Switching to the build environment](#switching-to-the-build-environment).**
+</details>
 
 ### Windows
-**build environment on Windows is supported, but highly experimental!**
+> [!WARNING]
+> **The build environment on Windows is supported, but highly experimental!**
 
-to get working directly on Windows, just open the **`windows.bat`** batch script file. The same applies for opening the build environment later on as well.
-Beware that you will have to run it multiple times, but it essentially combines everything the other systems need in an all in one solution.
+<details>  
+  
+To get working directly on **Windows**, just open the **`windows.bat`** batch script file. **The same applies for opening the build environment later on as well.**
 
-### common for all other platforms
-make sure you have `gcc`, `python3`, `python3-venv`, `git`, `swig`, `openssl` + devel, `qemu-user-static` installed and or their equivalents. Beware, that you are on your own as other platforms do not get any higher level of support.
+**Beware:** You will have to run it **multiple times**, but it essentially combines everything the other systems need in an all in one solution.
 
-```bash
-./setup_toolchain.sh
-```
+ 3. **After this continue with [Switching to the build environment](#switching-to-the-build-environment).**
+</details>
 
-## switching to the the build environment
+### Common for all other unsupported platforms
+<details>
+  
+Make sure you have `gcc`, `python3`, `python3-venv`, `git`, `cmake`, `qemu-user-static` + devel libraries installed and or their equivalents. **See the `setup_toolchain.sh` file for the full list.**
 
-continue *(or start on your next session)* with
+**Beware:** You are *on your own** as other platforms do **not** get any higher level of support!
+
+ 3. **After this continue with [Switching to the build environment](#switching-to-the-build-environment).**
+</details>
+
+## Switching to the build environment
+Continue *(or start on your next session)* with
 ```bash
 . ./env.sh
 ```
 
-## commands
-### paxreconfigure
-in case you plugged your terminal over USB or the IP/hostname changed, run this command to change the XCB settings
-```bash
-paxreconfigure
-```
+## Commands
+In case you **install the full toolchain** suite with the **XCB client**, you are getting access to **additional commands** for ease of use.
 
-you will be once again asked to either write the whole ***/dev/*** path of the PAX or the IP/hostname with the :5555 port
+These commands are intended for **manipulating with files** on your device, for example: **paxls**, **paxpull**, **paxpush**
 
-### paxdeployssh
-a handy command to install your public keys from ~/.ssh or from a specified file path
-```bash
-paxdeployssh 
-# or if you want to specify a file as well
-paxdeployssh ~/.ssh/id_ed25519.pub
-```
+**To see the whole command list, please check: [The XCB Client Command List](https://github.com/370network/prolin-xcb-client#commands)**
 
-### paxpush
-command for pushing files or directories from your host computer to the terminal
-- *supports tab autocompletion where available*
-```bash
-paxpush <local source 1> <local source 2> .. <pax destination>
-#eg. paxpush osal_test.c /data/app/MAINAPP/libosal.so
-```
+## Building and Installing Homebrew
+This is usually the **more advanced part** for those who really want to **build their own software**, which is also most likely the reason why you are setting up the toolchain.
 
-### paxpull
-commmand for pulling files or directories from your terminal to your host computer
-- *supports tab autocompletion where available*
-```bash
-paxpull <pax source> [optional: local destination]
-#eg. paxpull /usr/lib/libcbinder.so libcbinder.so
-```
+Most packages are distributed using **our package manager** which your device should or could have installed *(please consult the docs or ask your dealer for more information)*. This toolchain is fully capable of generating packages for the said package manager. We highly encourage you to share your community efforts with us, contribute your ports and new software with a [Pull Request](https://github.com/370network/pax-s920/pulls)!
 
-### paxls
-lists files on your payment terminal
-- *supports tab autocompletion where available*
-```bash
-paxls <pax directory>
-#eg. paxls /data/app/MAINAPP
-```
-
-### paxdump
-command for dumping the contents of your terminal
-```bash
-paxdump <dump name> [optional: device path to dump]
-#eg. paxdump mydump
-```
-
-The resulting dump will be stored in `dumps/<dump name>` inside the working directory.
-
-## building and installing homebrew
-this is usually the more advanced part for those who really want to build their own software,
 ~~for others there's the official way of distributing packages using the handy app package manager download using the homebrew downloader~~ (coming soon until the end of the year 2026)
 
-### building
-traverse into the `homebrew` folder, pick your desired port and run `./build.sh`, you should eventually end up with a built out unsigned apk file.
-you can either push out these packages to the device and install them with eg. `apk add paxDOOM_1.0.0.apk`, by making your repo with software
-or by upstreaming your homebrew with a pull request to our repo and we will include it in our homebrew repos for you
+### Building packages and homebrew
+ 1. **Traverse into the `homebrew` folder**
 
-### installing
-the recommended way usually is to push the folder with the same name into the apps folder on the desired place (internal storage or SD) of the terminal
+ 2. **Pick your desired port by going into its directory**
 
-***eg. `paxpush MilkyTrackerPAX /data/app/MAINAPP/apps/`***
+ 3. **Run `./build.sh`.**
 
-## additional official docs
-see [pax-docs](https://github.com/370network/pax-s920/tree/main/pax-docs)
+You should eventually end up with a finalized **pkg_output folder** and also the **apk package** *(if your platform supports packaging tooling)*.
 
-## headers
-see [toolchain/paxroot/include](https://github.com/370network/pax-s920/tree/main/toolchain/paxroot/include)
+### Installing packages and homebrew
+The recommended way usually is to **follow the instructions on screen** depending on the way you desire to install the built package.
+
+## Homebrew Build Materials
+Please **consult rest of the repository** for code usages for the parts of the payment terminals, we already include a bit of **reusable sample code** for this purpose.
+
+### Additional Official Documents
+See the [pax-docs](https://github.com/370network/pax-s920/tree/main/pax-docs) directory for more.
+
+### Headers
+We implemented **custom headers** for existing libraries or for additional functionality, which would be otherwise missing.
+
+See the [toolchain/paxroot/include](https://github.com/370network/pax-s920/tree/main/toolchain/paxroot/include) directory for more
