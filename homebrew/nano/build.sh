@@ -22,7 +22,7 @@ _build() {
 
 	if [ ! -f repo/src/nano ]; then
 		cd repo
-		CPPFLAGS="-I$PREFIX/include/ncursesw $CPPFLAGS" ./configure --prefix=$PREFIX --host=$HOST --enable-tiny --disable-nls
+		NCURSESW_CFLAGS="-I$PREFIX/include/ncursesw" NCURSESW_LIBS="-L$PREFIX/lib" ./configure --prefix=$PREFIX --host=$HOST --enable-tiny --disable-nls
 		make -j$(nproc) install
 	fi
 }
