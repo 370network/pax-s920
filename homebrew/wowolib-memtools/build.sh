@@ -3,9 +3,11 @@
 . $PAXPATH/homebrew/build_helper.sh
 
 PKG_NAME="wowolib memtools"
-PKG_DESC="Helpful memory utilites for testing"
+PKG_DESC="Helpful utilites for operating physical memory addresses"
 PKG_VER="1.0"
-PKG_AUTHOR="wowotech"
+PKG_AUTHOR="wowo <wowotech>"
+PKG_URL="https://www.wowotech.net/soft/186.html"
+PKG_LICENSE="GPL-2.0-or-later"
 
 _build() {
 	if [ ! -d repo ]; then

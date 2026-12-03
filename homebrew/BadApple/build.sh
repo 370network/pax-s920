@@ -7,6 +7,7 @@ PKG_DESC="Bad Apple Demo App"
 PKG_VER="1.0.0"
 PKG_AUTHOR="rhgndf"
 PKG_ISAPP=1
+PKG_URL="https://github.com/paxdevs/paxdemo"
 
 _build() {
 	if [ ! -d repo ]; then

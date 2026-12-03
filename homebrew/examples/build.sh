@@ -7,6 +7,8 @@ PKG_DESC="A very simple example app that tests the Prolin OSAL library"
 PKG_VER="1.0.0"
 PKG_AUTHOR="HiImMilan & Morc @ 370network"
 PKG_ISAPP=1
+PKG_LICENSE="GPL-2.0-or-later"
+PKG_URL="http://370.network/"
 
 _build() {
 	if [ ! -f osal_test.so ]; then

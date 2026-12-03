@@ -6,6 +6,8 @@ PKG_NAME="libXi"
 PKG_DESC="Extension to the X11 protocol to support input devices other than the core X keyboard and pointer"
 PKG_VER="1.8.4"
 PKG_AUTHOR="X.Org Foundation"
+PKG_LICENSE="MIT and X11"
+PKG_URL="https://xorg.freedesktop.org"
 PKG_DEPENDS="libXext libXfixes"
 
 build_dependency "libXext"

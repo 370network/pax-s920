@@ -8,6 +8,8 @@ PKG_VER="1.3"
 PKG_AUTHOR="tinycorelinux, stefan11111 & Morc <morc@370.network>"
 PKG_ISAPP=1
 PKG_DEPENDS="libXfont2 libXtst xfonts-base"
+PKG_LICENSE="GPL-3.0"
+PKG_URL="https://github.com/stefan11111/tinyx"
 
 build_dependency "libXfont2"
 build_dependency "libXtst"

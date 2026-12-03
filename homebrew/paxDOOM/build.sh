@@ -7,6 +7,8 @@ PKG_DESC="A DOOM port based on fbdoom"
 PKG_VER="1.0.0"
 PKG_AUTHOR="ID Software, maximevince, Morc @ 370network"
 PKG_ISAPP=1
+PKG_LICENSE="GPL-2.0-or-later"
+PKG_URL="https://github.com/370network/paxDOOM"
 
 _build() {
 	if [ ! -d repo ]; then

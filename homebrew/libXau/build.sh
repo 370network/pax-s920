@@ -6,6 +6,8 @@ PKG_NAME="libXau"
 PKG_DESC="Library implementing the X11 Authorization Protocol"
 PKG_VER="1.0.12"
 PKG_AUTHOR="X.Org Foundation"
+PKG_LICENSE="MIT"
+PKG_URL="https://xorg.freedesktop.org"
 
 build_dependency "xorgproto"
 

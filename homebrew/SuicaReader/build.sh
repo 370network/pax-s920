@@ -7,6 +7,8 @@ PKG_DESC="Reader of Suica cards. Shows balance as demo."
 PKG_VER="1.0"
 PKG_AUTHOR="HiImMilan <milan.babuljak@hiimmilan.dev>"
 PKG_ISAPP=1
+PKG_LICENSE="GPL-2.0-or-later"
+PKG_URL="http://370.network/"
 
 _build() {
 	if [ ! -f suica-reader.o ]; then

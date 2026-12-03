@@ -5,6 +5,8 @@
 PKG_NAME="xfonts-base"
 PKG_DESC="Minimal set of fonts for TinyX based on the Debian archive"
 PKG_VER="1.0.5"
+PKG_LICENSE="BSD-2-Clause and MIT and X11"
+PKG_URL="https://packages.debian.org/xfonts-base"
 PKG_AUTHOR="Debian Project & X.Org Foundation"
 
 _build() {

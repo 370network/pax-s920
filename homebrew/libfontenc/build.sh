@@ -5,6 +5,8 @@
 PKG_NAME="libfontenc"
 PKG_DESC="The libfontenc library is used by the Xorg server and other X font tools for handling fonts with different character set encodings."
 PKG_VER="1.1.10"
+PKG_LICENSE="MIT"
+PKG_URL="https://xorg.freedesktop.org"
 PKG_AUTHOR="X.Org Foundation"
 
 build_dependency "zlib"

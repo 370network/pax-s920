@@ -5,6 +5,8 @@
 PKG_NAME="xcb-proto"
 PKG_DESC="This package provides the XML-XCB protocol descriptions that libxcb uses to generate the majority of its code and API"
 PKG_VER="1.17.0"
+PKG_LICENSE="MIT"
+PKG_URL="https://xorg.freedesktop.org"
 PKG_AUTHOR="Jamey Sharp, Josh Triplett, Bart Massey et al"
 
 _build() {

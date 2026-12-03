@@ -5,6 +5,8 @@
 PKG_NAME="xtrans"
 PKG_DESC="The xorgproto package provides the header files required to build the X Window system, and to allow other applications to build against the installed X Window system."
 PKG_VER="1.6.0"
+PKG_LICENSE="MIT"
+PKG_URL="https://xorg.freedesktop.org"
 PKG_AUTHOR="X.Org Foundation"
 
 _build() {

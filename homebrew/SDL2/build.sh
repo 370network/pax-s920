@@ -6,6 +6,8 @@ PKG_NAME="SDL2"
 PKG_DESC="development library designed to provide low level access to audio, keyboard, mouse, joystick and graphics"
 PKG_VER="2.0.14"
 PKG_AUTHOR="Sam Lantinga & Morc <morc@370.network>"
+PKG_LICENSE="Simple DirectMedia Layer license"
+PKG_URL="https://github.com/370network/SDL2-pax"
 
 _build() {
 	if [ ! -d repo ]; then

@@ -5,6 +5,8 @@
 PKG_NAME="xorgproto"
 PKG_DESC="The xorgproto package provides the header files required to build the X Window system, and to allow other applications to build against the installed X Window system."
 PKG_VER="2026.1"
+PKG_LICENSE="BSD-2-Clause and MIT and X11"
+PKG_URL="https://xorg.freedesktop.org"
 PKG_AUTHOR="X.Org Foundation"
 
 _build() {

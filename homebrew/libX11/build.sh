@@ -7,6 +7,8 @@ PKG_DESC="X Window System protocol client library"
 PKG_VER="1.8.14"
 PKG_AUTHOR="X.Org Foundation"
 PKG_DEPENDS="libxcb"
+PKG_LICENSE="X11"
+PKG_URL="https://xorg.freedesktop.org"
 
 build_dependency "libxcb"
 build_dependency "xorgproto"

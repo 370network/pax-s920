@@ -6,6 +6,8 @@ PKG_NAME="getprop"
 PKG_DESC="Our custom replacement for the constrained original getprop binary"
 PKG_VER="0.1"
 PKG_AUTHOR="Morc <morc@370.network>"
+PKG_LICENSE="BSD-3-Clause"
+PKG_URL="http://370.network/"
 
 _build() {
 	if [ ! -f getprop_out.o ]; then

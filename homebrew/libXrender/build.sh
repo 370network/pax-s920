@@ -5,6 +5,8 @@
 PKG_NAME="libXrender"
 PKG_DESC="Client-side C library for the X Rendering Extension (Render) in the X Window System"
 PKG_VER="0.9.13"
+PKG_LICENSE="MIT"
+PKG_URL="https://xorg.freedesktop.org"
 PKG_AUTHOR="X.Org Foundation"
 
 build_dependency "libX11"

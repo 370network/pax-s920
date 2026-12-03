@@ -3,9 +3,11 @@
 . $PAXPATH/homebrew/build_helper.sh
 
 PKG_NAME="PAXBoard"
-PKG_DESC="Homebrew Launcher"
+PKG_DESC="The Homebrew Launcher"
 PKG_VER="1.3"
 PKG_AUTHOR="370network"
+PKG_LICENSE="GPL-2.0-or-later"
+PKG_URL="http://370.network/"
 
 _build() {
 	if [ ! -f Launcher.so ]; then

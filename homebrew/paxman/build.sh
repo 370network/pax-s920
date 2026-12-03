@@ -7,6 +7,8 @@ PKG_DESC="Arcade port of PACMAN"
 PKG_VER="1.1.0"
 PKG_AUTHOR="Pacbox (Alessandro Scoti), PIE, Dave Chapman and Morc @ 370network"
 PKG_ISAPP=1
+PKG_LICENSE="GPL-2.0-or-later"
+PKG_URL="https://github.com/370network/pax-s920/tree/main/homebrew/paxman"
 
 _build() {
 	if [ ! -f src/paxman.so ]; then

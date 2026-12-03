@@ -5,6 +5,8 @@
 PKG_NAME="libpthread-stubs"
 PKG_DESC="The libpthread-stubs package provides weak aliases for pthread functions not provided in libc or otherwise available by default"
 PKG_VER="0.5"
+PKG_LICENSE="MIT"
+PKG_URL="https://xorg.freedesktop.org"
 PKG_AUTHOR="Jamey Sharp, Josh Triplett et al"
 
 _build() {

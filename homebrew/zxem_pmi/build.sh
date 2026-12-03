@@ -27,6 +27,7 @@ PKG_DESC="Custom ZX Spectrum Emulator for ProlinOS"
 PKG_VER="1.0.0"
 PKG_AUTHOR="Sprotex & ikonko"
 PKG_ISAPP=1
+PKG_URL="https://github.com/Sprotex/hax-pax"
 
 build_header
 

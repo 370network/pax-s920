@@ -7,6 +7,7 @@ PKG_DESC="Rewritten version of Pax Telnet. Replaced with SSH"
 PKG_VER="1.0"
 PKG_AUTHOR="Martin Hinner, Andy, sindikat"
 PKG_ISAPP=1
+PKG_URL="https://github.com/370network/pax-s920/tree/main/homebrew/telnet_gui"
 
 _build() {
 	if [ ! -f telnet.so ]; then

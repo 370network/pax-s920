@@ -6,6 +6,8 @@ PKG_NAME="libXdmcp"
 PKG_DESC="Library implementing the X Display Manager Control Protocol"
 PKG_VER="1.1.5"
 PKG_AUTHOR="X.Org Foundation"
+PKG_LICENSE="MIT"
+PKG_URL="https://xorg.freedesktop.org"
 
 build_dependency "xorgproto"
 
