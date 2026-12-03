@@ -27,6 +27,7 @@ _build() {
 	if [ ! -f repo/src/.libs/libX11.so.6.4.0 ]; then
 		cd repo
 		./configure --prefix=$PREFIX --host=$HOST
+		find . -name Makefile -exec sed -i.bak 's|-I\(\$(top_[a-z]*dir)/include/X11\)|-idirafter \1|g' {} +
 		make -j$(nproc) install
 	fi
 }
