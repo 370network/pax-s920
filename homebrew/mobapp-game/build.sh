@@ -8,10 +8,11 @@ PKG_VER="0.9.8"
 PKG_AUTHOR="vipaoL, packaged by Morc @ 370network"
 PKG_LICENSE="GPL-3.0"
 PKG_URL="https://github.com/vipaoL/mobapp-game"
-PKG_DEPENDS="java8-jre libXrender"
+PKG_DEPENDS="java8-jre TinyX libXrender"
 PKG_ISAPP=1
 
-build_dependency "libxrender"
+build_dependency "TinyX"
+build_dependency "libXrender"
 
 _build() {
 	mkdir repo
