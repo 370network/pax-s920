@@ -7,6 +7,8 @@ PKG_DESC="WARNING: THIS APP HAS NO UI YET. RUN ONLY THROUGH CLI! Example of usin
 PKG_VER="1.0.0"
 PKG_AUTHOR="HiImMilan <milan.babuljak@hiimmilan.dev>"
 PKG_ISAPP=1
+PKG_LICENSE="GPL-2.0-or-later"
+PKG_URL="http://370.network/"
 
 _build() {
 	if [ ! -f mifare_reader.o ]; then
