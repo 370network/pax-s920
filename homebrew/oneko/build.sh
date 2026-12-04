@@ -14,13 +14,8 @@ build_dependency "libX11"
 build_dependency "libXext"
 
 _build() {
-	if [ ! -f $PKG_NAME.tar.gz ]; then
-		curl -o $PKG_NAME.tar.gz -L http://www.daidouji.com/oneko/distfiles/oneko-1.2.sakura.5.tar.gz
-	fi
-
 	if [ ! -d repo ]; then
-		tar -xf $PKG_NAME.tar.gz
-		mv oneko-1.2.sakura.5 repo
+		git clone --depth=1 https://github.com/tie/oneko repo
 	fi
 
         if [ ! -f repo/oneko ]; then
