@@ -36,6 +36,9 @@ _packaging() {
 	cp -P $PREFIX/lib/libX11.so $PKG_LIB_DIR/
 	cp -P $PREFIX/lib/libX11.so.6 $PKG_LIB_DIR/
 	cp -P $PREFIX/lib/libX11.so.6.4.0 $PKG_LIB_DIR/
+	cp -P $PREFIX/lib/libX11-xcb.so $PKG_LIB_DIR/
+	cp -P $PREFIX/lib/libX11-xcb.so.1 $PKG_LIB_DIR/
+	cp -P $PREFIX/lib/libX11-xcb.so.1.0.0 $PKG_LIB_DIR/
 }
 
 build_header
