@@ -16,6 +16,8 @@ mkShell {
 		meson
 		ninja
 		lua
+		bison
+		gettext
 	];
 	
 }
