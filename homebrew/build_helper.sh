@@ -19,6 +19,11 @@ _pkg_name_sanitize() {
 	printf '%s\n' "$1" | LC_ALL=C sed -e 's/[^a-zA-Z0-9._+-][^a-zA-Z0-9._+-]*/-/g' -e 's/^[^a-zA-Z0-9]*//' -e 's/[._+-]*$//'
 }
 
+if ! [[ "$CC" == *"arm-unknown-linux-gnueabi"* ]]; then
+  _pkg_log_error "Error: seems like you've forgotten to run '. ./env.sh' in the root of the toolchain!"
+  exit 1
+fi
+
 build_clean()  {
 	for _pkg_dir in */; do
 		rm -rf "$_pkg_dir"*.so
