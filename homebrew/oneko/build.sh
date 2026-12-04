@@ -20,7 +20,7 @@ _build() {
 
         if [ ! -f repo/oneko ]; then
                 cd repo
-                $CC $CFLAGS oneko.c $LDFLAGS -Wl,-rpath-link,$PREFIX/lib -lX11 -lXext -lm -o oneko
+                $CC $CFLAGS oneko.c $LDFLAGS -lX11 -lXext -lm -o oneko
 	fi
 }
 
