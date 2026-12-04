@@ -42,6 +42,7 @@ toolchain/.*
 homebrew/*/repo*
 homebrew/*/repo.zip
 homebrew/*/*.tar.gz
+homebrew/*/*.tgz
 homebrew/*/*.tar.xz
 homebrew/*/install.zip
 homebrew/*/patches/*.patched
