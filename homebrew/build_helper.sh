@@ -95,13 +95,14 @@ build_apply_all_patches () {
 
 build_dependency() {
 	_pkg_dependency=$1
-	
+
 	_pkg_log_info "Building dependency: $_pkg_dependency"
-	
-	if (cd "../$_pkg_dependency" && _BUILD_MODE=dependency sh build.sh); then
+
+	if _pkg_dependency_output=$(cd "../$_pkg_dependency" && _BUILD_MODE=dependency sh build.sh >/dev/null 2>&1); then
 		_pkg_log_success "Dependency $_pkg_dependency completed!"
 	else
 		_pkg_dependency_status=$?
+		printf '%s\n' $_pkg_dependency_output
 		_pkg_log_error "Dependency failed: $_pkg_dependency"
 		exit "$_pkg_dependency_status"
 	fi
@@ -171,6 +172,12 @@ package_create() {
 	_PKG_APK_CREATED=0
 
 	_pkg_output_file="./$_pkg_name-$PKG_VER.apk"
+
+	if [ "$_BUILD_MODE" = "dependency" ] && [ -f "$_pkg_output_file" ]; then
+		#skip creating a package, it's already installed for other dependecies
+		#but only, if the apk already exists, it's a waste of time otherwise
+		return 0
+	fi
 
 	if [ "${PKG_ISAPP-0}" = '1' ]; then
 		PKG_APPS_DIR=${PKG_APPS_DIR:-pkg_output/apps}
