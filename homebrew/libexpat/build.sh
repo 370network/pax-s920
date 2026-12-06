@@ -27,9 +27,7 @@ _build() {
 }
 
 _packaging() {
-	cp -P $PREFIX/lib/libexpat.so $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libexpat.so.1 $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libexpat.so.1.14.0 $PKG_LIB_DIR/
+	cp -P $PREFIX/lib/libexpat.so.1.14.0 $PKG_LIB_DIR/libexpat.so.1
 }
 
 build_header

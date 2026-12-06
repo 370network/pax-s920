@@ -41,9 +41,7 @@ _stage_terminfo() {
 }
 
 _packaging() {
-    cp -P "$PREFIX/lib/libncursesw.so" "$PKG_LIB_DIR"
-    cp -P "$PREFIX/lib/libncursesw.so.6" "$PKG_LIB_DIR"
-    cp -P "$PREFIX/lib/libncursesw.so.6.6" "$PKG_LIB_DIR"
+    cp -P $PREFIX/lib/libncursesw.so.6.6 $PKG_LIB_DIR/libncursesw.so.6
 
     _stage_terminfo linux
     _stage_terminfo vt220

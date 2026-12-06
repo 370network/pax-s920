@@ -28,8 +28,7 @@ build
 package_init
 
 _packaging() {
-	cp -P $PREFIX/lib/libSDL-1.2.so.0.11.5 $PKG_LIB_DIR
-	cp -P $PREFIX/lib/libSDL-1.2.so.0 $PKG_LIB_DIR
+	cp -P $PREFIX/lib/libSDL-1.2.so.0.11.5 $PKG_LIB_DIR/libSDL-1.2.so.0
 }
 
 packaging

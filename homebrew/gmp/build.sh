@@ -34,9 +34,7 @@ build
 package_init
 
 _packaging() {
-	cp -P $PREFIX/lib/libgmp.so.10.5.0 $PKG_LIB_DIR
-	cp -P $PREFIX/lib/libgmp.so.10 $PKG_LIB_DIR
-	cp -P $PREFIX/lib/libgmp.so $PKG_LIB_DIR
+	cp -P $PREFIX/lib/libgmp.so.10.5.0 $PKG_LIB_DIR/libgmp.so.10
 }
 
 packaging

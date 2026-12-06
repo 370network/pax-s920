@@ -30,9 +30,7 @@ _build() {
 }
 
 _packaging() {
-	cp -P $PREFIX/lib/libSM.so $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libSM.so.6 $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libSM.so.6.0.1 $PKG_LIB_DIR/
+	cp -P $PREFIX/lib/libSM.so.6.0.1 $PKG_LIB_DIR/libSM.so.6
 }
 
 build_header

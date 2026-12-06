@@ -16,7 +16,7 @@ _build() {
 	if [ ! -f $PKG_NAME.tar.gz ]; then
 		curl -o $PKG_NAME.tar.gz -L -O https://xorg.freedesktop.org/archive/individual/lib/$PKG_NAME-$PKG_VER.tar.gz
 	fi
-	
+
 	if [ ! -d repo ]; then
 		tar -xf $PKG_NAME.tar.gz
 		mv $PKG_NAME-$PKG_VER repo
@@ -30,9 +30,7 @@ _build() {
 }
 
 _packaging() {
-	cp -P $PREFIX/lib/libXtst.so $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libXtst.so.6 $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libXtst.so.6.1.0 $PKG_LIB_DIR/
+	cp -P $PREFIX/lib/libXtst.so.6.1.0 $PKG_LIB_DIR/libXtst.so.6
 }
 
 build_header

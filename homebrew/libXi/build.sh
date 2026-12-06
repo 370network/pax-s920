@@ -31,9 +31,7 @@ _build() {
 }
 
 _packaging() {
-	cp -P $PREFIX/lib/libXi.so $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libXi.so.6 $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libXi.so.6.1.0 $PKG_LIB_DIR/
+	cp -P $PREFIX/lib/libXi.so.6.1.0 $PKG_LIB_DIR/libXi.so.6
 }
 
 build_header

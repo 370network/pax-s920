@@ -30,9 +30,7 @@ _build() {
 }
 
 _packaging() {
-	cp -P $PREFIX/lib/libXfixes.so $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libXfixes.so.3 $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libXfixes.so.3.1.0 $PKG_LIB_DIR/
+	cp -P $PREFIX/lib/libXfixes.so.3.1.0 $PKG_LIB_DIR/libXfixes.so.3
 }
 
 build_header

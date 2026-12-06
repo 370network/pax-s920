@@ -29,9 +29,7 @@ _build() {
 }
 
 _packaging() {
-	cp -P $PREFIX/lib/libXdmcp.so $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libXdmcp.so.6 $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libXdmcp.so.6.0.0 $PKG_LIB_DIR/
+	cp -P $PREFIX/lib/libXdmcp.so.6.0.0 $PKG_LIB_DIR/libXdmcp.so.6
 }
 
 build_header

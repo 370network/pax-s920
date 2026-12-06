@@ -29,9 +29,7 @@ _build() {
 }
 
 _packaging() {
-	cp -P $PREFIX/lib/libXrender.so $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libXrender.so.1 $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libXrender.so.1.3.0 $PKG_LIB_DIR/
+	cp -P $PREFIX/lib/libXrender.so.1.3.0 $PKG_LIB_DIR/libXrender.so.1
 }
 
 build_header

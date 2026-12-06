@@ -32,9 +32,7 @@ _build() {
 }
 
 _packaging() {
-	cp -P $PREFIX/lib/libXpm.so $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libXpm.so.4 $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libXpm.so.4.11.0 $PKG_LIB_DIR/
+	cp -P $PREFIX/lib/libXpm.so.4.11.0 $PKG_LIB_DIR/libXpm.so.4
 }
 
 build_header

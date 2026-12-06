@@ -29,9 +29,7 @@ _build() {
 }
 
 _packaging() {
-	cp -P $PREFIX/lib/libXau.so $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libXau.so.6 $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libXau.so.6.0.0 $PKG_LIB_DIR/
+	cp -P $PREFIX/lib/libXau.so.6.0.0 $PKG_LIB_DIR/libXau.so.6
 }
 
 build_header

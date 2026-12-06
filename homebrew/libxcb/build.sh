@@ -33,18 +33,10 @@ _build() {
 }
 
 _packaging() {
-	cp -P $PREFIX/lib/libxcb.so $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libxcb.so.1 $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libxcb.so.1.1.0 $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libxcb-present.so $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libxcb-present.so.0 $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libxcb-present.so.0.0.0 $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libxcb-xfixes.so $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libxcb-xfixes.so.0 $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libxcb-xfixes.so.0.0.0 $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libxcb-damage.so $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libxcb-damage.so.0 $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libxcb-damage.so.0.0.0 $PKG_LIB_DIR/
+	cp -P $PREFIX/lib/libxcb.so.1.1.0 $PKG_LIB_DIR/libxcb.so.1
+	cp -P $PREFIX/lib/libxcb-present.so.0.0.0 $PKG_LIB_DIR/libxcb-present.so.0
+	cp -P $PREFIX/lib/libxcb-xfixes.so.0.0.0 $PKG_LIB_DIR/libxcb-xfixes.so.0
+	cp -P $PREFIX/lib/libxcb-damage.so.0.0.0 $PKG_LIB_DIR/libxcb-damage.so.0
 }
 
 build_header

@@ -30,9 +30,7 @@ _build() {
 }
 
 _packaging() {
-	cp -P $PREFIX/lib/libXext.so $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libXext.so.6 $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libXext.so.6.4.0 $PKG_LIB_DIR/
+	cp -P $PREFIX/lib/libXext.so.6.4.0 $PKG_LIB_DIR/libXext.so.6
 }
 
 build_header

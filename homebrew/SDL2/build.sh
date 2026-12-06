@@ -22,9 +22,7 @@ _build() {
 }
 
 _packaging() {
-	cp -P $PREFIX/lib/libSDL2-2.0.so.0 $PKG_LIB_DIR
-	cp -P $PREFIX/lib/libSDL2.so $PKG_LIB_DIR
-	cp -P $PREFIX/lib/libSDL2-2.0.so.0.14.0 $PKG_LIB_DIR
+	cp -P $PREFIX/lib/libSDL2-2.0.so.0.14.0 $PKG_LIB_DIR/libSDL2-2.0.so.0
 }
 
 build_header

@@ -30,9 +30,7 @@ _build() {
 }
 
 _packaging() {
-	cp -P $PREFIX/lib/libICE.so $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libICE.so.6 $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libICE.so.6.3.0 $PKG_LIB_DIR/
+	cp -P $PREFIX/lib/libICE.so.6.3.0 $PKG_LIB_DIR/libICE.so.6
 }
 
 build_header

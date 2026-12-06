@@ -33,9 +33,7 @@ _build() {
 }
 
 _packaging() {
-	cp -P $PREFIX/lib/libXfont2.so $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libXfont2.so.2 $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libXfont2.so.2.0.0 $PKG_LIB_DIR/
+	cp -P $PREFIX/lib/libXfont2.so.2.0.0 $PKG_LIB_DIR/libXfont2.so.2
 }
 
 build_header

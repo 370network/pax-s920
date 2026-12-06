@@ -28,9 +28,7 @@ _build() {
 }
 
 _packaging() {
-	cp -P $PREFIX/lib/libdaemon.so $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libdaemon.so.0 $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libdaemon.so.0.5.0 $PKG_LIB_DIR/
+	cp -P $PREFIX/lib/libdaemon.so.0.5.0 $PKG_LIB_DIR/libdaemon.so.0.5.0
 }
 
 build_header

@@ -30,9 +30,7 @@ _build() {
 }
 
 _packaging() {
-	cp -P $PREFIX/lib/libXt.so $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libXt.so.6 $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libXt.so.6.0.0 $PKG_LIB_DIR/
+	cp -P $PREFIX/lib/libXt.so.6.0.0 $PKG_LIB_DIR/libXt.so.6
 }
 
 build_header

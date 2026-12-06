@@ -30,9 +30,7 @@ _build() {
 }
 
 _packaging() {
-	cp -P $PREFIX/lib/libfontenc.so $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libfontenc.so.1.0.0 $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libfontenc.so.1 $PKG_LIB_DIR/
+	cp -P $PREFIX/lib/libfontenc.so.1.0.0 $PKG_LIB_DIR/libfontenc.so.1
 }
 
 build_header

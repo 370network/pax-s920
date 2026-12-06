@@ -34,9 +34,7 @@ build
 package_init
 
 _packaging() {
-	cp -P $PREFIX/lib/libmpfr.so.6.2.2 $PKG_LIB_DIR
-	cp -P $PREFIX/lib/libmpfr.so.6 $PKG_LIB_DIR
-	cp -P $PREFIX/lib/libmpfr.so $PKG_LIB_DIR
+	cp -P $PREFIX/lib/libmpfr.so.6.2.2 $PKG_LIB_DIR/libmpfr.so.6
 }
 
 packaging

@@ -32,9 +32,7 @@ _build() {
 }
 
 _packaging() {
-	cp -P $PREFIX/lib/libXmu.so $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libXmu.so.6 $PKG_LIB_DIR/
-	cp -P $PREFIX/lib/libXmu.so.6.2.0 $PKG_LIB_DIR/
+	cp -P $PREFIX/lib/libXmu.so.6.2.0 $PKG_LIB_DIR/libXmu.so.6
 }
 
 build_header

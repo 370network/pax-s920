@@ -25,9 +25,7 @@ _build() {
 }
 
 _packaging() {
-    cp -P $PREFIX/lib/libxmp.so $PKG_LIB_DIR/
-    cp -P $PREFIX/lib/libxmp.so.4 $PKG_LIB_DIR/
-    cp -P $PREFIX/lib/libxmp.so.$PKG_VER $PKG_LIB_DIR/
+    cp -P $PREFIX/lib/libxmp.so.$PKG_VER $PKG_LIB_DIR/libxmp.so.4
 }
 
 build_header
