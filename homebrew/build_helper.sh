@@ -38,6 +38,24 @@ build_clean()  {
 	rm -rf pkg_output repo
 }
 
+build_all() {
+	_pkg_log_info "Building all homebrew packages!"
+
+	for _package in $PAXPATH/homebrew/*; do
+		[ -d "$_package" ] || continue #skip build helpers lol
+
+		_pkg_log_info "Building $_package"
+
+		if _pkg_build_output=$(cd "$_package" && sh build.sh >/dev/null 2>&1); then
+			_pkg_log_success "Builing suceeded!"
+		else
+			_pkg_build_status=$?
+			_pkg_log_error "Building failed!"
+			printf '%s\n' $_pkg_build_output
+		fi
+	done
+}
+
 build_header() {
 	printf '\n%s\n' '========================================'
 	printf        '           370network paxpkgs\n\n'
