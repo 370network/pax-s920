@@ -34,9 +34,9 @@ _build() {
 }
 
 _packaging() {
-	cp -P $PREFIX/lib/libXaw7.so $PKG_LIB_DIR/libXaw.so
-	cp -P $PREFIX/lib/libXaw7.so.7 $PKG_LIB_DIR/libXaw.so.7
 	cp -P $PREFIX/lib/libXaw7.so.7.0.0 $PKG_LIB_DIR/libXaw.so.7.0.0
+	ln -s libXaw.so.7.0.0 $PKG_LIB_DIR/libXaw.so.7
+	ln -s libXaw.so.7.0.0 $PKG_LIB_DIR/libXaw.so
 }
 
 build_header
