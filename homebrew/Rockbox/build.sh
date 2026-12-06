@@ -29,10 +29,13 @@ _build() {
 		cd build
 		PATH="$PREFIX/bin:$PATH" ../tools/configure --target=sdlapp --type=N --compiler-prefix=${HOST_GLIBC}- --lcdwidth=320 --lcdheight=240 --prefix=$PREFIX --sdl-threads
 		sed -i 's| -g | -g0 -mcpu=arm1136j-s -fno-strict-aliasing -ffunction-sections -fdata-sections -fcommon |' Makefile
+		sed -i 's|^export LDOPTS=|export LDOPTS= -Wl,--gc-sections -Wl,-rpath,$$ORIGIN:$$ORIGIN/lib:/data/app/MAINAPP/lib:/mnt/sdcard/lib:/lib:/base/usr/lib |' Makefile
 		sed -i 's|^export MEMORYSIZE=64|export MEMORYSIZE=32|' Makefile
+		#mostly only nixos fixes
 		sed -i '1c\#!/usr/bin/env perl' ../tools/addtargetdir.pl ../tools/buildzip.pl ../tools/mkinfo.pl 
 		sed -i '1c\#!/usr/bin/env -S perl -s' ../tools/genlang 
 		sed -i '1c\#!/usr/bin/env -S perl -s -w' ../tools/updatelang
+		#todo: better path folders and shit
 		sed -i "s|^#define ROCKBOX_DIR .*|#define ROCKBOX_DIR \"./rockbox\"|" autoconf.h
 		sed -i "s|^#define ROCKBOX_SHARE_PATH .*|#define ROCKBOX_SHARE_PATH \"./\"|" autoconf.h
 		sed -i "s|^#define ROCKBOX_BINARY_PATH .*|#define ROCKBOX_BINARY_PATH \"./\"|" autoconf.h
@@ -52,7 +55,8 @@ _build() {
 
 _packaging() {
 	cp "icon.png" "$PKG_APP_DIR/"
-	cp -RP "repo/build/rockbox" "$PKG_APP_DIR/$_pkg_name"
+	cp -RP "Rockbox_Loader" "$PKG_APP_DIR/$_pkg_name"
+	cp -RP "repo/build/rockbox" "$PKG_APP_DIR/Rockbox_bin"
 	#mkdir "$PKG_APP_DIR/ro"
 	cp -RP "$PREFIX/share/rockbox/" "$PKG_APP_DIR/"
 	cp -RP "$PREFIX/lib/rockbox/codecs" "$PKG_APP_DIR/rockbox/"
