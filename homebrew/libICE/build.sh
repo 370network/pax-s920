@@ -8,7 +8,6 @@ PKG_VER="1.1.2"
 PKG_AUTHOR="X.Org Foundation"
 PKG_LICENSE="MIT"
 PKG_URL="https://xorg.freedesktop.org"
-PKG_DEPENDS="xorgproto xtrans"
 
 build_dependency "xorgproto"
 build_dependency "xtrans"
