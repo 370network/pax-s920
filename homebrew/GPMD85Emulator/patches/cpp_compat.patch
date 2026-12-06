@@ -1,0 +1,28 @@
+diff --git a/cpp_compat.h b/cpp_compat.h
+new file mode 100644
+index 0000000..404e451
+--- /dev/null
++++ b/cpp_compat.h
+@@ -0,0 +1,22 @@
++#ifndef CPP_COMPAT_H
++#define CPP_COMPAT_H
++
++#include <cstdlib>
++#include <exception>
++
++extern "C" {
++
++__attribute__((weak))
++void __cxa_throw_bad_array_new_length(void) {
++    std::abort();
++}
++
++__attribute__((weak))
++void __cxa_call_terminate(void *ex) noexcept {
++    (void)ex;
++    std::terminate();
++}
++
++}
++
++#endif

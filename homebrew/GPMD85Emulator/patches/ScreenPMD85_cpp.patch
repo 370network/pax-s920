@@ -1,0 +1,50 @@
+diff --git a/repo/src/ScreenPMD85.cpp b/repo_mod/src/ScreenPMD85.cpp
+index d95e516..1efb1b6 100644
+--- a/src/ScreenPMD85.cpp
++++ b/repo_mod/src/ScreenPMD85.cpp
+@@ -186,11 +186,11 @@ void ScreenPMD85::RefreshDisplay()
+ 	if (SDL_TryLockMutex(displayModeMutex) != 0)
+ 		return;
+ 
+-	PrepareScreen();
++	//PrepareScreen();
+ 	SDL_RenderCopy(gdc.renderer, screenTexture, NULL, screenRect);
+ 
+-	if (scanlinerMode)
+-		SDL_RenderCopy(gdc.renderer, scanlinerTexture, NULL, screenRect);
++	//if (scanlinerMode)
++	//	SDL_RenderCopy(gdc.renderer, scanlinerTexture, NULL, screenRect);
+ 
+ 	GUI->RedrawStatusBar();
+ 	if (GUI->InMenu())
+@@ -332,8 +332,8 @@ void ScreenPMD85::InitVideoMode(TDisplayMode reqDispMode, bool reqWidth384)
+ 		SDL_SetWindowFullscreen(gdc.window, SDL_WINDOW_FULLSCREEN_DESKTOP);
+ 	}
+ 	else {
+-		screenRect->x = borderSize;
+-		screenRect->y = borderSize;
++		screenRect->x = 16;
++		screenRect->y = -16;
+ 		screenRect->w = screenWidth;
+ 		screenRect->h = screenHeight;
+ 
+@@ -343,8 +343,8 @@ void ScreenPMD85::InitVideoMode(TDisplayMode reqDispMode, bool reqWidth384)
+ 		debug("Screen", "Windowed mode: %dx%d -> viewport: %dx%d",
+ 				screenWidth, screenHeight, screenRect->w, screenRect->h);
+ 
+-		SDL_SetWindowFullscreen(gdc.window, 0);
+-		SDL_SetWindowSize(gdc.window, screenWidth, screenHeight);
++		SDL_SetWindowFullscreen(gdc.window, 1);
++	//	SDL_SetWindowSize(gdc.window, screenWidth, screenHeight);
+ 	}
+ 
+ 	SDL_Event event;
+@@ -359,7 +359,7 @@ void ScreenPMD85::InitVideoMode(TDisplayMode reqDispMode, bool reqWidth384)
+ 		SDL_Delay(1);
+ 	}
+ 
+-	if (SDL_RenderSetLogicalSize(gdc.renderer, screenWidth, screenHeight) != 0)
++	if (SDL_RenderSetLogicalSize(gdc.renderer, 320, 240) != 0)
+ 		error("Screen", "Unable to change screen resolution\n%s", SDL_GetError());
+ 	SDL_RenderSetViewport(gdc.renderer, NULL);
+ 

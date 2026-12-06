@@ -1,0 +1,17 @@
+diff --git a/repo/globals.h b/repo_mod/globals.h
+index cc5929d..f6ff8fa 100644
+--- a/globals.h
++++ b/globals.h
+@@ -145,9 +145,9 @@ typedef bool _Bool;
+ #define FADEOUT_RATE        ((1 << 24) / 150)
+ #define SAMPS_PER_CPU_FRAME (SAMPLE_RATE / CPU_FRAMES_PER_SEC)
+ #define BYTES_PER_SAMPLE    2 // 8-bit stereo
+-#define AUDIO_BUFF_SIZE     1024
+-#define AUDIO_BEEP_CHANNELS 2
+-#define AUDIO_MAX_CHANNELS  3
++#define AUDIO_BUFF_SIZE     16384
++#define AUDIO_BEEP_CHANNELS 1
++#define AUDIO_MAX_CHANNELS  1
+ 
+ #define CHNL_SPEAKER        0
+ #define CHNL_TAPE           1

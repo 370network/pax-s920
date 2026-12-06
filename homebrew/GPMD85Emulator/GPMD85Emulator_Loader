@@ -1,0 +1,2 @@
+#!/bin/sh
+SDL_AUDIODRIVER=dsp SDL_PATH_DSP=/dev/snd/dsp SDL_EVDEV_DEVICES="16:/dev/tp,2:/dev/keypad" exec ./GPMD85Emulator_bin
