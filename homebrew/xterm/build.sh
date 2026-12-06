@@ -8,7 +8,7 @@ PKG_VER="413"
 PKG_AUTHOR="Thomas E. Dickey"
 PKG_LICENSE="MIT"
 PKG_URL="https://invisible-island.net/xterm/"
-PKG_DEPENDS="libX11 libXt libXmu libXext libXpm libXaw libSM libICE libXau libXdmcp libxcb"
+PKG_DEPENDS="libX11 libXt libXmu libXext libXpm libXaw libSM libICE libXau libXdmcp libxcb ncurses"
 
 build_dependency "libX11"
 build_dependency "libXt"
@@ -21,6 +21,7 @@ build_dependency "libICE"
 build_dependency "libXau"
 build_dependency "libXdmcp"
 build_dependency "libxcb"
+build_dependency "ncurses"
 
 _build() {
 	if [ ! -f $PKG_NAME.tgz ]; then
