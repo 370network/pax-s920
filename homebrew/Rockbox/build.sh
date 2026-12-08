@@ -36,7 +36,7 @@ _build() {
 		sed -i '1c\#!/usr/bin/env -S perl -s' ../tools/genlang 
 		sed -i '1c\#!/usr/bin/env -S perl -s -w' ../tools/updatelang
 		#todo: better path folders and shit
-		sed -i "s|^#define ROCKBOX_DIR .*|#define ROCKBOX_DIR \"./rockbox\"|" autoconf.h
+		sed -i "s|^#define ROCKBOX_DIR .*|#define ROCKBOX_DIR \"./rockbox_data\"|" autoconf.h
 		sed -i "s|^#define ROCKBOX_SHARE_PATH .*|#define ROCKBOX_SHARE_PATH \"./\"|" autoconf.h
 		sed -i "s|^#define ROCKBOX_BINARY_PATH .*|#define ROCKBOX_BINARY_PATH \"./\"|" autoconf.h
 		sed -i "s|^#define ROCKBOX_LIBRARY_PATH .*|#define ROCKBOX_LIBRARY_PATH \"./\"|" autoconf.h
@@ -58,9 +58,9 @@ _packaging() {
 	cp -RP "Rockbox_Loader" "$PKG_APP_DIR/$_pkg_name"
 	cp -RP "repo/build/rockbox" "$PKG_APP_DIR/Rockbox_bin"
 	#mkdir "$PKG_APP_DIR/ro"
-	cp -RP "$PREFIX/share/rockbox/" "$PKG_APP_DIR/"
-	cp -RP "$PREFIX/lib/rockbox/codecs" "$PKG_APP_DIR/rockbox/"
-	cp -RP "$PREFIX/lib/rockbox/rocks" "$PKG_APP_DIR/rockbox/"
+	cp -RP "$PREFIX/share/rockbox/" "$PKG_APP_DIR/rockbox_data"
+	cp -RP "$PREFIX/lib/rockbox/codecs" "$PKG_APP_DIR/rockbox_data/"
+	cp -RP "$PREFIX/lib/rockbox/rocks" "$PKG_APP_DIR/rockbox_data/"
 }
 
 build_header
