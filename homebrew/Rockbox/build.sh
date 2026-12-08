@@ -27,7 +27,7 @@ _build() {
 		cd repo
 		mkdir build
 		cd build
-		PATH="$PREFIX/bin:$PATH" ../tools/configure --target=sdlapp --type=N --compiler-prefix=${HOST_GLIBC}- --lcdwidth=320 --lcdheight=240 --prefix=$PREFIX --sdl-threads
+		PATH="$PREFIX/bin:$PATH" ../tools/configure --target=sdlapp --type=N --compiler-prefix=${HOST_GLIBC}- --lcdwidth=240 --lcdheight=320 --prefix=$PREFIX --sdl-threads
 		sed -i 's| -g | -g0 -mcpu=arm1136j-s -fno-strict-aliasing -ffunction-sections -fdata-sections -fcommon |' Makefile
 		sed -i 's|^export LDOPTS=|export LDOPTS= -Wl,--gc-sections -Wl,-rpath,$$ORIGIN:$$ORIGIN/lib:/data/app/MAINAPP/lib:/mnt/sdcard/lib:/lib:/base/usr/lib |' Makefile
 		sed -i 's|^export MEMORYSIZE=64|export MEMORYSIZE=32|' Makefile
@@ -36,10 +36,10 @@ _build() {
 		sed -i '1c\#!/usr/bin/env -S perl -s' ../tools/genlang 
 		sed -i '1c\#!/usr/bin/env -S perl -s -w' ../tools/updatelang
 		#todo: better path folders and shit
-		sed -i "s|^#define ROCKBOX_DIR .*|#define ROCKBOX_DIR \"./rockbox_data\"|" autoconf.h
-		sed -i "s|^#define ROCKBOX_SHARE_PATH .*|#define ROCKBOX_SHARE_PATH \"./\"|" autoconf.h
-		sed -i "s|^#define ROCKBOX_BINARY_PATH .*|#define ROCKBOX_BINARY_PATH \"./\"|" autoconf.h
-		sed -i "s|^#define ROCKBOX_LIBRARY_PATH .*|#define ROCKBOX_LIBRARY_PATH \"./\"|" autoconf.h
+		sed -i "s|^#define ROCKBOX_DIR .*|#define ROCKBOX_DIR \"./data/rockbox\"|" autoconf.h
+		sed -i "s|^#define ROCKBOX_SHARE_PATH .*|#define ROCKBOX_SHARE_PATH \"./data\"|" autoconf.h
+		sed -i "s|^#define ROCKBOX_BINARY_PATH .*|#define ROCKBOX_BINARY_PATH \"./data\"|" autoconf.h
+		sed -i "s|^#define ROCKBOX_LIBRARY_PATH .*|#define ROCKBOX_LIBRARY_PATH \"./data\"|" autoconf.h
 		cd ../..
 	fi
 
@@ -57,10 +57,10 @@ _packaging() {
 	cp "icon.png" "$PKG_APP_DIR/"
 	cp -RP "Rockbox_Loader" "$PKG_APP_DIR/$_pkg_name"
 	cp -RP "repo/build/rockbox" "$PKG_APP_DIR/Rockbox_bin"
-	#mkdir "$PKG_APP_DIR/ro"
-	cp -RP "$PREFIX/share/rockbox/" "$PKG_APP_DIR/rockbox_data"
-	cp -RP "$PREFIX/lib/rockbox/codecs" "$PKG_APP_DIR/rockbox_data/"
-	cp -RP "$PREFIX/lib/rockbox/rocks" "$PKG_APP_DIR/rockbox_data/"
+	mkdir "$PKG_APP_DIR/data/"
+	cp -RP "$PREFIX/share/rockbox/" "$PKG_APP_DIR/data/rockbox"
+	cp -RP "$PREFIX/lib/rockbox/codecs" "$PKG_APP_DIR/data/rockbox/"
+	cp -RP "$PREFIX/lib/rockbox/rocks" "$PKG_APP_DIR/data/rockbox/"
 }
 
 build_header
