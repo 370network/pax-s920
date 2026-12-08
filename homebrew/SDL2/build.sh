@@ -16,7 +16,7 @@ _build() {
 
 	if [ ! -f repo/build/.libs/libSDL2-2.0.so.0.* ]; then
 		cd repo
-		./configure --disable-pulseaudio --disable-sndio --disable-haptic --disable-hidapi --disable-sensor --disable-video-opengl --disable-video-opengles --disable-video-opengles1 --disable-video-opengles2 --disable-video-vulkan --disable-dbus --enable-video-fbdev --prefix=$PREFIX --host=$HOST
+		./configure --disable-pulseaudio --disable-sndio --disable-haptic --disable-hidapi --disable-sensor --disable-video-opengl --disable-video-opengles --disable-video-opengles1 --disable-video-opengles2 --disable-video-vulkan --disable-dbus --enable-video-fbdev --disable-video-x11 --prefix=$PREFIX --host=$HOST
 		make -j$(nproc) install
 	fi
 }
