@@ -352,14 +352,8 @@ else
 fi
 
 echo ""
-echo "[*] XCB setup!"
-if [ ! -d xcb ]; then
-    echo "XCB download..."
-    git clone https://github.com/370network/prolin-xcb-client xcb --depth=1
-else
-    echo "XCB already exists, making sure it is up to date"
-    git -C xcb pull
-fi
+echo "[*] XCB submodule setup!"
+git submodule update --init --recursive
 
 setup_xcb(){
 	if [[ "$env_distro" = *"nixos"* ]]; then

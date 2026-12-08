@@ -14,7 +14,6 @@ result
 
 #cache & configs
 cache/
-xcb/
 .xcb_config
 
 #toolchain related

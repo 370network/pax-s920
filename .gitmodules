@@ -1,0 +1,3 @@
+[submodule "xcb"]
+	path = xcb
+	url = https://github.com/370network/prolin-xcb-client.git
