@@ -1,0 +1,75 @@
+diff --git a/BasiliskII/src/Unix/Makefile.in2 b/BasiliskII/src/Unix/Makefile.in
+index 4503e3d..4095f11 100644
+--- a/BasiliskII/src/Unix/Makefile.in2
++++ b/BasiliskII/src/Unix/Makefile.in
+@@ -23,6 +23,7 @@ CXXFLAGS = @CXXFLAGS@
+ CPUINCLUDES_FLAGS=@CPUINCLUDES@
+ CPUINCLUDES_FLAGS:=$(CPUINCLUDES_FLAGS:-I%=-I@top_srcdir@/%)
+ CPPFLAGS = @CPPFLAGS@ -I@top_srcdir@/../include -I@top_srcdir@/. -I. -I@top_srcdir@/../CrossPlatform $(CPUINCLUDES_FLAGS) -I@top_srcdir@/../slirp
++BUILD_CPPFLAGS ?= -I@top_srcdir@/../include -I@top_srcdir@/. -I. -I@top_srcdir@/../CrossPlatform $(CPUINCLUDES_FLAGS)
+ DEFS = @DEFS@ @DEFINES@ -D_REENTRANT -DDATADIR=\"$(datadir)/$(APP)\"
+ LDFLAGS = @LDFLAGS@
+ LIBS = @LIBS@
+@@ -92,6 +93,10 @@ OBJ_DIR = obj
+ $(OBJ_DIR)::
+ 	@[ -d $(OBJ_DIR) ] || mkdir $(OBJ_DIR) > /dev/null 2>&1
+ 
++HOST_DIR = $(OBJ_DIR)/host
++$(HOST_DIR):
++	mkdir -p $(HOST_DIR)
++
+ define SRCS_LIST_TO_OBJS
+ 	$(addprefix $(OBJ_DIR)/, $(addsuffix .o, $(foreach file, $(SRCS), \
+ 	$(basename $(notdir $(file))))))
+@@ -213,22 +218,27 @@ $(OBJ_DIR)/%.o : %.s
+ 	$(CC) $(CPPFLAGS) $(DEFS) $(CFLAGS) -c $< -o $@
+ $(OBJ_DIR)/%.guio : %.cpp
+ 	$(CXX) $(CPPFLAGS) $(DEFS) $(CXXFLAGS) $(GUI_CFLAGS) -DSTANDALONE_GUI -c $< -o $@
++$(HOST_DIR)/%.o : %.c | $(HOST_DIR)
++	$(BUILD_CC) $(BUILD_CPPFLAGS) $(DEFS) -c $< -o $@
++$(HOST_DIR)/%.o : %.cpp | $(HOST_DIR)
++	$(BUILD_CXX) $(BUILD_CPPFLAGS) $(DEFS) -c $< -o $@
++
+ 
+ # Windows resources
+ $(OBJ_DIR)/%.o: %.rc
+ 	windres --include-dir ../Windows -i $< -o $@
+ 
+-$(OBJ_DIR)/build68k$(EXEEXT): $(OBJ_DIR)/build68k.o
+-	$(CC) $(LDFLAGS) -o $(OBJ_DIR)/build68k$(EXEEXT) $(OBJ_DIR)/build68k.o
+-$(OBJ_DIR)/gencpu$(EXEEXT): $(OBJ_DIR)/gencpu.o $(OBJ_DIR)/readcpu.o $(OBJ_DIR)/cpudefs.o
+-	$(CXX) $(LDFLAGS) -o $(OBJ_DIR)/gencpu$(EXEEXT) $(OBJ_DIR)/gencpu.o $(OBJ_DIR)/readcpu.o $(OBJ_DIR)/cpudefs.o
+-$(OBJ_DIR)/gencomp$(EXEEXT): $(OBJ_DIR)/gencomp.o $(OBJ_DIR)/readcpu.o $(OBJ_DIR)/cpudefs.o
+-	$(CXX) $(LDFLAGS) -o $(OBJ_DIR)/gencomp$(EXEEXT) $(OBJ_DIR)/gencomp.o $(OBJ_DIR)/readcpu.o $(OBJ_DIR)/cpudefs.o
++$(HOST_DIR)/build68k$(EXEEXT): $(HOST_DIR)/build68k.o
++	$(BUILD_CC) $(LDFLAGS) -o $(HOST_DIR)/build68k$(EXEEXT) $(HOST_DIR)/build68k.o
++$(HOST_DIR)/gencpu$(EXEEXT): $(HOST_DIR)/gencpu.o $(HOST_DIR)/readcpu.o $(HOST_DIR)/cpudefs.o
++	$(BUILD_CXX) $(LDFLAGS) -o $(HOST_DIR)/gencpu$(EXEEXT) $(HOST_DIR)/gencpu.o $(HOST_DIR)/readcpu.o $(HOST_DIR)/cpudefs.o
++$(HOST_DIR)/gencomp$(EXEEXT): $(HOST_DIR)/gencomp.o $(HOST_DIR)/readcpu.o $(HOST_DIR)/cpudefs.o
++	$(BUILD_CXX) $(LDFLAGS) -o $(HOST_DIR)/gencomp$(EXEEXT) $(HOST_DIR)/gencomp.o $(HOST_DIR)/readcpu.o $(HOST_DIR)/cpudefs.o
+ 
+ UAE_PATH = @UAE_PATH@
+ 
+-cpudefs.cpp: $(OBJ_DIR)/build68k$(EXEEXT) @top_srcdir@/$(UAE_PATH)/table68k
+-	$(OBJ_DIR)/build68k$(EXEEXT) <@top_srcdir@/$(UAE_PATH)/table68k >cpudefs.cpp
++cpudefs.cpp: $(HOST_DIR)/build68k$(EXEEXT) @top_srcdir@/$(UAE_PATH)/table68k
++	$(HOST_DIR)/build68k$(EXEEXT) <@top_srcdir@/$(UAE_PATH)/table68k >cpudefs.cpp
+ cpustbl.cpp: cpuemu.cpp
+ cpustbl_nf.cpp: cpustbl.cpp
+ compstbl.cpp: compemu.cpp
+@@ -236,11 +246,11 @@ cputbl.h: cpuemu.cpp
+ comptbl.h: compemu.cpp
+ cpufunctbl.cpp: cputbl.h
+ 
+-cpuemu.cpp: $(OBJ_DIR)/gencpu$(EXEEXT)
+-	$(OBJ_DIR)/gencpu$(EXEEXT)
++cpuemu.cpp: $(HOST_DIR)/gencpu$(EXEEXT)
++	$(HOST_DIR)/gencpu$(EXEEXT)
+ 
+-compemu.cpp: $(OBJ_DIR)/gencomp$(EXEEXT)
+-	$(OBJ_DIR)/gencomp$(EXEEXT)
++compemu.cpp: $(HOST_DIR)/gencomp$(EXEEXT)
++	$(HOST_DIR)/gencomp$(EXEEXT)
+ 
+ $(OBJ_DIR)/cpustbl_nf.o: cpustbl.cpp
+ 	$(CXX) $(CPPFLAGS) $(DEFS) $(CXXFLAGS) -DNOFLAGS -c $< -o $@
