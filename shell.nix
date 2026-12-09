@@ -18,6 +18,8 @@ mkShell {
 		lua
 		bison
 		gettext
+		gcc
+		rustup
 	];
 	
 }
