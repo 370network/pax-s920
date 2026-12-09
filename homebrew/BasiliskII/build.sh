@@ -33,17 +33,16 @@ _build() {
 		unset LD
 		unset GXX
 		unset AS
-		unset STRIP
 		unset LD_LIBRARY_PATH
 		unset CPPFLAGS
-		unset LDFLAGS
 		unset LIBS
 		NO_CONFIGURE=1 ./autogen.sh
-		./configure --host=$HOST_GLIBC --prefix=$PREFIX --with-sdl1 BII_CROSS_HAVE_EXTENDED_SIGNALS=yes CPPFLAGS="$CPPFLAGS -I$PREFIX/include" LDFLAGS="$LDFLAGS -L$PREFIX/lib -static-libstdc++ -static-libgcc" sdl_LIBS="-lSDL" LIBS="-lSDL" sdl_CFLAGS="-I$PREFIX/include/SDL"
+		./configure --host=$HOST_GLIBC --prefix=$PREFIX --with-sdl1 BII_CROSS_HAVE_EXTENDED_SIGNALS=yes CPPFLAGS="$CXXFLAGS -I$PREFIX/include" LDFLAGS="$LDFLAGS -L$PREFIX/lib -static-libstdc++ -static-libgcc" sdl_LIBS="-lSDL" LIBS="-lSDL" sdl_CFLAGS="-I$PREFIX/include/SDL"
 	fi
 	
 	if [ ! -f repo/src/Unix/BasiliskII ]; then
 		make -j$(nproc)
+		$STRIP BasiliskII
 	fi
 }
 
