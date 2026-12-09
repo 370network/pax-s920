@@ -36,6 +36,9 @@ toolchain/paxroot/sbin/
 #static + packaging tools
 toolchain/sbin
 toolchain/.*
+#rust and friends
+toolchain/rust/
+toolchain/cargo/
 
 #homebrew related
 homebrew/*/repo*
