@@ -1,25 +1,31 @@
-diff --git a/firmware/target/hosted/sdl/app/button-application.c b/../repo/firmware/target/hosted/sdl/app/button-application.c
-index 8071df2..8aa8d2a 100644
+diff --git a/rockbox-4.0-final/firmware/target/hosted/sdl/app/button-application.c b/repo/firmware/target/hosted/sdl/app/button-application.c
+index 8071df2..0cc5a8f 100644
 --- a/firmware/target/hosted/sdl/app/button-application.c
-+++ b/../repo/firmware/target/hosted/sdl/app/button-application.c
-@@ -40,9 +40,12 @@ int key_to_button(int keyboard_key)
++++ b/firmware/target/hosted/sdl/app/button-application.c
+@@ -34,15 +34,18 @@ void touchscreen_enable_device(bool en)
+ 
+ int key_to_button(int keyboard_key)
+ {
++    printf("%d\n", keyboard_key);
+     int new_btn = BUTTON_NONE;
+     switch (keyboard_key)
+     {
  #if (CONFIG_PLATFORM & PLATFORM_MAEMO4)
          case SDLK_ESCAPE:
  #endif
-+	case SDLK_1:
++	case SDLK_BACKSPACE:
          case SDLK_KP_7:
              new_btn = BUTTON_TOPLEFT;
              break;
 +	case SDLK_2:
-+	case SDLK_NUMLOCKCLEAR:
          case SDLK_KP_8:
          case SDLK_UP:
              new_btn = BUTTON_TOPMIDDLE;
-@@ -50,12 +53,15 @@ int key_to_button(int keyboard_key)
+@@ -50,26 +53,29 @@ int key_to_button(int keyboard_key)
  #if (CONFIG_PLATFORM & PLATFORM_MAEMO4)
          case SDLK_F7:
  #endif
-+	case SDLK_3:
++	case SDLK_RETURN:
          case SDLK_KP_9:
              new_btn = BUTTON_TOPRIGHT;
              break;
@@ -27,12 +33,12 @@ index 8071df2..8aa8d2a 100644
          case SDLK_RSHIFT:
  #endif
 +	case SDLK_4:
-+	case SDLK_BACKSPACE:
          case SDLK_KP_4:
          case SDLK_LEFT:
              new_btn = BUTTON_MIDLEFT;
-@@ -64,12 +70,14 @@ int key_to_button(int keyboard_key)
-         case SDLK_RETURN:
+             break;
+ #if (CONFIG_PLATFORM & PLATFORM_MAEMO|PLATFORM_PANDORA)
+-        case SDLK_RETURN:
          case SDLK_KP_ENTER:
  #endif
 +	case SDLK_5:
@@ -46,7 +52,7 @@ index 8071df2..8aa8d2a 100644
          case SDLK_KP_6:
          case SDLK_RIGHT:
              new_btn = BUTTON_MIDRIGHT;
-@@ -77,9 +85,12 @@ int key_to_button(int keyboard_key)
+@@ -77,9 +83,11 @@ int key_to_button(int keyboard_key)
  #if (CONFIG_PLATFORM & PLATFORM_MAEMO4)
          case SDLK_F6:
  #endif
@@ -55,11 +61,10 @@ index 8071df2..8aa8d2a 100644
              new_btn = BUTTON_BOTTOMLEFT;
              break;
 +	case SDLK_8:
-+	case SDLK_HOME:
          case SDLK_KP_2:
          case SDLK_DOWN:
              new_btn = BUTTON_BOTTOMMIDDLE;
-@@ -87,6 +98,7 @@ int key_to_button(int keyboard_key)
+@@ -87,6 +95,7 @@ int key_to_button(int keyboard_key)
  #if (CONFIG_PLATFORM & PLATFORM_MAEMO4)
          case SDLK_F8:
  #endif
@@ -67,3 +72,20 @@ index 8071df2..8aa8d2a 100644
          case SDLK_KP_3:
              new_btn = BUTTON_BOTTOMRIGHT;
              break;
+@@ -96,6 +105,16 @@ int key_to_button(int keyboard_key)
+         case SDL_BUTTON_MIDDLE:
+             new_btn = BUTTON_MIDRIGHT;
+             break;
++	case 1073741979:
++	    backlight_hw_brightness(10);
++	    sys_poweroff();
++	    break;
++	case 1073741907:
++	    new_btn = BUTTON_VOL_UP;
++	    break;
++	case 1073741898:
++	    new_btn = BUTTON_VOL_DOWN;
++	    break;
+         default:
+             break;
+     }

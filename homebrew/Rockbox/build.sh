@@ -28,7 +28,7 @@ _build() {
 		mkdir build
 		cd build
 		PATH="$PREFIX/bin:$PATH" ../tools/configure --target=sdlapp --type=N --compiler-prefix=${HOST_GLIBC}- --lcdwidth=240 --lcdheight=320 --prefix=$PREFIX --sdl-threads
-		sed -i 's| -g | -g0 -mcpu=arm1136j-s -fno-strict-aliasing -ffunction-sections -fdata-sections -fcommon |' Makefile
+		sed -i 's| -g | -O2 -D__OPTIMIZE_SIZE__ -g0 -mcpu=arm1136j-s -fno-strict-aliasing -ffunction-sections -fdata-sections -fcommon |' Makefile
 		sed -i 's|^export LDOPTS=|export LDOPTS= -Wl,--gc-sections -Wl,-rpath,$$ORIGIN:$$ORIGIN/lib:/data/app/MAINAPP/lib:/mnt/sdcard/lib:/lib:/base/usr/lib |' Makefile
 		sed -i 's|^export MEMORYSIZE=64|export MEMORYSIZE=32|' Makefile
 		#mostly only nixos fixes

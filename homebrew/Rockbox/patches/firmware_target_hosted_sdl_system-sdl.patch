@@ -1,0 +1,182 @@
+diff --git a/rockbox-4.0-final/firmware/target/hosted/sdl/system-sdl.c b/repo/firmware/target/hosted/sdl/system-sdl.c
+index af067d8..e5b77a9 100644
+--- a/firmware/target/hosted/sdl/system-sdl.c
++++ b/firmware/target/hosted/sdl/system-sdl.c
+@@ -47,6 +47,19 @@
+ #include "maemo-thread.h"
+ #endif
+ 
++#include <stdio.h>
++#include <string.h>
++#include <dirent.h>
++#include <stdbool.h>
++#include "system.h"
++#include "kernel.h"
++#include "mv.h"
++#include "hostfs.h"
++#include "sysfs.c"
++#include "power.h"
++#include "powermgmt.h"
++#include "backlight-target.h"
++
+ #define SIMULATOR_DEFAULT_ROOT "simdisk"
+ 
+ bool            background = true;          /* use backgrounds by default */
+@@ -261,6 +274,157 @@ void system_exception_wait(void)
+     system_reboot();
+ }
+ 
++
++unsigned short battery_level_disksafe = 3500;
++unsigned short battery_level_shutoff = 3300;
++unsigned short percent_to_volt_discharge[11] =
++{
++    3300, 3600, 3680, 3730, 3770, 3810, 3860, 3920, 3990, 4080, 4180
++};
++unsigned short percent_to_volt_charge[11] =
++{
++    3450, 3750, 3830, 3880, 3920, 3960, 4010, 4070, 4130, 4180, 4200
++};
++
++
++int _battery_voltage(void)
++{
++    int v;
++
++    if (!sysfs_get_int("/sys/class/power_supply/battery/voltage_now", &v) || v <= 0)
++        return -1;
++    return v > 100000 ? v / 1000 : v;
++}
++
++int _battery_level(void)
++{
++    int level;
++
++    if (!sysfs_get_int("/sys/class/power_supply/battery/capacity", &level))
++        return -1;
++    return level;
++}
++
++unsigned int power_input_status(void)
++{
++    int online = 0;
++
++    sysfs_get_int("/sys/class/power_supply/adapter/online", &online);
++    return online ? POWER_INPUT_MAIN_CHARGER : POWER_INPUT_NONE;
++}
++
++bool charging_state(void)
++{
++    static long last_tick = 0;
++    static bool last_state = false;
++
++    if (current_tick - last_tick > HZ / 2 || last_tick == 0)
++    {
++        char buf[16] = {0};
++
++        sysfs_get_string("/sys/class/power_supply/battery/status", buf, sizeof(buf));
++        last_tick = current_tick;
++        last_state = (strncmp(buf, "Charging", 8) == 0);
++    }
++    return last_state;
++}
++
++
++
++static char* bl_brightness = "/sys/class/backlight/pwm-backlight/brightness";
++static char* key_brightness = "/sys/devices/platform/keypad/backlight_on";
++static int bl_last = DEFAULT_BRIGHTNESS_SETTING;
++static bool bl_is_on = true;
++
++static void bl_write_brightness(int setting)
++{
++    int v;
++
++    v = setting * 255 / MAX_BRIGHTNESS_SETTING;
++    if (v < 1 && setting > 0)
++        v = 1;
++
++    sysfs_set_int(bl_brightness, v);
++}
++
++bool backlight_hw_init(void)
++{
++    backlight_hw_brightness(DEFAULT_BRIGHTNESS_SETTING);
++    return true;
++}
++
++void backlight_hw_on(void)
++{
++    bl_is_on = true;
++    backlight_hw_brightness(bl_last);
++}
++
++void backlight_hw_off(void)
++{
++    bl_is_on = false;
++    sysfs_set_int(bl_brightness, 0);
++}
++
++void buttonlight_hw_init(void)
++{
++    sysfs_set_int(key_brightness, 1);
++}
++
++void buttonlight_hw_on(void)
++{
++    sysfs_set_int(key_brightness, 1);
++}
++
++void buttonlight_hw_off(void)
++{
++    sysfs_set_int(key_brightness, 0);
++}
++
++void backlight_hw_brightness(int brightness)
++{
++    bl_last = brightness;
++    if (bl_is_on)
++        bl_write_brightness(brightness);
++}
++
++static bool dir_is_mounted(const char *dir)
++{
++    return true;
++}
++
++bool hostfs_removable(IF_MD_NONVOID(int drive))
++{
++    return drive > 0;
++}
++
++bool hostfs_present(IF_MD_NONVOID(int drive))
++{
++    if (drive > 0)
++        return dir_is_mounted(MULTIDRIVE_DIR);
++    return true;
++}
++
++int volume_drive(int volume)
++{
++    return volume;
++}
++
++int volume_partition(int volume)
++{
++    (void)volume;
++    return 0;
++}
++
++bool volume_removable(int volume)
++{
++    return hostfs_removable(volume);
++}
++
++bool volume_present(int volume)
++{
++    return hostfs_present(volume);
++}
++
+ int hostfs_init(void)
+ {
+     /* stub */

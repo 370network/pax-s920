@@ -1,0 +1,18 @@
+diff --git a/rockbox-4.0-final/firmware/target/hosted/sdl/app/button-target.h b/repo/firmware/target/hosted/sdl/app/button-target.h
+index 26d0fed..fa3c1f9 100644
+--- a/firmware/target/hosted/sdl/app/button-target.h
++++ b/firmware/target/hosted/sdl/app/button-target.h
+@@ -46,8 +46,12 @@
+ 
+ #define BUTTON_MAIN 0x1FFF
+ 
++#define BUTTON_VOL_UP       0x00000400
++#define BUTTON_VOL_DOWN     0x00000800
++#define BUTTON_POWER        0x00200000
++
+ /* Software power-off */
+ #define POWEROFF_BUTTON BUTTON_POWER
+-#define POWEROFF_COUNT 10
++#define POWEROFF_COUNT 0
+                 
+ #endif /* _BUTTON_TARGET_H_ */
