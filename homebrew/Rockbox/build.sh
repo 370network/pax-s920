@@ -28,18 +28,21 @@ _build() {
 		mkdir build
 		cd build
 		PATH="$PREFIX/bin:$PATH" ../tools/configure --target=sdlapp --type=N --compiler-prefix=${HOST_GLIBC}- --lcdwidth=240 --lcdheight=320 --prefix=$PREFIX --sdl-threads
-		sed -i 's| -g | -O2 -D__OPTIMIZE_SIZE__ -g0 -mcpu=arm1136j-s -fno-strict-aliasing -ffunction-sections -fdata-sections -fcommon |' Makefile
-		sed -i 's|^export LDOPTS=|export LDOPTS= -Wl,--gc-sections -Wl,-rpath,$$ORIGIN:$$ORIGIN/lib:/data/app/MAINAPP/lib:/mnt/sdcard/lib:/lib:/base/usr/lib |' Makefile
-		sed -i 's|^export MEMORYSIZE=64|export MEMORYSIZE=32|' Makefile
+		sed -i.h 's| -g | -O2 -D__OPTIMIZE_SIZE__ -g0 -mcpu=arm1136j-s -fno-strict-aliasing -ffunction-sections -fdata-sections -fcommon |' Makefile
+		sed -i.h 's|^export LDOPTS=|export LDOPTS= -Wl,--gc-sections -Wl,-rpath,$$ORIGIN:$$ORIGIN/lib:/data/app/MAINAPP/lib:/mnt/sdcard/lib:/lib:/base/usr/lib |' Makefile
+		sed -i.h 's|^export MEMORYSIZE=64|export MEMORYSIZE=32|' Makefile
+		#macOS stuff
+		sed -i.h 's|^export SHARED_LDFLAGS=.*|export SHARED_LDFLAGS=-shared|' Makefile
+		sed -i.h 's/LDMAP_OPT=-map/LDMAP_OPT=-Map/' Makefile
 		#mostly only nixos fixes
-		sed -i '1c\#!/usr/bin/env perl' ../tools/addtargetdir.pl ../tools/buildzip.pl ../tools/mkinfo.pl 
-		sed -i '1c\#!/usr/bin/env -S perl -s' ../tools/genlang 
-		sed -i '1c\#!/usr/bin/env -S perl -s -w' ../tools/updatelang
+		sed -i.h '1c\#!/usr/bin/env perl' ../tools/addtargetdir.pl ../tools/buildzip.pl ../tools/mkinfo.pl 
+		sed -i.h '1c\#!/usr/bin/env -S perl -s' ../tools/genlang 
+		sed -i.h '1c\#!/usr/bin/env -S perl -s -w' ../tools/updatelang
 		#todo: better path folders and shit
-		sed -i "s|^#define ROCKBOX_DIR .*|#define ROCKBOX_DIR \"./data/rockbox\"|" autoconf.h
-		sed -i "s|^#define ROCKBOX_SHARE_PATH .*|#define ROCKBOX_SHARE_PATH \"./data\"|" autoconf.h
-		sed -i "s|^#define ROCKBOX_BINARY_PATH .*|#define ROCKBOX_BINARY_PATH \"./data\"|" autoconf.h
-		sed -i "s|^#define ROCKBOX_LIBRARY_PATH .*|#define ROCKBOX_LIBRARY_PATH \"./data\"|" autoconf.h
+		sed -i.h "s|^#define ROCKBOX_DIR .*|#define ROCKBOX_DIR \"./data/rockbox\"|" autoconf.h
+		sed -i.h "s|^#define ROCKBOX_SHARE_PATH .*|#define ROCKBOX_SHARE_PATH \"./data\"|" autoconf.h
+		sed -i.h "s|^#define ROCKBOX_BINARY_PATH .*|#define ROCKBOX_BINARY_PATH \"./data\"|" autoconf.h
+		sed -i.h "s|^#define ROCKBOX_LIBRARY_PATH .*|#define ROCKBOX_LIBRARY_PATH \"./data\"|" autoconf.h
 		cd ../..
 	fi
 

@@ -138,6 +138,7 @@ elif [[ "$env_platform" = *"darwin"* ]]; then
 	check_package_brew "pkgconf"
 	check_package_brew "gcc"
 	check_package_brew "python@3" "-q"
+	check_package_brew "rustup"
 elif [ "$env_distro" == "msys2" ]; then
 	echo "Getting pacman package list..."
 	package_generate_list=$(pacman -Q | awk '{print $1}')
