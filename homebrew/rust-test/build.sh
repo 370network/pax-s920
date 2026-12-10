@@ -19,18 +19,21 @@ export CARGO_TARGET_ARM_UNKNOWN_LINUX_GNUEABI_LINKER="$CROSS_GCC"
 export CARGO_TARGET_DIR="$CARGO_HOME"
 export CARGO_BUILD_BUILD_DIR="$CARGO_HOME"
 
+rustup which cargo
 rustup toolchain install nightly --profile minimal
 rustup component add rust-src --toolchain nightly
 
-RUST_SRC="$(rustc +nightly --print sysroot)/lib/rustlib/src/rust"
-cp handler_signal.rs "$RUST_SRC/library/std/src/sys/pal/unix/stack_overflow/handler_signal.rs"
+RUST_TOOLS="$(rustup run nightly rustc --print sysroot)"
+RUST_SRC="$RUST_TOOLS/lib/rustlib/src/rust"
+export PATH="$RUST_TOOLS/bin:$PATH"
 
+cp -f handler_signal.rs "$RUST_SRC/library/std/src/sys/pal/unix/stack_overflow/handler_signal.rs"
 ########
 
 
 _build() {
 	mkdir repo
-	cargo +nightly build -Z unstable-options -Z build-std --target arm-unknown-linux-gnueabi --release --artifact-dir=repo/
+	rustup run nightly cargo build -Z unstable-options -Z build-std --target arm-unknown-linux-gnueabi --release --artifact-dir=repo/
 }
 
 

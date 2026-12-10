@@ -28,7 +28,7 @@ _build() {
 
 	if [ ! -f repo/src/.libs/libXaw7.so.7.0.0 ]; then
 		cd repo
-		./configure --prefix=$PREFIX --host=$HOST
+		XAW7_CFLAGS="-I$PREFIX/include" XAW7_LIBS="-L$PREFIX/lib -lXmu -lXt -lXpm -lXext -lX11" ./configure --prefix=$PREFIX --host=$HOST
 		make -j$(nproc) install
 	fi
 }

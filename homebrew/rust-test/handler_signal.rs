@@ -283,12 +283,7 @@ pub unsafe fn drop_handler(data: *mut libc::c_void) {
 /// Modern kernels on modern hardware can have dynamic signal stack sizes.
 #[cfg(all(any(target_os = "linux", target_os = "android"), not(target_env = "uclibc")))]
 fn sigstack_size() -> usize {
-    // SAFETY: `getauxval` is always safe to call.
-    let dynamic_sigstksz = unsafe { libc::getauxval(libc::AT_MINSIGSTKSZ) };
-    // If getauxval couldn't find the entry, it returns 0,
-    // so take the higher of the "constant" and auxval.
-    // This transparently supports older kernels which don't provide AT_MINSIGSTKSZ
-    libc::SIGSTKSZ.max(dynamic_sigstksz as _)
+    libc::SIGSTKSZ
 }
 
 /// Not all OS support hardware where this is needed.

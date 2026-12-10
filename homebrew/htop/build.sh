@@ -10,6 +10,8 @@ PKG_LICENSE="GPL-2.0-or-later"
 PKG_URL="https://htop.dev"
 PKG_DEPENDS="ncurses"
 
+build_dependency "ncurses"
+
 _build() {
 	if [ ! -f $PKG_NAME.tar.xz ]; then
 		curl -o $PKG_NAME.tar.xz -L -O https://github.com/htop-dev/htop/releases/download/$PKG_VER/htop-$PKG_VER.tar.xz

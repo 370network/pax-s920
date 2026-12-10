@@ -41,8 +41,8 @@ case "$env_distro" in
 esac
 
 
-export BUILD_CC="${CC:-$(command -v gcc)}"
-export BUILD_CXX="${CXX:-$(command -v g++)}"
+export BUILD_CC="$(command -v gcc)"
+export BUILD_CXX="$(command -v g++)"
 
 export HOST=arm-unknown-linux-gnueabi
 export HOST_GLIBC=${HOST}2.13

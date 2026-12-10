@@ -22,7 +22,7 @@ _build() {
 	if [ ! -f repo/lib/libncursesw.a ]; then
 		cd repo
 		./configure --prefix=$PREFIX --host=$HOST --with-shared --without-manpages --without-progs --without-tests --with-terminfo-dirs=/mnt/sdcard/etc/terminfo:/data/app/MAINAPP/etc/terminfo
-		make -j$(nproc) install
+		make -j$(nproc) install.libs
 	fi
 }
 
@@ -43,9 +43,9 @@ _stage_terminfo() {
 _packaging() {
     cp -P $PREFIX/lib/libncursesw.so.6.6 $PKG_LIB_DIR/libncursesw.so.6
 
-    _stage_terminfo linux
-    _stage_terminfo vt220
-    _stage_terminfo xterm-256color
+    #_stage_terminfo linux
+    #_stage_terminfo vt220
+    #_stage_terminfo xterm-256color
 }
 
 

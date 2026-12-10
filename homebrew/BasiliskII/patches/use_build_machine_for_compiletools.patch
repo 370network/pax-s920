@@ -42,11 +42,11 @@ index 4503e3d..4095f11 100644
 -$(OBJ_DIR)/gencomp$(EXEEXT): $(OBJ_DIR)/gencomp.o $(OBJ_DIR)/readcpu.o $(OBJ_DIR)/cpudefs.o
 -	$(CXX) $(LDFLAGS) -o $(OBJ_DIR)/gencomp$(EXEEXT) $(OBJ_DIR)/gencomp.o $(OBJ_DIR)/readcpu.o $(OBJ_DIR)/cpudefs.o
 +$(HOST_DIR)/build68k$(EXEEXT): $(HOST_DIR)/build68k.o
-+	$(BUILD_CC) $(LDFLAGS) -o $(HOST_DIR)/build68k$(EXEEXT) $(HOST_DIR)/build68k.o
++	$(BUILD_CC) $(NO_LDFLAGS) -o $(HOST_DIR)/build68k$(EXEEXT) $(HOST_DIR)/build68k.o
 +$(HOST_DIR)/gencpu$(EXEEXT): $(HOST_DIR)/gencpu.o $(HOST_DIR)/readcpu.o $(HOST_DIR)/cpudefs.o
-+	$(BUILD_CXX) $(LDFLAGS) -o $(HOST_DIR)/gencpu$(EXEEXT) $(HOST_DIR)/gencpu.o $(HOST_DIR)/readcpu.o $(HOST_DIR)/cpudefs.o
++	$(BUILD_CXX) $(NO_LDFLAGS) -o $(HOST_DIR)/gencpu$(EXEEXT) $(HOST_DIR)/gencpu.o $(HOST_DIR)/readcpu.o $(HOST_DIR)/cpudefs.o
 +$(HOST_DIR)/gencomp$(EXEEXT): $(HOST_DIR)/gencomp.o $(HOST_DIR)/readcpu.o $(HOST_DIR)/cpudefs.o
-+	$(BUILD_CXX) $(LDFLAGS) -o $(HOST_DIR)/gencomp$(EXEEXT) $(HOST_DIR)/gencomp.o $(HOST_DIR)/readcpu.o $(HOST_DIR)/cpudefs.o
++	$(BUILD_CXX) $(NO_LDFLAGS) -o $(HOST_DIR)/gencomp$(EXEEXT) $(HOST_DIR)/gencomp.o $(HOST_DIR)/readcpu.o $(HOST_DIR)/cpudefs.o
  
  UAE_PATH = @UAE_PATH@
  
