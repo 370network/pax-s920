@@ -10,6 +10,8 @@ PKG_DEPENDS="SDL2 SDL2_image SDL2_gfx"
 PKG_ISAPP=1
 
 build_dependency "SDL2"
+build_dependency "SDL2_image"
+build_dependency "SDL2_gfx"
 
 #########
 #this is the first rust package we will package

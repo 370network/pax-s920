@@ -10,6 +10,7 @@ PKG_LICENSE="GPL-2.0-only"
 PKG_URL="https://gitlab.alpinelinux.org/alpine/apk-tools"
 
 build_dependency "openssl"
+build_dependency "zlib"
 
 _build() {
 	git clone https://github.com/alpinelinux/apk-tools.git repo

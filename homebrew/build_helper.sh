@@ -46,7 +46,7 @@ build_all() {
 
 		_pkg_log_info "Building $_package"
 
-		if _pkg_build_output=$(cd "$_package" && sh build.sh >/dev/null 2>&1); then
+		if _pkg_build_output=$(cd "$_package" && bash build.sh >/dev/null 2>&1); then
 			_pkg_log_success "Builing suceeded!"
 		else
 			_pkg_build_status=$?
@@ -116,7 +116,7 @@ build_dependency() {
 
 	_pkg_log_info "Building dependency: $_pkg_dependency"
 
-	if _pkg_dependency_output=$(cd "../$_pkg_dependency" && _BUILD_MODE=dependency sh build.sh >/dev/null 2>&1); then
+	if _pkg_dependency_output=$(cd "../$_pkg_dependency" && _BUILD_MODE=dependency bash build.sh >/dev/null 2>&1); then
 		_pkg_log_success "Dependency $_pkg_dependency completed!"
 	else
 		_pkg_dependency_status=$?
