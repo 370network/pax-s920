@@ -1,5 +1,5 @@
 #!/bin/sh
-# build.sh - Morc @ 370network
+# build.sh - Leandro & Morc @ 370network
 . $PAXPATH/homebrew/build_helper.sh
 
 PKG_NAME="ncurses"
@@ -26,26 +26,10 @@ _build() {
 	fi
 }
 
-
-_stage_terminfo() {
-    letter="${1%"${1#?}"}"
-    hex=$(printf '%02x' "'$letter")
-
-    # check if "letter"-based path exists, fall back to hex path otherwise
-    src="$PREFIX/share/terminfo/$letter/$1"
-    [ -f "$src" ] || src="$PREFIX/share/terminfo/$hex/$1"
-
-    # pax will always get "letter" path
-    mkdir -p "$PKG_BASE_DIR/etc/terminfo/$letter/"
-    cp -P "$src" "$PKG_BASE_DIR/etc/terminfo/$letter/"
-}
-
 _packaging() {
-    cp -P $PREFIX/lib/libncursesw.so.6.6 $PKG_LIB_DIR/libncursesw.so.6
-
-    #_stage_terminfo linux
-    #_stage_terminfo vt220
-    #_stage_terminfo xterm-256color
+	cp -P $PREFIX/lib/libncursesw.so.6.6 $PKG_LIB_DIR/libncursesw.so.6
+	mkdir -p "$PKG_BASE_DIR/etc/"
+	cp -Pr terminfo $PKG_BASE_DIR/etc/
 }
 
 
