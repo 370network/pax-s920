@@ -37,11 +37,12 @@ _build() {
 		cd repo
 		CPPFLAGS="$CPPFLAGS -I$PREFIX/include/ncursesw" ./configure --prefix=$PREFIX --host=$HOST --with-x --disable-freetype --without-xft --without-fontconfig
 		LIBS="$LIBS -lncursesw" make -j$(nproc) install
+		chmod u+w xterm
 	fi
 }
 
 _packaging() {
-	cp -P $PREFIX/bin/xterm $PKG_BIN_DIR/
+	cp -P repo/xterm $PKG_BIN_DIR/
 }
 
 build_header

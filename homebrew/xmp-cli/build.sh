@@ -28,7 +28,7 @@ _build() {
 
 _packaging() {
     mkdir -p $PKG_BIN_DIR
-    cp -P repo/bin/xmp $PKG_BIN_DIR/
+    cp -P repo/src/xmp $PKG_BIN_DIR/
 }
 
 build_header

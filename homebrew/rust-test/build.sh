@@ -38,11 +38,6 @@ build_header
 
 build
 
-package_init
+wont_package
 
-_packaging() {
-}
-
-packaging
-
-package_create
+echo "this is a test app, it may disappear in the future"
