@@ -20,6 +20,10 @@ _build() {
 	if [ ! -f repo/zxem ]; then
 		make -j$(nproc) -C repo zxem
 	fi
+
+	if [ ! -f repo/pmi ]; then
+		make -j$(nproc) -C repo pmi
+	fi
 }
 
 PKG_NAME="ZX Spectrum Emulator"
