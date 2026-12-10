@@ -11,7 +11,7 @@ PKG_URL="https://www.classicube.net"
 PKG_DEPENDS="SDL2"
 PKG_ISAPP=1
 
-build_dependency "SDL"
+build_dependency "SDL2"
 
 _build() {
 	if [ ! -d repo ]; then

@@ -12,7 +12,7 @@ PKG_DEPENDS="ncurses"
 
 _build() {
 	if [ ! -f $PKG_NAME.tar.gz ]; then
-		curl -o $PKG_NAME.tar.gz -L -O https://www.nano-editor.org/dist/v9/$PKG_NAME-$PKG_VER.tar.gz
+		curl -o $PKG_NAME.tar.gz -L -O https://ftp.gnu.org/gnu/nano/$PKG_NAME-$PKG_VER.tar.gz
 	fi
 
 	if [ ! -d repo ]; then
@@ -22,7 +22,7 @@ _build() {
 
 	if [ ! -f repo/src/nano ]; then
 		cd repo
-		NCURSESW_CFLAGS="-I$PREFIX/include/ncursesw" NCURSESW_LIBS="-L$PREFIX/lib" ./configure --prefix=$PREFIX --host=$HOST --enable-tiny --disable-nls
+		NCURSESW_CFLAGS="$CFLAGS -I$PREFIX/include/ncursesw" NCURSESW_LIBS="-lncursesw -L$PREFIX/lib" ./configure --prefix=$PREFIX --host=$HOST --enable-tiny --disable-nls
 		make -j$(nproc) install
 	fi
 }
