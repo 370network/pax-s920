@@ -48,7 +48,7 @@ _build() {
 
 	if [ ! -f repo/build/rockbox ]; then
 		cd repo/build/
-		make -j$(nproc)
+		make -j$(nproc) VERSION=$PKG_VER
 		if [ -d "$PREFIX/share/rockbox" ]; then
 			rm -rf "$PREFIX/share/rockbox"
 		fi

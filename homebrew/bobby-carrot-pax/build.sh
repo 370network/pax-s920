@@ -20,7 +20,7 @@ export RUSTUP_HOME="$PAXPATH/toolchain/rust"
 export CARGO_HOME="$PAXPATH/toolchain/cargo"
 export CROSS_GCC="$TOOLCHAIN/bin/$CC"
 export CARGO_TARGET_ARM_UNKNOWN_LINUX_GNUEABI_LINKER="$CROSS_GCC"
-export CARGO_TARGET_ARM_UNKNOWN_LINUX_GNUEABI_RUSTFLAGS="-L native=$PREFIX/lib -C link-arg=-nostartfiles"
+export CARGO_ENCODED_RUSTFLAGS="-C$(printf '\037')link-args=$LDFLAGS -nostartfiles"
 export CARGO_TARGET_DIR="$CARGO_HOME"
 export CARGO_BUILD_BUILD_DIR="$CARGO_HOME"
 
