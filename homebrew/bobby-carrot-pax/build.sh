@@ -20,6 +20,13 @@ build_dependency "SDL2_gfx"
 
 export RUSTUP_HOME="$PAXPATH/toolchain/rust"
 export CARGO_HOME="$PAXPATH/toolchain/cargo"
+
+#thanks nura for noticing that not all distributions have rustup
+if ! command -v rustup >/dev/null 2>&1; then
+    rustup-init -y --no-modify-path
+    export PATH="$CARGO_HOME/bin:$PATH"
+fi
+
 export CROSS_GCC="$TOOLCHAIN/bin/$CC"
 export CARGO_TARGET_ARM_UNKNOWN_LINUX_GNUEABI_LINKER="$CROSS_GCC"
 export CARGO_ENCODED_RUSTFLAGS="-C$(printf '\037')link-args=$LDFLAGS -nostartfiles"

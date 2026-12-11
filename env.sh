@@ -43,6 +43,8 @@ esac
 
 export BUILD_CC="$(command -v gcc)"
 export BUILD_CXX="$(command -v g++)"
+export BUILD_CFLAGS="-O2"
+export BUILD_CPPFLAGS="-O2"
 
 export HOST=arm-unknown-linux-gnueabi
 export HOST_GLIBC=${HOST}2.13

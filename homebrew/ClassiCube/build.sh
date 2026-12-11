@@ -21,7 +21,7 @@ _build() {
 	build_apply_all_patches "repo"
 
 	if [ ! -f repo/ClassiCube ]; then
-		make -j$(nproc) -C repo/ linux BUILD_SDL2=1
+		make -j$(nproc) -C repo/ PLAT=linux BUILD_SDL2=1
 	fi
 }
 

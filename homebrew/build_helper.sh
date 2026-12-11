@@ -46,12 +46,12 @@ build_all() {
 
 		_pkg_log_info "Building $_package"
 
-		if _pkg_build_output=$(cd "$_package" && bash build.sh >/dev/null 2>&1); then
+		if _pkg_build_output=$(cd "$_package" && bash build.sh 2>&1); then
 			_pkg_log_success "Builing suceeded!"
 		else
 			_pkg_build_status=$?
 			_pkg_log_error "Building failed!"
-			printf '%s\n' $_pkg_build_output
+			printf '%s\n' "$_pkg_build_output"
 		fi
 	done
 }

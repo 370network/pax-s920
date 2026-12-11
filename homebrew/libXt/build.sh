@@ -8,9 +8,11 @@ PKG_VER="1.3.1"
 PKG_AUTHOR="X.Org Foundation"
 PKG_LICENSE="MIT"
 PKG_URL="https://xorg.freedesktop.org"
-PKG_DEPENDS="libX11"
+PKG_DEPENDS="libX11 libSM libICE"
 
 build_dependency "libX11"
+build_dependency "libSM"
+build_dependency "libICE"
 
 _build() {
 	if [ ! -f $PKG_NAME.tar.gz ]; then

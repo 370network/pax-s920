@@ -100,7 +100,13 @@ if [[ "$env_distro" = *"debian"* || "$env_distro" = *"ubuntu"* ]]; then
 	check_package_dpkg "m4"
 	check_package_dpkg "autoconf"
 	check_package_dpkg "libarchive-tools"
+	check_package_dpkg "gcc"
+	check_package_dpkg "meson"
 	check_package_dpkg "rustup"
+	check_package_dpkg "patchelf"
+	check_package_dpkg "bison"
+	check_package_dpkg "lua5.4"
+	check_package_dpkg "gettext"
 elif [[ "$env_distro" = *"nura"* || "$env_distro" = *"postmarketos"* || "$env_distro" = *"alpine"* ]]; then
 	echo "Getting apk package list..."
 	package_generate_list=$(apk info)
@@ -114,6 +120,13 @@ elif [[ "$env_distro" = *"nura"* || "$env_distro" = *"postmarketos"* || "$env_di
 	check_package_apk "pkgconf"
 	check_package_apk "py3-pip"
 	check_package_apk "libarchive-tools"
+	check_package_apk "gcc"
+	check_package_apk "meson"
+	check_package_apk "rustup"
+	check_package_apk "patchelf"
+	check_package_apk "bison"
+	check_package_apk "lua"
+	check_package_apk "gettext"
 elif [[ "$env_distro" = *"fedora"* ]]; then
 	echo "Getting rpm package list..."
 	package_generate_list=$(rpm -qa --qf '%{NAME}\n')
@@ -127,6 +140,12 @@ elif [[ "$env_distro" = *"fedora"* ]]; then
 	check_package_rpmdnf "gcc-c++"
 	check_package_rpmdnf "openssl"
 	check_package_rpmdnf "bsdtar"
+	check_package_rpmdnf "meson"
+	check_package_rpmdnf "rustup"
+	check_package_rpmdnf "patchelf"
+	check_package_rpmdnf "bison"
+	check_package_rpmdnf "lua"
+	check_package_rpmdnf "gettext"
 elif [[ "$env_platform" = *"darwin"* ]]; then
 	echo "Getting homebrew package list..."
 	package_generate_list=$(brew list -1)
@@ -139,7 +158,12 @@ elif [[ "$env_platform" = *"darwin"* ]]; then
 	check_package_brew "pkgconf"
 	check_package_brew "gcc"
 	check_package_brew "python@3" "-q"
+	check_package_brew "meson"
 	check_package_brew "rustup"
+	check_package_brew "patchelf"
+	check_package_brew "bison"
+	check_package_brew "lua"
+	check_package_brew "gettext"
 elif [ "$env_distro" == "msys2" ]; then
 	echo "Getting pacman package list..."
 	package_generate_list=$(pacman -Q | awk '{print $1}')
@@ -154,6 +178,19 @@ elif [ "$env_distro" == "msys2" ]; then
 	check_package_pacman "pkgconf"
 	check_package_pacman "m4"
 	check_package_pacman "openssl"
+	check_package_pacman "bison"
+	check_package_pacman "meson"
+	check_package_pacman "lua"
+	check_package_pacman "gettext"
+	check_package_pacman "mingw-w64-rustup"
+	#build patchelf
+	git clone https://github.com/NixOS/patchelf cache/patchelf
+	cd cache/patchelf
+	mkdir build
+	cd build
+	cmake .. -GNinja
+	ninja all
+	sudo ninja install
 elif [ "$env_distro" == "arch" ]; then
         echo "Getting pacman package list..."
 	package_generate_list=$(pacman -Q | awk '{print $1}')
@@ -167,6 +204,12 @@ elif [ "$env_distro" == "arch" ]; then
         check_package_pacman "autoconf"
         check_package_pacman "pkgconf"
         check_package_pacman "openssl"
+        check_package_pacman "meson"
+        check_package_pacman "rustup"
+        check_package_pacman "patchelf"
+        check_package_pacman "bison"
+        check_package_pacman "lua"
+        check_package_pacman "gettext"
 elif [ "$env_distro" == "sailfishos" ]; then
 	echo "Getting rpm package list..."
 	package_generate_list=$(rpm -qa --qf '%{NAME}\n')
@@ -178,6 +221,13 @@ elif [ "$env_distro" == "sailfishos" ]; then
 	check_package_rpmpkcon "autoconf"
 	check_package_rpmpkcon "pkgconf"
 	check_package_rpmpkcon "m4"
+	check_package_rpmpkcon "gcc"
+	check_package_rpmpkcon "meson"
+	check_package_rpmpkcon "rustup"
+	check_package_rpmpkcon "patchelf"
+	check_package_rpmpkcon "bison"
+	check_package_rpmpkcon "lua"
+	check_package_rpmpkcon "gettext"
 elif [[ "$env_distro" = *"opensuse"* ]]; then
 	echo "Getting rpm package list..."
 	package_generate_list=$(rpm -qa --qf '%{NAME}\n')
@@ -189,7 +239,14 @@ elif [[ "$env_distro" = *"opensuse"* ]]; then
 	check_package_zypper "autoconf"
 	check_package_zypper "pkgconf"
 	check_package_zypper "m4"
+	check_package_zypper "gcc"
 	check_package_zypper "python3"
+	check_package_zypper "meson"
+	check_package_zypper "rustup"
+	check_package_zypper "patchelf"
+	check_package_zypper "bison"
+	check_package_zypper "lua"
+	check_package_zypper "gettext-tools"
 elif [[ "$env_distro" = *"freebsd"* ]]; then
 	echo "Getting pkg package list..."
 	package_generate_list=$(pkg query "%n")
@@ -199,7 +256,14 @@ elif [[ "$env_distro" = *"freebsd"* ]]; then
 	check_package_bsdpkg "autoconf"
 	check_package_bsdpkg "pkgconf"
 	check_package_bsdpkg "m4"
+	check_package_bsdpkg "gcc"
 	check_package_bsdpkg "python3"
+	check_package_bsdpkg "meson"
+	check_package_bsdpkg "rustup-init"
+	check_package_bsdpkg "patchelf"
+	check_package_bsdpkg "bison"
+	check_package_bsdpkg "lua55"
+	check_package_bsdpkg "gettext"
 elif [[ "$env_distro" = *"Android"* ]]; then
         echo "Getting pkg package list..."
         package_generate_list=$(pkg query "%n")
@@ -211,6 +275,13 @@ elif [[ "$env_distro" = *"Android"* ]]; then
         check_package_bsdpkg "pkgconf"
         check_package_bsdpkg "m4"
         check_package_bsdpkg "python3"
+        check_package_bsdpkg "bison"
+        check_package_bsdpkg "patchelf"
+        check_package_bsdpkg "lua55"
+        check_package_bsdpkg "tur-repo"
+        check_package_bsdpkg "gcc-14"
+        check_package_bsdpkg "gettext"
+	pip install meson
 elif [[ "$env_distro" = *"nixos"* ]]; then
 	echo "Package dependencies have been already handled by nix-shell, continuing..."
 elif [ "$env_distro" == "generic" ]; then

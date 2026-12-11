@@ -17,10 +17,18 @@ _build() {
 
 	build_apply_all_patches "repo"
 
+	for lua_ver in lua lua5.6 lua5.5 lua5.4 lua5.3 lua5.2 lua5.1; do
+		if command -v "$lua_ver" >/dev/null 2>&1; then
+			lua_bin=$(command -v "$lua_ver")
+			_pkg_log_info "Found $lua_ver"
+			break
+		fi
+	done
+
 	if [ ! -f repo/build/src/libapk.so.3.0.0 ]; then
 		cd repo
-		meson setup build --cross-file $PAXPATH/homebrew/build_helper.meson --prefix=$PREFIX --buildtype=plain	
-		meson configure build -Dminimal=true -Ddefault_library=shared -Dcrypto_backend=openssl -Durl_backend=libfetch -Dhelp=enabled -Ddocs=disabled -Dlua=disabled -Dpython=disabled -Dtests=disabled -Dzstd=disabled -Dlua_bin=$(which lua)
+		meson setup build --cross-file $PAXPATH/homebrew/build_helper.meson --prefix=$PREFIX --buildtype=plain
+		meson configure build -Dminimal=true -Ddefault_library=shared -Dcrypto_backend=openssl -Durl_backend=libfetch -Dhelp=enabled -Ddocs=disabled -Dlua=disabled -Dpython=disabled -Dtests=disabled -Dzstd=disabled -Dlua_bin="$lua_bin"
 		ninja -C build install
 		cd ..
 	fi

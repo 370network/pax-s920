@@ -10,7 +10,7 @@ PKG_LICENSE="GPL-2.0-or-later"
 PKG_URL="http://370.network/"
 
 _build() {
-	if [ ! -f libxui_shim.o ]; then
+	if [ ! -f libxui.so ]; then
 		make -j$(nproc)
 	fi
 }

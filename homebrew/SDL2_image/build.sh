@@ -16,6 +16,7 @@ _build() {
 
 	if [ ! -f repo/.libs/libSDL2_image-2.0.so.0.900.0 ]; then
 		cd repo
+		./autogen.sh
 		./configure --disable-avif --disable-jpg-shared --disable-jxl --disable-png-shared --disable-svg --disable-tif --disable-xcf --disable-xpm --disable-xv --disable-webp --disable-qoi --disable-lbm --disable-pcx --disable-sdltest --with-sdl-prefix=$PREFIX -prefix=$PREFIX --host=$HOST
 		make -j$(nproc) install
 	fi
