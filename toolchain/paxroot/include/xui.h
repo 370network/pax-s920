@@ -5,7 +5,7 @@
  * This file was manually assembled based on the Prolin XUI Interface V2.1.7. It is incomplete and may contain errors.
  * Authors:
  * - Milan Babuljak (hiimmilan.dev), 2024
- * - Richard Gráčik (Morc), 2024
+ * - Richard Gráčik (Morc), 2024, 2026
  */
 
 
@@ -189,6 +189,10 @@ typedef enum {
 #define XUI_SOFTKEYBOARD_KEYBRACERIGHT (XUI_SOFTKEYBOARD_KEY+0x7d)
 #define XUI_SOFTKEYBOARD_KEYTILDE (XUI_SOFTKEYBOARD_KEY+0x7e)
 
+#define XUI_RIGHT_X  (_x, _width, _extend)  (((_x) + (_width) - (_extend))>0?((_x) + (_width) - (_extend)):(_x))
+#define XUI_CENTER_X (_x, _width, _extend)  ((_x) + (((_width) - (_extend)) >> 1))
+#define XUI_CENTER_Y (_y, _height, _extend) ((_y) + (((_height) - (_extend)) >> 1))
+
 /*--------------------------------------------
  * Structures
  *-------------------------------------------*/
@@ -264,17 +268,17 @@ typedef struct {
 } XuiCameraStat;
 
 typedef struct {
+	XuiColor ime_bg;
+	XuiColor text_fg;
+	XuiColor focus_fg;
+	XuiFont *text_font;
+	unsigned int text_size;
+	XuiImg* img;
 	XuiWindow *parent;
-	int x;
-	int y;
-	int width;
-	int height;
-	XuiFont text_font;
-	int text_size;
-	int text_fg;
-	int focus_fg;
-	XuiImg img;
-	int img_bg;
+	unsigned int x;
+	unsigned int y;
+	unsigned int width;
+	unsigned int height;
 	int alpha_key;
 	int sharp_key;
 } XuiImeAttr;
