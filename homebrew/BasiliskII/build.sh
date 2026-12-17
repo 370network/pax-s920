@@ -36,6 +36,8 @@ _build() {
 		unset LD_LIBRARY_PATH
 		unset CPPFLAGS
 		unset LIBS
+		unset BUILD_CFLAGS
+		unset BUILD_CPPFLAGS
 		NO_CONFIGURE=1 ./autogen.sh
 		./configure --host=$HOST_GLIBC --prefix=$PREFIX --with-sdl1 BII_CROSS_HAVE_EXTENDED_SIGNALS=yes CPPFLAGS="$CXXFLAGS -I$PREFIX/include" LDFLAGS="$LDFLAGS -L$PREFIX/lib -static-libstdc++ -static-libgcc" sdl_LIBS="-lSDL" LIBS="-lSDL" sdl_CFLAGS="-I$PREFIX/include/SDL"
 	fi
