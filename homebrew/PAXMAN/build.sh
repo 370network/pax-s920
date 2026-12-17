@@ -9,6 +9,7 @@ PKG_AUTHOR="Pacbox (Alessandro Scoti), PIE, Dave Chapman and Morc @ 370network"
 PKG_ISAPP=1
 PKG_LICENSE="GPL-2.0-or-later"
 PKG_URL="https://github.com/370network/pax-s920/tree/main/homebrew/paxman"
+PKG_DEPENDS="PAXMAN-roms"
 
 _build() {
 	if [ ! -f src/paxman.so ]; then
