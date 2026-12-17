@@ -1,6 +1,6 @@
 CFLAGS = -fPIC -shared -nostartfiles -Wall -I$(PREFIX)/include -ldl
 
-SRCS = osal_test.c xui_test.c
+SRCS = osal_test.c xui_test.c xui_multitap.c
 
 OBJS = $(SRCS:.c=.o)
 TARGETS = $(SRCS:.c=.so)

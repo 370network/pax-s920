@@ -56,3 +56,29 @@ package_init
 packaging
 
 package_create
+
+
+
+PKG_NAME="LibXUI Multitap Test"
+PKG_DESC="XUI test app for the XuiImeAttr and XuiGetHzString"
+
+_build() {
+	if [ ! -f xui_multitap.so ]; then
+		make -j$(nproc)
+	fi
+}
+
+_packaging() {
+	cp xui_icon.png $PKG_APP_DIR/icon.png
+	cp "xui_multitap.so" "$PKG_APP_DIR/$_pkg_name.so"
+}
+
+build_header
+
+build
+
+package_init
+
+packaging
+
+package_create
