@@ -8,6 +8,7 @@ PKG_VER="1.3"
 PKG_AUTHOR="370network"
 PKG_LICENSE="GPL-2.0-or-later"
 PKG_URL="http://370.network/"
+PKG_TAGS="critical"
 
 _build() {
 	if [ ! -f Launcher.so ]; then

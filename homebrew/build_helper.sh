@@ -267,16 +267,26 @@ package_create() {
 			set -- "$@" --info "provider-priority:$PKG_PROVIDES_PRIORITY"
 		fi
 
-		if [ -n "${PKG_TAGS-}" ]; then
-			set -- "$@" --info "tags:$PKG_TAGS"
-		fi
-
 		if [ -n "${PKG_LICENSE-}" ]; then
 			set -- "$@" --info "license:$PKG_LICENSE"
 		fi
 
 		if [ -n "${PKG_URL-}" ]; then
 			set -- "$@" --info "url:$PKG_URL"
+		fi
+
+		#include all tags (for critical packages that can be removed only with cli)
+		_all_tags="${PKG_TAGS-}"
+		if [ -n "${PKG_ISAPP-}" ]; then
+			if [ -n "$_all_tags" ]; then
+				_all_tags="$_all_tags app"
+			else
+				_all_tags="app"
+			fi
+		fi
+
+		if [ -n "$_all_tags" ]; then
+			set -- "$@" --info "tags:$_all_tags"
 		fi
 
 		set -- "$@" --output "$_pkg_output_file"

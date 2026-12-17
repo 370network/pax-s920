@@ -39,6 +39,8 @@ build_header
 build
 
 #libapk
+PKG_TAGS="critical" #it's actually critical as we do not want users to uninstall it
+
 package_init
 
 _packaging() {
@@ -55,6 +57,7 @@ package_create
 PKG_NAME="apk-tools"
 PKG_DESC="Alpine Package Keeper - cli utility"
 PKG_DEPENDS="libapk"
+PKG_TAGS=""
 package_init
 
 _packaging() {
