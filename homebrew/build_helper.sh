@@ -247,7 +247,7 @@ package_create() {
 	else
 		_pkg_log_info "Creating package: $_pkg_output_file"
 
-		set -- apk.static mkpkg \
+		set -- apk.static mkpkg --xattrs \
 			--info arch:armel \
 			--files ./.pkg_stage \
 			--info "name:$_pkg_name" \
