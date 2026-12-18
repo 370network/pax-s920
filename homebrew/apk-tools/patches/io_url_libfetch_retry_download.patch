@@ -1,0 +1,114 @@
+diff --git a/src/io_url_libfetch.c b/src/io_url_libfetch.c
+index 2ba3769..85374cf 100644
+--- a/src/io_url_libfetch.c
++++ b/src/io_url_libfetch.c
+@@ -21,7 +21,10 @@
+ struct apk_fetch_istream {
+ 	struct apk_istream is;
+ 	fetchIO *fetchIO;
++	struct url *url;
+ 	struct url_stat urlstat;
++	const char *flags;
++	off_t offset;
+ };
+ 
+ struct maperr {
+@@ -91,6 +94,45 @@ static int fetch_maperror(struct fetch_error fe)
+ 	}
+ }
+ 
++static int fetch_resume(struct apk_fetch_istream *fis)
++{
++	struct url_stat urlstat;
++	struct fetch_error error;
++	fetchIO *io;
++
++	for (int attempt = 0; attempt < 5; attempt++) {
++		if (attempt)
++			sleep(5);
++
++		fis->url->offset = fis->offset;
++		fis->url->length = 0;
++		fis->url->last_modified = 0;
++		io = fetchXGet(fis->url, &urlstat, fis->flags);
++		if (io == NULL) {
++			error = fetchLastErrCode;
++			if (error.code != ETIMEDOUT)
++				break;
++			//seems like we failed again
++			continue;
++		}
++
++		if (fis->url->offset != fis->offset) {
++			fetchIO_close(io);
++			fetchConnectionCacheClose();
++			return -EIO;
++		}
++
++		if (fis->urlstat.size < 0)
++			fis->urlstat.size = urlstat.size;
++		if (!fis->urlstat.mtime)
++			fis->urlstat.mtime = urlstat.mtime;
++		fis->fetchIO = io;
++		return 0;
++	}
++
++	return -EIO;
++}
++
+ static void fetch_get_meta(struct apk_istream *is, struct apk_file_meta *meta)
+ {
+ 	struct apk_fetch_istream *fis = container_of(is, struct apk_fetch_istream, is);
+@@ -104,11 +146,35 @@ static void fetch_get_meta(struct apk_istream *is, struct apk_file_meta *meta)
+ static ssize_t fetch_read(struct apk_istream *is, void *ptr, size_t size)
+ {
+ 	struct apk_fetch_istream *fis = container_of(is, struct apk_fetch_istream, is);
++	struct fetch_error error;
+ 	ssize_t r;
+ 
+-	r = fetchIO_read(fis->fetchIO, ptr, size);
+-	if (r < 0) return -EIO;
+-	return r;
++	for (;;) {
++		r = fetchIO_read(fis->fetchIO, ptr, size);
++		if (r > 0) {
++			fis->offset += r;
++			return r;
++		}
++
++		if (r == 0 && (fis->urlstat.size < 0 || fis->offset >= fis->urlstat.size))
++			return 0;
++
++		if (r < 0) {
++			error = fetchLastErrCode;
++			if (error.code != ETIMEDOUT)
++				return -EIO;
++		}
++
++		fetchIO_close(fis->fetchIO);
++		fis->fetchIO = NULL;
++
++		//flush idle
++		fetchConnectionCacheClose();
++
++		r = fetch_resume(fis);
++		if (r < 0)
++			return r;
++	}
+ }
+ 
+ static int fetch_close(struct apk_istream *is)
+@@ -164,9 +230,12 @@ struct apk_istream *apk_io_url_istream(const char *url, time_t since)
+ 		.is.ptr = (uint8_t*)(fis+1),
+ 		.is.end = (uint8_t*)(fis+1),
+ 		.fetchIO = io,
++		.url = u,
+ 		.urlstat = fis->urlstat,
++		.flags = flags,
++		.offset = u->offset,
+ 	};
+-	fetchFreeURL(u);
++	//fetchFreeURL(u);
+ 
+ 	return &fis->is;
+ err:
