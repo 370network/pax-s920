@@ -4,7 +4,7 @@
 
 PKG_NAME="apkomat"
 PKG_DESC="Prolin package manager built around the apk library"
-PKG_VER="0.1"
+PKG_VER="0.2"
 PKG_AUTHOR="Morc <morc@370.network>"
 PKG_DEPENDS="libapk"
 PKG_ISAPP=1
@@ -16,7 +16,7 @@ _build() {
 	fi
 
 	if [ ! -f repo/apkomat.o ]; then
-		make -j$(nproc) -C repo
+		APKOVER=$PKG_VER make -j$(nproc) -C repo
 	fi
 }
 
