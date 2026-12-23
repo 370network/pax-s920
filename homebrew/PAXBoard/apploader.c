@@ -23,6 +23,11 @@ int LoadApp(const char *app_path, const char *appName) {
 		printf("[!] setuid failed: %d, the executed process might run as MAINAPP\n");
 	}
 
+	//also set gid to root, some binaries behave quirky without it
+	if (setgid(0) < 0) {
+		printf("[!] setgid failed: %d, the executed process might run as MAINAPP\n");
+	}
+
         //Set current dir
         chdir(app_path);
 
