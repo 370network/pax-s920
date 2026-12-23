@@ -4,6 +4,4 @@ XARGS="-wr" TinyX &
 java -jar mobapp-game.jar;
 
 #kill x11 so we can return to PAXBoard
-export ROOTSHELL="$(command -v TinyX_kill)";
-cd /data/app/MAINAPP;
-exec /data/app/MAINAPP/Loader;
+TinyX_kill;
