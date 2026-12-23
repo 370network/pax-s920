@@ -38,8 +38,8 @@ _build() {
 _packaging() {
 	cp icon.png $PKG_APP_DIR
 	cp "repo/kdrive/fbdev/Xfbdev" "$PKG_APP_DIR/Xfbdev"
-	cp "TinyX_loader" "$PKG_APP_DIR/TinyX_loader"
-	cp "TinyX_script" "$PKG_APP_DIR/$_pkg_name"
+	cp "TinyX_kill" "$PKG_APP_DIR/TinyX_kill"
+	cp "TinyX_loader" "$PKG_APP_DIR/$_pkg_name"
 }
 
 build_header
