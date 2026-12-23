@@ -1,2 +1,3 @@
-#!/data/app/MAINAPP/bin/sh
-exec $CURDIR/Xfbdev -screen @270 -fp $CURDIR/fonts/misc $XARGS;
+#!/bin/sh
+export STARTDIR="${0%/*}"
+exec $STARTDIR/Xfbdev -screen @270 -fp $STARTDIR/fonts/misc $XARGS;
