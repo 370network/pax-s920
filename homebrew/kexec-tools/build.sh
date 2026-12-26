@@ -5,6 +5,9 @@
 PKG_NAME="kexec-tools"
 PKG_DESC="Userspace portion of Kexec"
 PKG_VER="2.0.26"
+PKG_AUTHOR="Simon Horman"
+PKG_LICENSE="GPL-2.0"
+PKG_URL="https://github.com/horms/kexec-tools"
 
 _build() {
 	if [ ! -f $PKG_NAME.tar.gz ]; then
