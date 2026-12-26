@@ -1,0 +1,40 @@
+diff --git a/kexec/arch/arm/kexec-zImage-arm.c b/kexec/arch/arm/kexec-zImage-arm.c
+index 8b474dd..153f063 100644
+--- a/kexec/arch/arm/kexec-zImage-arm.c
++++ b/kexec/arch/arm/kexec-zImage-arm.c
+@@ -189,33 +189,8 @@ struct tag * atag_read_tags(void)
+ static
+ int create_mem32_tag(struct tag_mem32 *tag_mem32)
+ {
+-	const char fn[]= "/proc/device-tree/memory/reg";
+-	uint32_t tmp[2];
+-	FILE *fp;
+-
+-	fp = fopen(fn, "r");
+-	if (!fp) {
+-		fprintf(stderr, "Cannot open %s: %m\n", fn);
+-		return -1;
+-	}
+-
+-	if (fread(tmp, sizeof(tmp[0]), 2, fp) != 2) {
+-		fprintf(stderr, "Short read %s\n", fn);
+-		fclose(fp);
+-		return -1;
+-	}
+-
+-	if (ferror(fp)) {
+-		fprintf(stderr, "Cannot read %s: %m\n", fn);
+-		fclose(fp);
+-		return -1;
+-	}
+-
+-	/* atags_mem32 has base/size fields reversed! */
+-	tag_mem32->size = be32_to_cpu(tmp[1]);
+-	tag_mem32->start = be32_to_cpu(tmp[0]);
+-
+-	fclose(fp);
++	tag_mem32->start = 0x40000000;
++	tag_mem32->size = 0x04000000;
+ 	return 0;
+ }
+ 

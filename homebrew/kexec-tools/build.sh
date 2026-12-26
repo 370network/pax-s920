@@ -11,12 +11,12 @@ _build() {
 		curl -o $PKG_NAME.tar.gz -L -O https://github.com/horms/kexec-tools/archive/refs/tags/v$PKG_VER.tar.gz
 	fi
 
-	build_apply_all_patches "repo"
-
 	if [ ! -d repo ]; then
 		tar -xf $PKG_NAME.tar.gz
 		mv $PKG_NAME-$PKG_VER repo
 	fi
+
+	build_apply_all_patches "repo"
 
 	if [ ! -f repo/build/sbin/kexec ]; then
 		cd repo
