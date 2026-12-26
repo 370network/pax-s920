@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# build.sh - Morc @ 370network
+. $PAXPATH/homebrew/build_helper.sh
+
+PKG_NAME="kexec-tools"
+PKG_DESC="Userspace portion of Kexec"
+PKG_VER="2.0.26"
+
+_build() {
+	if [ ! -f $PKG_NAME.tar.gz ]; then
+		curl -o $PKG_NAME.tar.gz -L -O https://github.com/horms/kexec-tools/archive/refs/tags/v$PKG_VER.tar.gz
+	fi
+
+	if [ ! -d repo ]; then
+		tar -xf $PKG_NAME.tar.gz
+		mv $PKG_NAME-$PKG_VER repo
+	fi
+
+	if [ ! -f repo/build/sbin/kexec ]; then
+		cd repo
+		./bootstrap
+		./configure --prefix=$PREFIX --host=$HOST
+		make -j$(nproc) install
+	fi
+}
+
+_packaging() {
+	cp "repo/build/sbin/kexec" $PKG_BIN_DIR
+}
+
+build_header
+
+build
+
+package_init
+
+packaging
+
+package_create
