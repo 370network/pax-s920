@@ -1,0 +1,3 @@
+#!/data/app/MAINAPP/bin/busybox sh 
+cd /data/app/MAINAPP/paxboard;
+exec /data/app/MAINAPP/Loader;
