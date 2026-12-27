@@ -8,6 +8,7 @@ PKG_VER="020"
 PKG_AUTHOR="Greg Kroah-Hartman"
 PKG_LICENSE="GPL-2.0-or-later"
 PKG_URL="https://github.com/gregkh/usbutils"
+PKG_DEPENDS="libudev-zero libusb"
 
 build_dependency "libudev-zero"
 build_dependency "libusb"

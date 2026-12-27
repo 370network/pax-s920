@@ -7,6 +7,7 @@ PKG_DESC="A cross-platform library to access USB devices"
 PKG_VER="1.0.30"
 PKG_LICENSE="LGPL-2.1 License"
 PKG_URL="https://github.com/libusb/libusb"
+PKG_DEPENDS="libudev-zero"
 
 build_dependency "libudev-zero"
 
