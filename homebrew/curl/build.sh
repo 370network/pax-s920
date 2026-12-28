@@ -8,10 +8,11 @@ PKG_VER="8.24.0"
 PKG_LICENSE="curl"
 PKG_AUTHOR="The cURL Project, Daniel Stenberg, <daniel@haxx.se>, et al."
 PKG_URL="https://curl.se"
-PKG_DEPENDS="mbedtls"
+PKG_DEPENDS="mbedtls ca-certificates"
 
 build_dependency "mbedtls"
 build_dependency "zlib"
+build_dependency "ca-certificates"
 
 _build() {
 	if [ ! -f $PKG_NAME.tar.gz ]; then
@@ -25,7 +26,7 @@ _build() {
 
 	if [ ! -f repo/src/.libs/curl ]; then
 		cd repo
-		./configure --host=$HOST --prefix=$PREFIX  --with-mbedtls --with-ca-bundle=/data/public/root.crt --without-ca-path --without-libpsl
+		./configure --host=$HOST --prefix=$PREFIX  --with-mbedtls --with-ca-bundle=/etc/ca-certificates.crt --without-ca-path --without-libpsl
 		make -j$(nproc) install
 	fi
 }
