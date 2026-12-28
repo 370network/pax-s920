@@ -11,8 +11,9 @@ elif [ -f "/mnt/sdcard/lib/kexec-redir.so" ]; then
     KEXEC_REDIR="/mnt/sdcard/lib/kexec-redir.so"
 fi
 
-#get kernel
-tail -c +65 /dev/mtd/mtd3ro > /tmp/zImage
+#get krn size and kernel
+SIZE=$(hexdump -s 12 -n 4 -e '4/1 "%02x"' /dev/mtd/mtd3ro)
+tail -c +65 /dev/mtd/mtd3ro | head -c $((0x$SIZE)) > /tmp/zImage
 
 #get rd size and ramdisk
 SIZE=$(hexdump -s 12 -n 4 -e '4/1 "%02x"' /dev/mtd/mtd4ro)
