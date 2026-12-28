@@ -8,8 +8,10 @@ PKG_VER="8.24.0"
 PKG_LICENSE="curl"
 PKG_AUTHOR="The cURL Project, Daniel Stenberg, <daniel@haxx.se>, et al."
 PKG_URL="https://curl.se"
+PKG_DEPENDS="mbedtls"
 
 build_dependency "mbedtls"
+build_dependency "zlib"
 
 _build() {
 	if [ ! -f $PKG_NAME.tar.gz ]; then
