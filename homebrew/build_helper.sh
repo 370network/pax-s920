@@ -81,6 +81,15 @@ build_header() {
 	if [ -n "${PKG_LICENSE-}" ]; then
 		printf    "  License: $PKG_LICENSE\n"
 	fi
+	if [ -n "${PKG_PRE_UPGRADE_SCRIPT-}" ]; then
+		printf    "  Pre-upgrade script: $PKG_PRE_UPGRADE_SCRIPT\n"
+	fi
+	if [ -n "${PKG_POST_UPGRADE_SCRIPT-}" ]; then
+		printf    "  Post-upgrade script: $PKG_POST_UPGRADE_SCRIPT\n"
+	fi
+	if [ -n "${PKG_POST_INSTALL_SCRIPT-}" ]; then
+		printf    "  Post-install script: $PKG_POST_INSTALL_SCRIPT\n"
+	fi
 	printf '\n%s\n' '========================================'
 	printf '\n'
 }
@@ -287,6 +296,18 @@ package_create() {
 
 		if [ -n "$_all_tags" ]; then
 			set -- "$@" --info "tags:$_all_tags"
+		fi
+
+		if [ -n "${PKG_PRE_UPGRADE_SCRIPT-}" ]; then
+			set -- "$@" --script "pre-upgrade:$PKG_PRE_UPGRADE_SCRIPT"
+		fi
+
+		if [ -n "${PKG_POST_UPGRADE_SCRIPT-}" ]; then
+			set -- "$@" --script "post-upgrade:$PKG_POST_UPGRADE_SCRIPT"
+		fi
+
+		if [ -n "${PKG_POST_INSTALL_SCRIPT-}" ]; then
+			set -- "$@" --script "post-install:$PKG_POST_INSTALL_SCRIPT"
 		fi
 
 		set -- "$@" --output "$_pkg_output_file"
