@@ -13,8 +13,7 @@ _build() {
 }
 
 _packaging() {
-	mkdir $PKG_BASE_DIR/etc
-	cp "ca-certificates.crt.o" $PKG_BASE_DIR/etc/ca-certificates.crt
+	cp "ca-certificates.crt.o" $PKG_ETC_DIR/ca-certificates.crt
 }
 
 build_header
