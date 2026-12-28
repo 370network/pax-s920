@@ -21,7 +21,7 @@ _build() {
 	if [ ! -f repo/dropbearmulti ]; then
 		cd repo
 		./configure --host=$HOST
-		make PROGRAMS="dropbear dropbearconvert ssh ssh-keygen scp" PREFIX=$PREFIX DESTDIR=$PREFIX MULTI=1 -j$(nproc) install
+		make PROGRAMS="dropbear dropbearconvert dbclient dropbearkey scp" PREFIX=$PREFIX DESTDIR=$PREFIX MULTI=1 -j$(nproc) install
 	fi
 }
 
