@@ -1,2 +1,32 @@
 #!/bin/sh
-echo "temp"
+
+if [ -e "/data/app/MAINAPP/lib/kexec-mod.ko" ]; then
+    KEXEC_MOD="/data/app/MAINAPP/lib/kexec-mod.ko"
+elif [ -f "/mnt/sdcard/lib/kexec-mod.ko" ]; then
+    KEXEC_MOD="/mnt/sdcard/lib/kexec-mod.ko"
+fi
+
+if [ -e "/data/app/MAINAPP/lib/kexec-redir.so" ]; then
+    KEXEC_REDIR="/data/app/MAINAPP/lib/kexec-redir.so"
+elif [ -f "/mnt/sdcard/lib/kexec-redir.so" ]; then
+    KEXEC_REDIR="/mnt/sdcard/lib/kexec-redir.so"
+fi
+
+dd if=/dev/block/mtdblock3 of=/tmp/zImage bs=64 skip=1
+dd if=/dev/block/mtdblock4 of=/tmp/rd.gz bs=64 skip=1
+
+CMDLINE=$(cat /proc/cmdline)
+PROLIN_CFG=${CMDLINE#*prolin.cfg=}
+#clear everything past it (unlikely I guess)
+PROLIN_CFG=${PROLIN_CFG%% *}
+
+#replace debug level + console and replace it in the cmdline var
+NEW_PROLIN_CFG=$(echo "$PROLIN_CFG" | base64 -d | sed 's/prolin_debug_level=0/prolin_debug_level=2/' | base64 -w 0)
+CMDLINE=$(echo "$CMDLINE" | sed "s|$PROLIN_CFG|$NEW_PROLIN_CFG|")
+CMDLINE=$(echo "$CMDLINE" | sed "s|console=/dev/null|console=ttyAMA3,115200n8|")
+CMDLINE=$(echo "$CMDLINE" | sed "s|CONSOLE=ttyAMA2,115200|ignore_loglevel loglevel=8|")
+
+#escaping to debug!!
+insmod $KEXEC_MOD
+
+LD_PRELOAD=$KEXEC_REDIR kexec --atags -d -x -y -f /tmp/zImage --command-line="$CMDLINE" --initrd=/tmp/rd.gz
