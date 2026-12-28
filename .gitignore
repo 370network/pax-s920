@@ -47,6 +47,7 @@ homebrew/*/*.tar.gz
 homebrew/*/*.tgz
 homebrew/*/*.deb
 homebrew/*/*.tar.xz
+homebrew/*/*.tar.bz2
 homebrew/*/install.zip
 homebrew/*/patches/*.patched
 homebrew/*/pkg_output/*
