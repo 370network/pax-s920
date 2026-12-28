@@ -31,7 +31,7 @@ _build() {
 		sed -i.h 's|^CONFIG_SEEDRNG=y|# CONFIG_SEEDRNG is not set|' .config
 		sed -i.h 's|^CONFIG_FEATURE_IP_LINK_CAN=y|# CONFIG_FEATURE_IP_LINK_CAN is not set|' .config
 		sed -i.h 's|^CONFIG_FEATURE_NSLOOKUP_BIG=y|# CONFIG_FEATURE_NSLOOKUP_BIG is not set|' .config
-		make ARCH=arm CROSS_COMPILE=$HOST- CONFIG_PREFIX="$PREFIX"-j$(nproc) install
+		make ARCH=arm CROSS_COMPILE=$HOST- CONFIG_PREFIX="$PREFIX" -j$(nproc) install
 	fi
 }
 
