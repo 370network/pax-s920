@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# build.sh - Morc @ 370network
+. $PAXPATH/homebrew/build_helper.sh
+
+PKG_NAME="dropbear"
+PKG_DESC="Small SSH server and client"
+PKG_VER="95"
+PKG_LICENSE="MIT"
+PKG_URL="https://matt.ucc.asn.au/dropbear/dropbear.html"
+
+_build() {
+	if [ ! -f $PKG_NAME.tar.gz ]; then
+		curl -o $PKG_NAME.tar.gz -L -O https://github.com/mkj/dropbear/archive/refs/tags/DROPBEAR_2026.$PKG_VER.tar.gz
+	fi
+
+	if [ ! -d repo ]; then
+		tar -xf $PKG_NAME.tar.gz
+		mv $PKG_NAME-DROPBEAR_2026.$PKG_VER repo
+	fi
+
+	if [ ! -f repo/dropbearmulti ]; then
+		cd repo
+		./configure --host=$HOST
+		make PROGRAMS="dropbear dropbearconvert ssh ssh-keygen scp" PREFIX=$PREFIX DESTDIR=$PREFIX MULTI=1 -j$(nproc) install
+	fi
+}
+
+_packaging() {
+	mkdir $PKG_BASE_DIR/dropbear/
+	cp "$PREFIX/usr/local/bin/dropbearmulti" $PKG_BASE_DIR/dropbear/dropbearmulti
+}
+
+build_header
+
+build
+
+package_init
+
+packaging
+
+package_create
