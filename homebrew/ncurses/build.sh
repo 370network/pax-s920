@@ -28,8 +28,7 @@ _build() {
 
 _packaging() {
 	cp -P $PREFIX/lib/libncursesw.so.6.6 $PKG_LIB_DIR/libncursesw.so.6
-	mkdir -p "$PKG_BASE_DIR/etc/"
-	cp -Pr terminfo $PKG_BASE_DIR/etc/
+	cp -Pr terminfo $PKG_ETC_DIR
 }
 
 
