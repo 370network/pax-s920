@@ -1,0 +1,12 @@
+diff --git a/libbb/capability.bak b/libbb/capability.c
+index e3c252a..7d10b7c 100644
+--- a/libbb/capability.bak
++++ b/libbb/capability.c
+@@ -6,6 +6,7 @@
+ //kbuild:lib-$(CONFIG_FEATURE_SETPRIV_CAPABILITIES) += capability.o
+ //kbuild:lib-$(CONFIG_RUN_INIT) += capability.o
+ 
++#define __KERNEL_STRICT_NAMES
+ #include <linux/capability.h>
+ // #include <sys/capability.h>
+ // This header is in libcap, but the functions are in libc.

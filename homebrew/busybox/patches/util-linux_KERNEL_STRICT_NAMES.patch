@@ -1,0 +1,12 @@
+diff --git a/util-linux/setpriv.bak b/util-linux/setpriv.c
+index ee03851..a07017d 100644
+--- a/util-linux/setpriv.bak
++++ b/util-linux/setpriv.c
+@@ -78,6 +78,7 @@
+ // --apparmor-profile <pr>  set AppArmor profile
+ 
+ #if ENABLE_FEATURE_SETPRIV_CAPABILITIES
++#define __KERNEL_STRICT_NAMES
+ #include <linux/capability.h>
+ // #include <sys/capability.h>
+ // This header is in libcap, but the functions are in libc.

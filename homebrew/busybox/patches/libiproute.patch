@@ -1,0 +1,15 @@
+diff --git a/networking/libiproute/ipaddress.bak b/networking/libiproute/ipaddress.c
+index c8d7742..c1d3add 100644
+--- a/networking/libiproute/ipaddress.bak
++++ b/networking/libiproute/ipaddress.c
+@@ -32,6 +32,10 @@ enum { /* can't do this with preporcessor, IFA_MAX is an (enum - 1), not preproc
+ # define IFA_MAX REAL_IFA_MAX
+ #endif
+ 
++#ifndef IFA_F_DADFAILED
++#define IFA_F_DADFAILED 0x08
++#endif
++
+ struct filter_t {
+ 	char *label;
+ 	/* Flush cmd buf. If !NULL, print_addrinfo() constructs flush commands in it */
