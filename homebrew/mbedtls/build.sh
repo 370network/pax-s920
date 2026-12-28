@@ -29,9 +29,9 @@ _build() {
 }
 
 _packaging() {
-	cp "$PREFIX/lib/libmbedtls.so.$PKG_VER" $PKG_LIB_DIR/libmbedtls.so.4
-	cp "$PREFIX/lib/libmbedx509.so.$PKG_VER" $PKG_LIB_DIR/libmbedx509.so.4
-	cp "$PREFIX/lib/libtfpsacrypto.so.1.3.0" $PKG_LIB_DIR/libtfpsacrypto.so.1
+	cp "$PREFIX/lib/libmbedtls.so.$PKG_VER" $PKG_LIB_DIR/libmbedtls.so.24
+	cp "$PREFIX/lib/libmbedx509.so.$PKG_VER" $PKG_LIB_DIR/libmbedx509.so.9
+	cp "$PREFIX/lib/libtfpsacrypto.so.1.3.0" $PKG_LIB_DIR/libtfpsacrypto.so.2
 }
 
 build_header
