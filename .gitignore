@@ -29,6 +29,8 @@ toolchain/include/SDL
 toolchain/include/SDL2
 toolchain/include/lib
 toolchain/include/include
+toolchain/paxroot/*
+!toolchain/paxroot/*/
 toolchain/paxroot/ssl
 toolchain/paxroot/data/
 toolchain/paxroot/etc/
