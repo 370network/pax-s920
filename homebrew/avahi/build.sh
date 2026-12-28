@@ -37,9 +37,9 @@ _packaging() {
 	cp -P $PREFIX/data/app/MAINAPP/sbin/avahi-daemon $PKG_BIN_DIR/
 	cp -P $PREFIX/data/app/MAINAPP/lib/libavahi-common.so.3.5.4 $PKG_LIB_DIR/libavahi-common.so.3
 	cp -P $PREFIX/data/app/MAINAPP/lib/libavahi-core.so.7.1.0 $PKG_LIB_DIR/libavahi-core.so.7
-	mkdir -p $PKG_BASE_DIR/etc/avahi/services
-	cp -P avahi-daemon.conf $PKG_BASE_DIR/etc/avahi/
-	cp -P ssh.service $PKG_BASE_DIR/etc/avahi/services
+	mkdir -p $PKG_ETC_DIR/avahi/services
+	cp -P avahi-daemon.conf $PKG_ETC_DIR/avahi/
+	cp -P ssh.service $PKG_ETC_DIR/avahi/services
 }
 
 build_header
