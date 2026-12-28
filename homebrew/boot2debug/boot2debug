@@ -13,11 +13,11 @@ fi
 
 #get krn size and kernel
 SIZE=$(hexdump -s 12 -n 4 -e '4/1 "%02x"' /dev/mtd/mtd3ro)
-tail -c +65 /dev/mtd/mtd3ro | head -c $((0x$SIZE)) > /tmp/zImage
+head -c $((0x$SIZE + 64)) /dev/mtd/mtd3ro | tail -c +65 > /tmp/zImage
 
 #get rd size and ramdisk
 SIZE=$(hexdump -s 12 -n 4 -e '4/1 "%02x"' /dev/mtd/mtd4ro)
-tail -c +65 /dev/mtd/mtd4ro | head -c $((0x$SIZE)) > /tmp/rd.gz
+head -c $((0x$SIZE + 64)) /dev/mtd/mtd4ro | tail -c +65 >  /tmp/rd.gz
 
 CMDLINE=$(cat /proc/cmdline)
 PROLIN_CFG=${CMDLINE#*prolin.cfg=}
