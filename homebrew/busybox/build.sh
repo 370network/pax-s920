@@ -7,6 +7,7 @@ PKG_DESC="The Swiss Army Knife of Embedded Linux"
 PKG_VER="1.38.0"
 PKG_LICENSE="GPL-2.0"
 PKG_URL="https://busybox.net/"
+PKG_TAGS="critical"
 PKG_POST_UPGRADE_SCRIPT="./post-script"
 PKG_POST_INSTALL_SCRIPT="./post-script"
 
