@@ -20,6 +20,8 @@ _packaging() {
 	mkdir -p $PKG_BASE_DIR/paxboard/lib
 	cp Launcher.so $PKG_BASE_DIR/paxboard/lib/libosal.so
 	cp mainapp $PKG_BASE_DIR
+	chown 999:999 $PKG_BASE_DIR/mainapp
+	chmod 0777 $PKG_BASE_DIR/mainapp
 }
 
 build_header
