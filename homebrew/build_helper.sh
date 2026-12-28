@@ -167,6 +167,7 @@ package_init() {
 	PKG_APPS_DIR='.pkg_stage/apps'
 	PKG_LIB_DIR='.pkg_stage/lib'
 	PKG_BIN_DIR='.pkg_stage/bin'
+	PKG_ETC_DIR='.pkg_stage/etc'
 	
 	if ! mkdir -p "pkg_output"; then
 		_pkg_log_error "Failed to create pkg_output"
@@ -181,14 +182,14 @@ package_init() {
 
 		PKG_APP_DIR="$PKG_APPS_DIR/$_pkg_name"
 		
-		if ! mkdir -p "$PKG_APPS_DIR" "$PKG_LIB_DIR" "$PKG_BIN_DIR" "$PKG_APP_DIR"; then
+		if ! mkdir -p "$PKG_APPS_DIR" "$PKG_LIB_DIR" "$PKG_BIN_DIR" "$PKG_APP_DIR" "$PKG_ETC_DIR"; then
 			_pkg_log_error 'Could not initialize package staging directories'
 			return 1
 		fi
 	else
 		unset PKG_APP_DIR
 
-		if ! mkdir -p "$PKG_LIB_DIR" "$PKG_BIN_DIR"; then
+		if ! mkdir -p "$PKG_LIB_DIR" "$PKG_BIN_DIR" "$PKG_ETC_DIR"; then
 			_pkg_log_error 'Could not create package directories'
 			return 1
 		fi
