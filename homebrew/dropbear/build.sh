@@ -30,6 +30,7 @@ _build() {
 _packaging() {
 	mkdir $PKG_BASE_DIR/dropbear/
 	cp "$PREFIX/usr/local/bin/dropbearmulti" $PKG_BASE_DIR/dropbear/dropbearmulti
+	cp "dropbear.sh" $PKG_BASE_DIR/dropbear/dropbear.sh
 }
 
 build_header
