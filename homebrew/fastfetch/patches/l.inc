@@ -12,7 +12,7 @@ static const FFlogo L[] = {
             FF_COLOR_FG_LIGHT_BLACK,
             FF_COLOR_FG_LIGHT_BLUE,
         },
-        .colorKeys = FF_COLOR_FG_DEFAULT,
+        .colorKeys = FF_COLOR_FG_BLUE,
         .colorTitle = FF_COLOR_FG_LIGHT_BLUE,
     },
     {},
