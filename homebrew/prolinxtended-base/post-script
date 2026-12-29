@@ -1,0 +1,6 @@
+#!/bin/sh
+os=$(devinfo | sed -n 's/.*<os>\([^0-9]*\)\(.*\)<\/os>.*/\1 \2/p')
+OS_NAME=${os%% *}
+OS_VERSION=${os#* }
+sed -i "s/FILLVERSION/$OS_VERSION/g" /etc/os-release
+sed -i "s/FILLOS/$OS_NAME/g" /etc/os-release
