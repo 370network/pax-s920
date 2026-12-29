@@ -4,7 +4,7 @@
 
 PKG_NAME="fastfetch"
 PKG_DESC="Like neofetch, but much faster because written in C"
-PKG_VER="2.72.0"
+PKG_VER="2.73.1"
 PKG_AUTHOR="Linus Dierheimer, Carter Li and contributors"
 PKG_LICENSE="MIT"
 PKG_URL="https://github.com/fastfetch-cli/fastfetch"
@@ -26,7 +26,7 @@ _build() {
 		cd repo
 		mkdir -p build
 		cd build
-		cmake .. -DCMAKE_INSTALL_PREFIX=$PREFIX -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF -DMODULE_DISABLE_GPU=ON -DBUILD_FLASHFETCH=OFF -DCMAKE_C_FLAGS="-D_GNU_SOURCE -DO_PATH=O_RDONLY -I$(pwd)/../../patches -include $(pwd)/../../patches/ff_drm_stubs.h -include $(pwd)/../../patches/uchar.h" -DCMAKE_TOOLCHAIN_FILE=$PAXPATH/homebrew/build_helper.cmake
+		cmake .. -DCMAKE_INSTALL_PREFIX=$PREFIX -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF -DMODULE_DISABLE_GPU=ON -DBUILD_FLASHFETCH=OFF -DCMAKE_C_FLAGS="-D_GNU_SOURCE -DO_PATH=O_RDONLY -I$(pwd)/../../patches -include $(pwd)/../../patches/uchar.h" -DCMAKE_TOOLCHAIN_FILE=$PAXPATH/homebrew/build_helper.cmake
 		make -j$(nproc) install
 	fi
 }
