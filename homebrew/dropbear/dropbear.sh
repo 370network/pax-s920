@@ -50,7 +50,7 @@ fi
 #We run custom command with -c so that HOME is not / as declared in /etc/passwd
 #-D is used to set custom .ssh folder as by default it tries to use /.ssh due to above reason
 
-${DROPBEARMULTI} dropbear "$@" \
+exec ${DROPBEARMULTI} dropbear "$@" \
   -F -s \
   -c "export HOME=\"${HOME}\"; cd \$HOME; \$SHELL;" \
   -D "${DROPBEAR_AUTHORIZED_KEYS_DIR}" \
