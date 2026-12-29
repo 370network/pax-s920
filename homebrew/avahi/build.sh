@@ -26,20 +26,23 @@ _build() {
 
 	if [ ! -f repo/avahi-daemon/.libs/avahi-daemon ]; then
 		cd repo
+		#the /run directory can't be reconfigured, ffs
+		sed -i.h 's|^avahi_runtime_dir="/run"|avahi_runtime_dir="/var/run"|' configure
 		#this is currently an ugly solution to avahi looking for data in the build folder.. on the device.
-		./configure --prefix=/data/app/MAINAPP/ --sysconfdir=/data/app/MAINAPP/etc --localstatedir=/data/app/MAINAPP/var --host=$HOST --with-distro=none --with-systemdsystemunitdir=no --disable-dbus --disable-glib --disable-gobject  --disable-gtk --disable-gtk3 --disable-qt3 --disable-qt4 --disable-qt5 --disable-python  --disable-mono --disable-monodoc --enable-libevent --disable-gdbm --disable-dbm --disable-stack-protector --with-avahi-user=MAINAPP --with-avahi-group=MAINAPP
+		./configure --prefix=/data/app/MAINAPP/ --sysconfdir=/data/app/MAINAPP/etc --localstatedir=/data/app/MAINAPP/var --host=$HOST --with-distro=none --with-systemdsystemunitdir=no --disable-dbus --disable-glib --disable-gobject  --disable-gtk --disable-gtk3 --disable-qt3 --disable-qt4 --disable-qt5 --disable-python  --disable-mono --disable-monodoc --enable-libevent --disable-gdbm --disable-dbm --disable-stack-protector --with-avahi-user=MAINAPP --with-avahi-group=MAINAPP --localstatedir=/var --runstatedir=/var/run
 		make -j$(nproc) install DESTDIR=$PREFIX
 	fi
 }
 
 _packaging() {
-	#the chaos continues here as well, if you figure out a way how to fix it, please do so
-	cp -P $PREFIX/data/app/MAINAPP/sbin/avahi-daemon $PKG_BIN_DIR/
-	cp -P $PREFIX/data/app/MAINAPP/lib/libavahi-common.so.3.5.4 $PKG_LIB_DIR/libavahi-common.so.3
-	cp -P $PREFIX/data/app/MAINAPP/lib/libavahi-core.so.7.1.0 $PKG_LIB_DIR/libavahi-core.so.7
+	cp -P repo/avahi-daemon/.libs/avahi-daemon $PKG_BIN_DIR/
+	cp -P repo/avahi-common/.libs/libavahi-common.so.3.5.4 $PKG_LIB_DIR/libavahi-common.so.3
+	cp -P repo/avahi-core/.libs/libavahi-core.so.7.1.0 $PKG_LIB_DIR/libavahi-core.so.7
+	mkdir -p $PKG_ETC_DIR/loki/
 	mkdir -p $PKG_ETC_DIR/avahi/services
 	cp -P avahi-daemon.conf $PKG_ETC_DIR/avahi/
 	cp -P ssh.service $PKG_ETC_DIR/avahi/services
+	ln -s /bin/avahi-daemon $PKG_ETC_DIR/loki/
 }
 
 build_header
