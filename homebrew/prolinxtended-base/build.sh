@@ -11,6 +11,9 @@ PKG_POST_INSTALL_SCRIPT="./post-script"
 
 _packaging() {
 	cp "os-release" $PKG_ETC_DIR
+	cp "startup.rc" $PKG_BASE_DIR
+	chown 999:999 $PKG_BASE_DIR/startup.rc
+	chmod 777 $PKG_BASE_DIR/startup.rc
 }
 
 build_header

@@ -1,0 +1,12 @@
+#!/data/app/MAINAPP/bin/busybox sh
+set -e
+export HOME="/data/app/MAINAPP"
+${HOME}/bin/busybox mount --bind "${HOME}/bin" /bin;
+
+#crude oneshot init for services
+for service in ${HOME}/etc/loki/*; do
+    "$service" &
+done
+
+#Not needed but nice to know
+touch /tmp/loki_startup_finished ;
