@@ -8,7 +8,7 @@ PKG_VER="95"
 PKG_LICENSE="MIT"
 PKG_AUTHOR="Matt Johnston"
 PKG_URL="https://matt.ucc.asn.au/dropbear/dropbear.html"
-PKG_TAGS="critical"
+#PKG_TAGS="critical"
 
 _build() {
 	if [ ! -f $PKG_NAME.tar.gz ]; then
