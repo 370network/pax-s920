@@ -10,7 +10,8 @@ PKG_POST_UPGRADE_SCRIPT="./post-script"
 PKG_POST_INSTALL_SCRIPT="./post-script"
 
 _packaging() {
-	cp "os-release" $PKG_ETC_DIR
+	mkdir $PKG_BASE_DIR/tmp
+	cp "os-release" $PKG_BASE_DIR/tmp/os-release_tmp
 	cp "startup.rc" $PKG_BASE_DIR
 	chown 999:999 $PKG_BASE_DIR/startup.rc
 	chmod 777 $PKG_BASE_DIR/startup.rc
