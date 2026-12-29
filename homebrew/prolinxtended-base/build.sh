@@ -5,7 +5,7 @@
 PKG_NAME="prolinxtended-base"
 PKG_DESC="Base files package for ProlinXtended"
 PKG_VER="1.0"
-#PKG_TAGS="critical"
+PKG_TAGS="critical"
 PKG_POST_UPGRADE_SCRIPT="./post-script"
 PKG_POST_INSTALL_SCRIPT="./post-script"
 
