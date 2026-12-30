@@ -5,7 +5,7 @@
  * This file was manually assembled based on the Prolin API Programming Guide V2.5.3. It is incomplete and may contain errors.
  * Authors:
  * - Milan Babuljak (hiimmilan.dev), 2024
- * - Richard Gráčik (Morc), 2024
+ * - Richard Gráčik (Morc), 2024, 2026
  */
 
 

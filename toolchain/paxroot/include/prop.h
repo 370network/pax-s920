@@ -1,3 +1,12 @@
+/**
+ * @file prop.h
+ * @brief Header for Android/ProlinOS property service.
+ *
+ * This file is a hack which implements a bit of the boilerplate used by other homebrew, mainly the custom getprop.
+ * Authors:
+ * - Richard Gráčik (Morc), 2026
+ */
+
 #ifndef PROLIN_PROP_H
 #define PROLIN_PROP_H
 
