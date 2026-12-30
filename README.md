@@ -9,10 +9,10 @@
 An **All-In-One toolchain build environment** suite for use with the **PAX S920** *(or even other applicable)* payment terminals running the **ProlinOS** - **Pro**fessional POS Terminal OS based on **Lin**ux. The use of our SDK brings the OS to a more modular custom system called **ProlinXtended**.
 
 ### Sections
-* [**Setup Instructions**](https://github.com/370network/pax-s920/edit/main/README.md#setup-instructions)
-* [**Building and Installing Homebrew**](https://github.com/370network/pax-s920/edit/main/README.md#building-and-installing-homebrew)
-* [**Homebrew Build Materials**](https://github.com/370network/pax-s920/edit/main/README.md#homebrew-build-materials)
-* [**Credits**](https://github.com/370network/pax-s920/edit/main/README.md#credits)
+* [**Setup Instructions**](#setup-instructions)
+* [**Building and Installing Homebrew**](#building-and-installing-homebrew)
+* [**Homebrew Build Materials**](#homebrew-build-materials)
+* [**Credits**](#credits)
 
 # Setup Instructions
 1. Get the repo by following one of these options
