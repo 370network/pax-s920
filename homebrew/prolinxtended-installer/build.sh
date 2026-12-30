@@ -13,13 +13,13 @@ build_dependency "apk-tools"
 build_dependency "libxui_shim"
 
 _packaging() {
-	cp "prolinxtended-installer" $PKG_APP_DIR
+	cp "prolinxtended-installer" $PKG_APP_DIR/$_pkg_name
 	cp "icon.png" $PKG_APP_DIR
 
-	cp $PAXPATH/homebrew/libxui_shim/pkg_output/lib/libxui.so prolinxtended-stash/lib
-	cp $PAXPATH/homebrew/apk-tools/pkg_output/lib/libapk.so.3.0.0 prolinxtended-stash/lib
-	cp $PAXPATH/homebrew/apkomat/pkg_output/* prolinxtended-stash/
-	cp prolinxtended-stash/ $PKG_BASE_DIR/
+	cp -r $PAXPATH/homebrew/libxui_shim/pkg_output/lib/libxui.so prolinxtended-stash/lib
+	cp -r $PAXPATH/homebrew/apk-tools/pkg_output/lib/libapk.so.3.0.0 prolinxtended-stash/lib
+	cp -r $PAXPATH/homebrew/apkomat/pkg_output/* prolinxtended-stash/
+	cp -r prolinxtended-stash/ $PKG_BASE_DIR/
 }
 
 build_header
