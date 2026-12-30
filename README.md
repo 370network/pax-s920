@@ -1,11 +1,17 @@
-# ProlinOS/PAX toolchain build environment
+# ProlinOS/PAX toolchain build environment - ProlinXtended
 > [!NOTE]
 > **Beware that, by using this toolchain, you are already more than well aware of all required pre-requisites like the root process or other dependencies.**
->
-> If not, please proceed by reading our docs by following this link: ***currently none, coming soon*** 
+> 
+> If not, please proceed by reading our ***comprehensive documentation*** by following this link: ***currently none, coming in 2027***
+> Alternatively, feel free to contact the main maintainer of this project: **@morciatka** on **Discord** or **Telegram**
 
-An **All-In-One toolchain build environment** suite for use with the **PAX S920** *(or even other applicable)* payment terminals running the **ProlinOS** Linux-based operating systen.
+An **All-In-One toolchain build environment** suite for use with the **PAX S920** *(or even other applicable)* payment terminals running the **ProlinOS** - **Pro**fessional POS Terminal OS based on **Lin**ux. The use of our SDK brings the OS to a more modular custom system called **ProlinXtended**.
 
+### Sections
+* [**Setup Instructions**](https://github.com/370network/pax-s920/edit/main/README.md#setup-instructions)
+* [**Building and Installing Homebrew**](https://github.com/370network/pax-s920/edit/main/README.md#building-and-installing-homebrew)
+* [**Homebrew Build Materials**](https://github.com/370network/pax-s920/edit/main/README.md#homebrew-build-materials)
+* [**Credits**](https://github.com/370network/pax-s920/edit/main/README.md#credits)
 
 # Setup Instructions
 1. Get the repo by following one of these options
@@ -89,35 +95,35 @@ Continue *(or start on your next session)* with
 . ./env.sh
 ```
 
-### Commands
+## Commands
 In case you **install the full toolchain** suite with the **XCB client**, you are getting access to **additional commands** for ease of use.
 
-These commands are intended for **manipulating with files** on your device, for example: **paxls**, **paxpull**, **paxpush**
+It is assumed that you were already asked to input a way to talk to the desired device during the setup of the toolchain. The rest of the commands use this and are intended for eg. **manipulating with files** on your device, for example: **paxls**, **paxpull**, **paxpush**, as well as taking screenshots with **paxscreenshot**, showing the logcat logs with **paxlogcat**, blinking the device display with **paxblink** and more.
 
-**To see the whole command list, please check: [The XCB Client Command List](https://github.com/370network/prolin-xcb-client#commands)**
+**You are recommended to see the whole command list, please do so and check: [The XCB Client Command List](https://github.com/370network/prolin-xcb-client#commands)**
 
-## Building and Installing Homebrew
-This is usually the **more advanced part** for those who really want to **build their own software**, which is also most likely the reason why you are setting up the toolchain.
+# Building and Installing Homebrew
+Most packages from this SDK are distributed using **our "official" package manager** app called **apkomat** which your device should or could have installed *(please consult the docs or ask your dealer for more information)*. This toolchain is **fully capable** of **generating packages** for the said package manager. We highly encourage you to **share** your community efforts with us, **by contributing** your ports, homebrew and new software with a **[Pull Request](https://github.com/370network/pax-s920/pulls)**!
 
-Most packages are distributed using **our package manager** which your device should or could have installed *(please consult the docs or ask your dealer for more information)*. This toolchain is **fully capable** of **generating packages** for the said package manager. We highly encourage you to **share** your community efforts with us, **by contributing** your ports, homebrew and new software with a **[Pull Request](https://github.com/370network/pax-s920/pulls)**!
+In other cases, this is usually the **more advanced part** for those who really want to **build their own software**, which is also most likely the reason why you are setting up the toolchain.
 
-~~for others there's the official way of distributing packages using the handy app package manager download using the homebrew downloader~~ (coming soon until the end of the year 2026)
 
-### Building packages and homebrew
+## Building packages and homebrew
  1. Traverse into the **`homebrew`** folder
 
- 2. Pick your **desired port or a package** by going into its directory
+ 2. Pick your **desired port or a package** by going into its directory (eg. **``**
 
  3. Run **`./build.sh`**.
 
 You should eventually end up with a finalized **pkg_output folder** and also the **apk package** *(if your platform supports packaging tooling)*. If that's not the case then I advise you to **kindly report** the issue in a new **[Issues](https://github.com/370network/pax-s920/issues)** report.
 
-### Installing packages and homebrew
-The recommended way usually is to **follow the instructions on screen** depending on the way you desire to install the built package.
+## Installing packages and homebrew
+If you are continuing from a built package, the recommended way usually would be to **follow the instructions on screen** depending on the way you desire to install the built package.
 
-There are two possible ways of installing a package:
-  1. Pushing the **pkg_output** **directly** into the device using the commands after it finishes building. You can directly work with the built content.
-  2. Pushing the **packaged apk file** to a repository or to the device. **WARNING: Installing packages from the CLI is currently highly convoluted!**
+There are three possible ways of installing a package:
+  1. Opening **apkomat**, picking your desired package/app and installing it either to the PAX itself or to the SD card in case you have one in the device.
+  2. Pushing the **pkg_output** **directly** into the device using the commands after it finishes building. You can directly work with the built content.
+  3. Pushing the **packaged apk file** to your own repository or directly to the device. **WARNING: Installing packages from the CLI is highly convoluted!**
 
 ## Homebrew Build Materials
 Please **consult rest of the repository** for code usages for the parts of the payment terminals, we already include a bit of **reusable sample code** for this purpose that we made for our purposes.
