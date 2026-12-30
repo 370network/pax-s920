@@ -1,0 +1,71 @@
+#!/data/app/MAINAPP/bin/busybox sh
+if [ "$(id -u)" -ne 0 ]; then
+    echo "Error: you are not root!"
+    exit 1
+fi
+
+echo "welcome to the prolinxtended staging script"
+MA="/data/app/MAINAPP"
+stash=/tmp/prolinxtended-stash
+
+mv $MA/prolinxtended-stash /tmp
+
+#copy busybox
+mkdir $stash/bin
+cp $MA/bin/busybox $stash/bin/
+
+#move/cp necessary data and start using stashed BB as we will nuke MAINAPP
+BB=$stash/bin/busybox
+$BB cp -r $MA/lib/libosal.so $stash/lib/
+$BB cp -r $MA/Loader $stash/
+$BB cp -r $MA/startup.rc $stash/
+$BB cp -r $MA/rootsh $stash/
+$BB cp -r $MA/mainapp $stash/
+$BB cp -r $MA/paxboard $stash/
+$BB cp -r $MA/dropbear $stash/
+
+#clean symlinks in case they exist
+$BB rm "$MA/etc" "$MA/opt" "$MA/log" "$MA/var" "$MA/tmp"
+
+#clean both roots
+clean_root() {
+    for path in "$1"/* "$1"/.[!.]* "$1"/..?*; do	
+    	#skip .ssh
+        [ "${path##*/}" = ".ssh" ] && continue
+        $BB rm -rf -- "$path"
+    done
+}
+
+#[ -d "/mnt/sdcard" ] && clean_root "/mnt/sdcard"
+clean_root "/data/app/MAINAPP"
+
+#create links and move contents
+$BB ln -s /data/etc	$MA/etc
+$BB ln -s /data/opt	$MA/opt
+$BB ln -s /data/log	$MA/log
+$BB ln -s /data/var	$MA/var
+$BB ln -s /tmp 		$MA/tmp
+
+$BB rm -rf $MA/etc/apk
+
+$BB cp -r $stash/etc/apk $MA/etc/
+$BB cp -r $stash/* $MA
+
+$BB mkdir $MA/lib/apk/exec
+
+$BB chown -R 999:999 $MA
+
+if [ -d "/mnt/sdcard" ]; then
+	$BB rm -rf "/mnt/sdcard/apps"
+    $BB mkdir -p "/mnt/sdcard/apps" "/mnt/sdcard/etc" "/mnt/sdcard/var" "/mnt/sdcard/opt"
+	$BB chown -R 999:999 /mnt/sdcard
+fi
+
+#just loki things
+$BB chown 0:0 $MA/Loader $MA/lib/libosal.so
+$BB chmod 6755 /data/app/MAINAPP/Loader
+$BB chmod 0755 /data/app/MAINAPP/lib /data/app/MAINAPP/lib/libosal.so
+
+#revert the busybox install back
+/data/app/MAINAPP/bin/busybox --install /data/app/MAINAPP/bin
+$BB reboot -f
