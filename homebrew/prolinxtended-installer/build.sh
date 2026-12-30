@@ -13,7 +13,8 @@ build_dependency "apk-tools"
 build_dependency "libxui_shim"
 
 _packaging() {
-	cp "prolinxtended-installer" $PKG_APP_DIR/$_pkg_name
+	cp "prolinxtended-loader" $PKG_APP_DIR/$_pkg_name
+	cp "px-installer" $PKG_APP_DIR
 	cp "icon.png" $PKG_APP_DIR
 
 	cp -r $PAXPATH/homebrew/libxui_shim/pkg_output/lib/libxui.so prolinxtended-stash/lib
