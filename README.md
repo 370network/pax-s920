@@ -3,6 +3,7 @@
 > **Beware that, by using this toolchain, you are already more than well aware of all required pre-requisites like the root process or other dependencies.**
 > 
 > If not, please proceed by reading our ***comprehensive documentation*** by following this link: ***currently none, coming in 2027***
+> 
 > Alternatively, feel free to contact the main maintainer of this project: **@morciatka** on **Discord** or **Telegram**
 
 An **All-In-One toolchain build environment** suite for use with the **PAX S920** *(or even other applicable)* payment terminals running the **ProlinOS** - **Pro**fessional POS Terminal OS based on **Lin**ux. The use of our SDK brings the OS to a more modular custom system called **ProlinXtended**.
