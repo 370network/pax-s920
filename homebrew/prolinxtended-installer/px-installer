@@ -21,7 +21,7 @@ $BB cp -r $MA/Loader $stash/
 $BB cp -r $MA/startup.rc $stash/
 $BB cp -r $MA/rootsh $stash/
 $BB cp -r $MA/mainapp $stash/
-$BB cp -r $MA/paxboard $stash/
+#$BB cp -r $MA/paxboard $stash/
 $BB cp -r $MA/dropbear $stash/
 
 #clean symlinks in case they exist

@@ -1,5 +1,5 @@
 #!/data/app/MAINAPP/bin/sh
 export CURDIR="${0%/*}"
 cd /data/app/MAINAPP;
-export ROOTSHELL="$CURDIR/prolinxtended-installer";
+export ROOTSHELL="$CURDIR/px-installer";
 exec /data/app/MAINAPP/Loader;
