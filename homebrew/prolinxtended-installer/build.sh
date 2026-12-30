@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# build.sh - Morc @ 370network
+. $PAXPATH/homebrew/build_helper.sh
+
+PKG_NAME="ProlinXtended Installer"
+PKG_DESC="Installer for the ProlinXtended suite"
+PKG_VER="1.0"
+PKG_AUTHOR="Morc <morc@370.network>"
+PKG_ISAPP=1
+
+build_dependency "apkomat"
+build_dependency "apk-tools"
+build_dependency "libxui_shim"
+
+_packaging() {
+	cp "prolinxtended-installer" $PKG_APP_DIR
+	cp "icon.png" $PKG_APP_DIR
+
+	cp $PAXPATH/homebrew/libxui_shim/pkg_output/lib/libxui.so prolinxtended-stash/lib
+	cp $PAXPATH/homebrew/apk-tools/pkg_output/lib/libapk.so.3.0.0 prolinxtended-stash/lib
+	cp $PAXPATH/homebrew/apkomat/pkg_output/* prolinxtended-stash/
+	cp prolinxtended-stash/ $PKG_BASE_DIR/
+}
+
+build_header
+
+package_init
+
+packaging
+
+package_create
+
+rm *.apk
