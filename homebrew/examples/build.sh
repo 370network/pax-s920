@@ -82,3 +82,7 @@ package_init
 packaging
 
 package_create
+
+#deliberately not keeping apks from this, these are just examples
+#not meant to be distributed in the repo
+rm *.apk
