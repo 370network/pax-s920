@@ -10,6 +10,8 @@ PKG_LICENSE="GPL-3.0-or-later"
 PKG_URL="https://www.nano-editor.org"
 PKG_DEPENDS="ncurses"
 
+build_dependency "ncurses"
+
 _build() {
 	if [ ! -f $PKG_NAME.tar.gz ]; then
 		curl -o $PKG_NAME.tar.gz -L -O https://ftp.gnu.org/gnu/nano/$PKG_NAME-$PKG_VER.tar.gz
