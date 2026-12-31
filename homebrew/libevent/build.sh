@@ -26,8 +26,17 @@ _build() {
 	fi
 }
 
+_packaging() {
+	#libevent-2.0.so.5 is already shipped on device, we just need the rest
+	cp -P $PREFIX/lib/libevent_core-2.0.so.5.1.9 $PKG_LIB_DIR/libevent_core-2.0.so.5
+}
+
 build_header
 
 build
 
-wont_package
+package_init
+
+packaging
+
+package_create
