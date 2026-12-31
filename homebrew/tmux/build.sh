@@ -23,6 +23,8 @@ _build() {
 		mv $PKG_NAME-$PKG_VER repo
 	fi
 
+	build_apply_all_patches "repo"
+
 	if [ ! -f repo/tmux ]; then
 		cd repo
 		LIBNCURSESW_CFLAGS="$CFLAGS -I$PREFIX/include/ncursesw" LIBNCURSESW_LIBS="-lncursesw -L$PREFIX/lib" ./configure --prefix=$PREFIX --host=$HOST
